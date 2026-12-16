@@ -56,7 +56,7 @@ nav a.hot{background:var(--pink);color:#fff;border-radius:40px;padding:12px 18px
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(86vh,760px);background:var(--black)}
 .hero .txt{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(40px,6vw,80px) max(5vw,16px)}
 .hero .pic{position:relative;overflow:hidden}
-.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hero .reel img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .hero .reel{position:absolute;inset:0}
 .hero .reel img{position:absolute;inset:0;opacity:0;animation:reel 20s infinite;transform-origin:50% 30%}
 .hero .reel img:nth-child(1){opacity:1;animation-delay:0s}
@@ -266,30 +266,43 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 .svc-pics{background:#0b0b0d}
 .svc-pics img{object-fit:contain!important;object-position:50% 50%!important}
 
-/* 3D camera explorer */
-.explorer{text-align:center;margin:26px auto 6px;max-width:560px;padding:10px 0 4px;border-radius:24px;background:radial-gradient(ellipse at 50% 35%,#3a135a,transparent 70%)}
-.stage{height:210px;display:grid;place-items:center;perspective:680px;touch-action:pan-y;cursor:grab;user-select:none}
+/* 3D camera explorer (hero) */
+.xhero{display:grid;place-items:center;min-height:min(86vh,760px)}
+.xhero .reel{opacity:.28;filter:saturate(1.2) blur(2px)}
+.xhero::after{background:radial-gradient(ellipse at 50% 42%,#4a137288,#0b0b0dee 72%)!important}
+.explorer{position:relative;z-index:2;text-align:center;width:min(100%,520px);padding:24px 16px}
+.xkick{display:block;font:400 12px var(--m);letter-spacing:.3em;text-transform:uppercase;color:var(--pink);text-shadow:0 0 12px #fb029e88}
+.stage{position:relative;height:300px;display:grid;place-items:center;perspective:900px;touch-action:pan-y;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}
 .cam,.cbody,.lens,.ring{transform-style:preserve-3d}
-.cam{position:relative;width:196px;height:115px;transform:rotateX(-13deg) rotateY(var(--turn,-30deg));transition:transform .7s cubic-bezier(.22,.8,.32,1)}
-.cbody{position:absolute;inset:0;border:2px solid #fcb4f9;border-radius:16px;background:linear-gradient(128deg,#4b1b7b,#a40076 49%,#210d3b);box-shadow:inset 0 0 22px #f42cc982,0 0 40px #7a01fb66}
-.cbody:before{content:"";position:absolute;inset:0;border-radius:14px;background:#271139;transform:translateZ(-48px);border:2px solid #a84cd0}
-.cbody:after{content:"";position:absolute;left:100%;top:4px;height:103px;width:48px;background:linear-gradient(90deg,#a34ed2,#29153c);transform-origin:left;transform:rotateY(90deg)}
-.ctop{position:absolute;width:184px;height:48px;left:6px;top:0;background:linear-gradient(120deg,#c46cfe,#582371);transform-origin:top;transform:rotateX(-90deg);border-radius:6px}
-.cbrand{position:absolute;top:8px;left:10px;font:400 8px var(--m);letter-spacing:.14em}
-.lens{position:absolute;left:54px;top:16px;width:94px;height:94px}
-.ring{position:absolute;inset:0;border-radius:50%;border:4px solid #ed85ff;background:#27123c;transform:translateZ(var(--d));box-shadow:inset 0 0 13px #ea24af}
-.glass{display:grid;place-items:center;background:radial-gradient(circle at 34% 24%,#e6b6ff,#572caa 32%,#201238 62%);border:5px double #ffc0f6}
-.aperture{width:56px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#f989f1 0 55deg,#6f28a7 55deg 115deg,#e64cca 115deg 175deg,#582795 175deg 235deg,#f383ec 235deg 295deg,#8c35c3 295deg);display:grid;place-items:center;animation:spin 14s linear infinite}
-.aperture:after{content:"";width:31px;aspect-ratio:1;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);background:radial-gradient(circle at 33% 29%,#b7a1ff,#211343 48%,#130921)}
+.cam{position:relative;width:290px;height:172px;transform:rotateX(-12deg) rotateY(var(--turn,-28deg));transition:transform .8s cubic-bezier(.22,.8,.32,1);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+.cbody{position:absolute;inset:0;border:2px solid #ff9be6;border-radius:22px;background:linear-gradient(135deg,#7a01fb,#d804e9 52%,#fb029e);box-shadow:inset 0 0 30px #ffffff55,0 0 60px #d804e977,0 0 120px #7a01fb55}
+.cbody:before{content:"";position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,#2a0f45,#140a22);transform:translateZ(-70px);border:2px solid #a84cd0}
+.cbody:after{content:"";position:absolute;left:100%;top:6px;height:160px;width:70px;background:linear-gradient(90deg,#a34ed2,#29153c);transform-origin:left;transform:rotateY(90deg);border-radius:0 10px 10px 0}
+.ctop{position:absolute;width:276px;height:70px;left:7px;top:0;background:linear-gradient(120deg,#c46cfe,#4b1a73);transform-origin:top;transform:rotateX(-90deg);border-radius:8px}
+.cbtn{position:absolute;right:30px;top:20px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#fb029e 60%);box-shadow:0 0 14px #fb029e}
+.cflashbox{position:absolute;left:24px;top:18px;width:60px;height:30px;border-radius:6px;background:linear-gradient(#fff,#ffd6f3);box-shadow:0 0 18px #fff8}
+.cmark{position:absolute;left:14px;top:12px;width:78px;filter:brightness(0) invert(1) drop-shadow(0 0 6px #fff8);transform:translateZ(1px)}
+.cled{position:absolute;right:18px;top:16px;width:10px;height:10px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.lens{position:absolute;left:84px;top:22px;width:136px;height:136px}
+.ring{position:absolute;inset:0;border-radius:50%;border:5px solid #ffb3f0;background:#1c0b2e;transform:translateZ(var(--d));box-shadow:inset 0 0 18px #ea24af,0 0 10px #fb029e66}
+.glass{display:grid;place-items:center;background:radial-gradient(circle at 34% 24%,#f0c9ff,#5a2cb0 30%,#140a26 64%);border:6px double #ffd0f8;overflow:hidden}
+.aperture{width:76%;opacity:.95;filter:drop-shadow(0 0 8px #fb029e);animation:spin 16s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.xnav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:12px;margin:0 auto 16px;max-width:460px}
-.xbtn{width:46px;height:46px;border-radius:50%;border:1px solid #b46fac;background:#241632;color:#fff;font-size:1.4rem;cursor:pointer;transition:box-shadow .2s}
-.xbtn:hover{box-shadow:var(--glow-p)}
+.flash{position:absolute;inset:-20%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0,#ffd6f3aa 25%,transparent 60%);opacity:0}
+.flash.go{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.xnav{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:12px;margin:6px auto 18px;max-width:460px}
+.xbtn{width:50px;height:50px;border-radius:50%;border:1px solid #ff9be6;background:#1c0b2ecc;color:#fff;font-size:1.5rem;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.xbtn:hover{box-shadow:var(--glow-p);transform:scale(1.08)}
 .xcount{display:block;font:400 11px var(--m);letter-spacing:.2em;color:#f3a4e4}
-.xlogo{display:block;width:min(100%,220px);height:90px;margin:8px auto 6px;object-fit:contain;filter:drop-shadow(0 0 12px #a73be588)}
+.xlogo{display:block;width:min(100%,230px);height:96px;margin:8px auto 6px;object-fit:contain;filter:drop-shadow(0 0 14px #a73be5aa)}
 .xname{display:block;font:400 clamp(15px,2vw,20px) var(--m);text-transform:uppercase;letter-spacing:.08em}
-.explorer .hint{margin:10px auto 0;font-size:13px;color:var(--steel)}
-@media (prefers-reduced-motion:reduce){.cam{transition:none}.aperture{animation:none}}
+.explorer .hint{margin:12px auto 0;font-size:13px;color:var(--steel)}
+@media (max-width:820px){.xhero{min-height:auto;order:-1;height:auto!important}.stage{height:250px}.cam{scale:.82}}
+@media (prefers-reduced-motion:reduce){.cam{transition:none;animation:none}.aperture,.cled{animation:none}.flash{display:none}}
 </style>
 </head>
 <body>
@@ -316,12 +329,33 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
       <a class="btn" href="#events">Find my photos</a>
     </div>
   </div>
-  <div class="pic">
-    <div class="reel" aria-label="Action photos from cheer events" role="img">
+  <div class="pic xhero">
+    <div class="reel" aria-hidden="true">
       <img src="img/hero.jpg" alt="" width="840" height="935">
       <img src="img/stunt.jpg" alt="" width="1080" height="880" loading="lazy">
       <img src="img/live.jpg" alt="" width="780" height="1070" loading="lazy">
       <img src="img/galleries.jpg" alt="" width="1080" height="670" loading="lazy">
+    </div>
+    <div class="explorer">
+      <span class="xkick">Find your event</span>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="cam" id="cam">
+          <div class="cbody">
+            <div class="ctop"><span class="cbtn"></span><span class="cflashbox"></span></div>
+            <img class="cmark" src="img/logo-mark.svg" alt="">
+            <span class="cled"></span>
+            <div class="lens"><div class="ring" style="--d:8px"></div><div class="ring" style="--d:16px"></div><div class="ring" style="--d:24px"></div><div class="ring" style="--d:32px"></div><div class="ring glass" style="--d:40px"><img class="aperture" src="img/shutter-white.svg" alt=""></div></div>
+          </div>
+        </div>
+        <div class="flash" id="flash"></div>
+      </div>
+      <div class="xnav">
+        <button type="button" class="xbtn" id="xprev" aria-label="Previous event producer">‹</button>
+        <div aria-live="polite"><span class="xcount" id="xcount"></span><img id="xlogo" class="xlogo" src="" alt=""><span class="xname" id="xname"></span></div>
+        <button type="button" class="xbtn" id="xnext" aria-label="Next event producer">›</button>
+      </div>
+      <a class="btn" href="#events" id="xgo">View events</a>
+      <p class="hint">Swipe the camera or tap the arrows.</p>
     </div>
   </div>
 </section>
@@ -331,20 +365,6 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
     <span class="label">Galleries</span>
     <h2>Find your <em>photos.</em></h2>
     <p class="lead">Choose the event producer, then your event. Purchase and download all in one place.</p>
-    <div class="explorer">
-      <div class="stage" id="stage" aria-hidden="true">
-        <div class="cam" id="cam"><div class="cbody"><div class="ctop"></div><div class="cbrand">PRO ACTION</div>
-          <div class="lens"><div class="ring" style="--d:7px"></div><div class="ring" style="--d:14px"></div><div class="ring" style="--d:21px"></div><div class="ring" style="--d:28px"></div><div class="ring glass" style="--d:35px"><div class="aperture"></div></div></div>
-        </div></div>
-      </div>
-      <div class="xnav">
-        <button type="button" class="xbtn" id="xprev" aria-label="Previous producer">‹</button>
-        <div aria-live="polite"><span class="xcount" id="xcount"></span><img id="xlogo" class="xlogo" src="" alt=""><span class="xname" id="xname"></span></div>
-        <button type="button" class="xbtn" id="xnext" aria-label="Next producer">›</button>
-      </div>
-      <a class="btn" href="#evlist" id="xgo">View events</a>
-      <p class="hint">Swipe the camera or use the arrows.</p>
-    </div>
     <label class="find"><span class="sr">Search events</span><input id="q" type="search" placeholder="Search event, gym or city…" autocomplete="off"></label>
     <div class="prods" id="prods" role="tablist" aria-label="Event producers"></div>
     <div id="evlist"></div>
@@ -502,7 +522,8 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
   el('q').addEventListener('input',draw);
   let xi=0,turn=-30,sx=null;
   const xr=()=>{const P=producers[xi];el('cam').style.setProperty('--turn',turn+'deg');el('xcount').textContent=(xi+1)+' / '+producers.length;el('xlogo').src=P.logo;el('xlogo').alt=P.n+' logo';el('xname').textContent=P.n;el('xgo').textContent='View '+P.n+' events'};
-  const xs=d=>{xi=(xi+d+producers.length)%producers.length;turn+=d*175;xr();prod=producers[xi].id;draw()};
+  const fl=()=>{const f=el('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
+  const xs=d=>{xi=(xi+d+producers.length)%producers.length;turn+=d*180;fl();xr();prod=producers[xi].id;draw()};
   el('xprev').onclick=()=>xs(-1);el('xnext').onclick=()=>xs(1);
   const st=el('stage');st.addEventListener('pointerdown',e=>{sx=e.clientX;st.setPointerCapture(e.pointerId)});
   st.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>32)xs(d<0?1:-1);else xs(1)});
