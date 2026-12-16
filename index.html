@@ -413,15 +413,18 @@ details.ev[open] summary i{transform:rotate(90deg)}
 @media (max-width:760px){.g3-stage{height:320px}.g3-lens{width:290px;height:290px;margin:-145px 0 0 -145px}.phead{gap:14px}.part{width:64px;height:64px}.p-lens .pglass{inset:18px}}
 @media (prefers-reduced-motion:reduce){.part,.g3-lens{transition:none}.g3-card.front,.g3-card.cta,.book::before{animation:none}}
 /* floating camera that stays with you while scrolling */
-.fsd{position:absolute;right:-6px;top:52px;width:44px;height:58px;border-radius:4px 12px 4px 4px;background:linear-gradient(160deg,#2b2f38,#0f1116);border:1px solid #9aa3b5;display:grid;place-content:center;text-align:center;transform:translate3d(calc(var(--sd,0)*130px),calc(var(--sd,0)*-20px),calc(var(--sd,0)*30px)) rotate(calc(var(--sd,0)*18deg));opacity:calc(var(--sd,0)*4);box-shadow:0 0 14px #fb029e88}
+.fsd{position:absolute;right:-6px;top:52px;width:44px;height:58px;border-radius:4px 12px 4px 4px;background:linear-gradient(160deg,#2b2f38,#0f1116);border:1px solid #9aa3b5;display:grid;place-content:center;text-align:center;transform:translate3d(calc(var(--sd,0)*170px),calc(var(--sd,0)*-60px),calc(var(--sd,0)*40px)) rotate(calc(var(--sd,0)*18deg));opacity:calc(var(--sd,0)*4);box-shadow:0 0 14px #fb029e88}
 .fsd b{font:900 11px var(--m);color:var(--pink)}
 .fsd small{font-size:8px;color:#fff}
 .fsd::before{content:"";position:absolute;left:5px;right:5px;bottom:4px;height:10px;background:repeating-linear-gradient(90deg,#e8c14a 0 4px,transparent 4px 7px)}
-.fsn{position:absolute;left:107px;top:46px;width:88px;height:70px;border-radius:6px;background:linear-gradient(135deg,#3b2a55,#120a1e);border:2px solid #e8c14a;display:grid;place-items:center;transform:translate3d(0,calc(var(--sn,0)*-150px),calc(var(--sn,0)*70px)) rotateX(calc(var(--sn,0)*-25deg));opacity:calc(var(--sn,0)*4);box-shadow:0 0 22px #7a01fbaa}
+.fsn{position:absolute;left:107px;top:46px;width:88px;height:70px;border-radius:6px;background:linear-gradient(135deg,#3b2a55,#120a1e);border:2px solid #e8c14a;display:grid;place-items:center;transform:translate3d(calc(var(--sn,0)*-30px),calc(var(--sn,0)*-190px),calc(var(--sn,0)*90px)) rotateX(calc(var(--sn,0)*-25deg));opacity:calc(var(--sn,0)*4);box-shadow:0 0 22px #7a01fbaa}
 .fsn i{width:60px;height:44px;border-radius:3px;background:conic-gradient(from 45deg,#5bd1ff,#b04dff,#ff4fd8,#5bd1ff);filter:saturate(1.3);box-shadow:inset 0 0 0 1px #fff6}
 .fsn::before,.fsn::after{content:"";position:absolute;left:8px;right:8px;height:5px;background:repeating-linear-gradient(90deg,#e8c14a 0 3px,transparent 3px 6px)}
 .fsn::before{top:-7px}.fsn::after{bottom:-7px}
-.fly .lens{transform:translate3d(0,calc(var(--p)*40px + var(--lo,0)*30px),calc(var(--p)*120px + var(--lo,0)*170px)) scale(calc(1 + var(--lo,0)*.15))}
+.fly .lens{transform:translate3d(calc(var(--lo,0)*-70px),calc(var(--lo,0)*120px),calc(var(--lo,0)*150px)) rotateZ(calc(var(--lo,0)*120deg)) scale(calc(1 + var(--lo,0)*.2))}
+.fly .ctop{translate:0 calc(var(--tp,0)*-110px)}
+.fly .cmark{translate:calc(var(--tp,0)*-80px) calc(var(--tp,0)*-70px)}
+.fly .cled{translate:calc(var(--tp,0)*60px) calc(var(--tp,0)*-80px)}
 
 .fly{position:fixed;left:0;top:0;z-index:40;width:290px;height:172px;pointer-events:none;opacity:0;transform-origin:0 0;will-change:transform,opacity;perspective:900px}
 .fly .fcam{cursor:pointer;pointer-events:auto;animation:float 5s ease-in-out infinite;transition:none}
@@ -516,7 +519,6 @@ details.ev[open] summary i{transform:rotate(90deg)}
 <section class="band svc3d" id="services">
   <div class="wrap">
     <div class="phead">
-      <div class="part p-lens" aria-hidden="true"><span class="pr" style="--d:0"></span><span class="pr" style="--d:1"></span><span class="pr" style="--d:2"></span><span class="pglass"><img src="img/shutter-white.svg" alt=""></span></div>
       <div><span class="label">Services · <b>02 The lens</b></span>
       <h2>Every moment, <em>covered.</em></h2></div>
     </div>
@@ -536,7 +538,6 @@ details.ev[open] summary i{transform:rotate(90deg)}
 <section class="band" id="how-to-buy" style="background:var(--graphite)">
   <div class="wrap">
     <div class="phead">
-      <div class="part p-btn" aria-hidden="true"><span class="pbase"></span><span class="pknob"></span></div>
       <div><span class="label">How to buy · <b>03 The shutter</b></span>
       <h2>From the mat to your <em>phone.</em></h2></div>
     </div>
@@ -556,7 +557,6 @@ details.ev[open] summary i{transform:rotate(90deg)}
     <div class="why">
       <div>
         <div class="phead">
-          <div class="part p-body" aria-hidden="true"><span class="pbody"><img src="img/logo-mark.svg" alt=""></span></div>
           <div><span class="label">Why us? · <b>04 The body</b></span>
           <h2>Photos that tell your <em>story.</em></h2></div>
         </div>
@@ -573,7 +573,6 @@ details.ev[open] summary i{transform:rotate(90deg)}
   <div class="wrap contact">
     <div>
       <div class="phead">
-        <div class="part p-flash" aria-hidden="true"><span class="pfl"></span></div>
         <div><span class="label">Contact · <b>05 The flash</b></span>
         <h2>Book a <em>call.</em></h2></div>
       </div>
@@ -808,8 +807,8 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
 <script>
 (()=>{
   // Poses per section: x,y as fraction of viewport (camera center), scale, turnY, tiltX, rotZ
-  const desk={home:[.75,.55,1,-28,-12,0,0,0,0,0],services:[.86,.22,.5,-40,-10,-8,.3,1,0,0],'how-to-buy':[.86,.6,.48,-150,-14,6,.2,0,1,0],about:[.9,.2,.45,30,-8,-6,.5,0,0,1],contact:[.52,.16,.42,-20,-16,4,0,0,0,0]};
-  const mob={home:[.5,.45,.8,-28,-12,0,0,0,0,0],services:[.86,.09,.26,-40,-10,-8,.3,1,0,0],'how-to-buy':[.86,.09,.26,-150,-14,6,.2,0,1,0],about:[.86,.09,.26,30,-8,-6,.5,0,0,1],contact:[.86,.09,.26,-20,-16,4,0,0,0,0]};
+  const desk={home:[.75,.55,1,-28,-12,0,0,0,0,0],services:[.86,.3,.55,-40,-10,-8,0,1,0,0],'how-to-buy':[.14,.38,.55,-150,-14,6,0,0,1,0],about:[.86,.36,.55,30,-8,-6,0,0,0,1],contact:[.5,.14,.45,-20,-16,0,0,0,0,0]};
+  const mob={home:[.5,.45,.8,-28,-12,0,0,0,0,0],services:[.74,.14,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.26,.14,.42,-150,-14,6,0,0,1,0],about:[.74,.14,.42,30,-8,-6,0,0,0,1],contact:[.5,.12,.4,-20,-16,0,0,0,0,0]};
   const fly=document.getElementById('fly'),fc=document.getElementById('fcam'),ff=document.getElementById('fflash');
   const ids=['home','services','how-to-buy','about','contact'],secs=ids.map(i=>document.getElementById(i));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -823,9 +822,10 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
     if(b){const start=a.offsetTop+a.offsetHeight*.55,end=b.offsetTop;t=Math.max(0,Math.min(1,(mid-start)/Math.max(1,end-start)))}
     const p1=P[ids[i]],p2=b?P[ids[i+1]]:p1,e=ease(t);
     const v=p1.map((x,j)=>lerp(x,p2[j],e)); const spin=e*360;
-    const arc=Math.sin(e*Math.PI);const W=290,H=172,x=v[0]*innerWidth-W*v[2]/2,y=v[1]*vh-H*v[2]/2-arc*vh*.12;
-    fc.style.setProperty('--p',(v[6]+arc*.7).toFixed(3));fc.style.setProperty('--lo',v[7].toFixed(3));fc.style.setProperty('--sd',v[8].toFixed(3));fc.style.setProperty('--sn',v[9].toFixed(3));
-    fly.style.transform=`translate3d(${x}px,${y}px,0) scale(${v[2]}) rotate(${v[5]}deg)`;
+    const arc=Math.sin(e*Math.PI);const W=290,H=172,x=v[0]*innerWidth-W*v[2]/2,y=v[1]*vh-H*v[2]/2+arc*vh*(innerWidth<820?.3:.12);
+    const ex=k=>Math.max(v[k],arc*(k==6?1:.85)).toFixed(3);
+    fc.style.setProperty('--tp',ex(6));fc.style.setProperty('--lo',ex(7));fc.style.setProperty('--sd',ex(8));fc.style.setProperty('--sn',ex(9));
+    fly.style.transform=`translate3d(${x}px,${y}px,0) scale(${v[2]}) rotate(${v[5]+arc*(i%2?-14:14)}deg)`;
     fc.style.transform=`rotateX(${v[4]}deg) rotateY(${v[3]+spin}deg)`;
     // hand-off from the hero camera: visible once the hero has mostly scrolled away
     const hero=secs[0],o=Math.max(0,Math.min(1,(scrollY-hero.offsetHeight*.45)/(hero.offsetHeight*.3)));
