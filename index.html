@@ -265,6 +265,31 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 .find{margin-top:24px}
 .svc-pics{background:#0b0b0d}
 .svc-pics img{object-fit:contain!important;object-position:50% 50%!important}
+
+/* 3D camera explorer */
+.explorer{text-align:center;margin:26px auto 6px;max-width:560px;padding:10px 0 4px;border-radius:24px;background:radial-gradient(ellipse at 50% 35%,#3a135a,transparent 70%)}
+.stage{height:210px;display:grid;place-items:center;perspective:680px;touch-action:pan-y;cursor:grab;user-select:none}
+.cam,.cbody,.lens,.ring{transform-style:preserve-3d}
+.cam{position:relative;width:196px;height:115px;transform:rotateX(-13deg) rotateY(var(--turn,-30deg));transition:transform .7s cubic-bezier(.22,.8,.32,1)}
+.cbody{position:absolute;inset:0;border:2px solid #fcb4f9;border-radius:16px;background:linear-gradient(128deg,#4b1b7b,#a40076 49%,#210d3b);box-shadow:inset 0 0 22px #f42cc982,0 0 40px #7a01fb66}
+.cbody:before{content:"";position:absolute;inset:0;border-radius:14px;background:#271139;transform:translateZ(-48px);border:2px solid #a84cd0}
+.cbody:after{content:"";position:absolute;left:100%;top:4px;height:103px;width:48px;background:linear-gradient(90deg,#a34ed2,#29153c);transform-origin:left;transform:rotateY(90deg)}
+.ctop{position:absolute;width:184px;height:48px;left:6px;top:0;background:linear-gradient(120deg,#c46cfe,#582371);transform-origin:top;transform:rotateX(-90deg);border-radius:6px}
+.cbrand{position:absolute;top:8px;left:10px;font:400 8px var(--m);letter-spacing:.14em}
+.lens{position:absolute;left:54px;top:16px;width:94px;height:94px}
+.ring{position:absolute;inset:0;border-radius:50%;border:4px solid #ed85ff;background:#27123c;transform:translateZ(var(--d));box-shadow:inset 0 0 13px #ea24af}
+.glass{display:grid;place-items:center;background:radial-gradient(circle at 34% 24%,#e6b6ff,#572caa 32%,#201238 62%);border:5px double #ffc0f6}
+.aperture{width:56px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#f989f1 0 55deg,#6f28a7 55deg 115deg,#e64cca 115deg 175deg,#582795 175deg 235deg,#f383ec 235deg 295deg,#8c35c3 295deg);display:grid;place-items:center;animation:spin 14s linear infinite}
+.aperture:after{content:"";width:31px;aspect-ratio:1;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);background:radial-gradient(circle at 33% 29%,#b7a1ff,#211343 48%,#130921)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.xnav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:12px;margin:0 auto 16px;max-width:460px}
+.xbtn{width:46px;height:46px;border-radius:50%;border:1px solid #b46fac;background:#241632;color:#fff;font-size:1.4rem;cursor:pointer;transition:box-shadow .2s}
+.xbtn:hover{box-shadow:var(--glow-p)}
+.xcount{display:block;font:400 11px var(--m);letter-spacing:.2em;color:#f3a4e4}
+.xlogo{display:block;width:min(100%,220px);height:90px;margin:8px auto 6px;object-fit:contain;filter:drop-shadow(0 0 12px #a73be588)}
+.xname{display:block;font:400 clamp(15px,2vw,20px) var(--m);text-transform:uppercase;letter-spacing:.08em}
+.explorer .hint{margin:10px auto 0;font-size:13px;color:var(--steel)}
+@media (prefers-reduced-motion:reduce){.cam{transition:none}.aperture{animation:none}}
 </style>
 </head>
 <body>
@@ -306,6 +331,20 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
     <span class="label">Galleries</span>
     <h2>Find your <em>photos.</em></h2>
     <p class="lead">Choose the event producer, then your event. Purchase and download all in one place.</p>
+    <div class="explorer">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="cam" id="cam"><div class="cbody"><div class="ctop"></div><div class="cbrand">PRO ACTION</div>
+          <div class="lens"><div class="ring" style="--d:7px"></div><div class="ring" style="--d:14px"></div><div class="ring" style="--d:21px"></div><div class="ring" style="--d:28px"></div><div class="ring glass" style="--d:35px"><div class="aperture"></div></div></div>
+        </div></div>
+      </div>
+      <div class="xnav">
+        <button type="button" class="xbtn" id="xprev" aria-label="Previous producer">‹</button>
+        <div aria-live="polite"><span class="xcount" id="xcount"></span><img id="xlogo" class="xlogo" src="" alt=""><span class="xname" id="xname"></span></div>
+        <button type="button" class="xbtn" id="xnext" aria-label="Next producer">›</button>
+      </div>
+      <a class="btn" href="#evlist" id="xgo">View events</a>
+      <p class="hint">Swipe the camera or use the arrows.</p>
+    </div>
     <label class="find"><span class="sr">Search events</span><input id="q" type="search" placeholder="Search event, gym or city…" autocomplete="off"></label>
     <div class="prods" id="prods" role="tablist" aria-label="Event producers"></div>
     <div id="evlist"></div>
@@ -423,16 +462,19 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
   // Zenfolio: events page and one album per event.
   const Z = 'https://proactionphotography.zenfoliosite.com/cali-showcase-1';
   // EVENT DATA: add one line per event. p = producer id, season = "2025-26", url = Zenfolio album.
+  const ZB='https://proactionphotography.zenfoliosite.com/cali-showcase-1/';
   const producers = [
-    {id:'cali', n:'Cali Showcase', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1'},
-    {id:'cheerpros', n:'CheerPros', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1'},
-    {id:'nrg', n:'NRG', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/nrg?ct=3&gt=1&st=1&id=23755fc6-1f5a-4bec-b35a-ef0c36b9b4c9&ff=1'}
+    {id:'cali', n:'Cali Showcase', logo:'img/logos/cali.webp', url:ZB.slice(0,-1)},
+    {id:'nrg', n:'NRG Dance and Cheer', logo:'img/logos/nrg.webp', url:ZB+'nrg?ct=3&gt=1&st=1&id=23755fc6-1f5a-4bec-b35a-ef0c36b9b4c9&ff=1'},
+    {id:'cheerpros', n:'CheerPros', logo:'img/logos/cheerpros.webp', url:ZB+'cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1'}
   ];
   const events = [
-    {p:'cali', n:'Cali Showcase 2026', season:'2025-26', date:'', city:'', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1', img:'img/galleries.jpg', alt:'Athletes celebrating on stage', gyms:'California All Stars, Thunder Clinic'},
-    {p:'cheerpros', n:'CheerPros', season:'2025-26', date:'', city:'', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1', img:'img/team.jpg', alt:'Team on stage'},
-    {p:'nrg', n:'NRG Dance and Cheer', season:'2025-26', date:'', city:'', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/nrg?ct=3&gt=1&st=1&id=23755fc6-1f5a-4bec-b35a-ef0c36b9b4c9&ff=1', img:'img/cover-nrg.jpg', alt:'NRG Dance and Cheer collage'},
-    {p:'nrg', n:'NRG first season', season:'2024-25', date:'', city:'', url:'', img:'img/live.jpg', alt:'Flyer in a heel stretch'}
+    {p:'cali', n:'Cali Showcase 2026', season:'2025-26', url:ZB.slice(0,-1), img:'img/galleries.jpg', alt:'Athletes celebrating on stage', gyms:'California All Stars, Thunder Clinic'},
+    {p:'nrg', n:'NRG Nationals', season:'2025-26', url:ZB+'nrg/nrg-2026/nrg-nationals?ct=3&gt=1&st=1&id=f5ff6c0f-3343-432d-bdcc-dff88ba76d07&ff=1', img:'img/cover-nrg.jpg', alt:'NRG Dance and Cheer collage'},
+    {p:'nrg', n:'Golden Championship', season:'2025-26', url:ZB+'nrg/nrg-2026/golden-championship?ct=3&gt=1&st=1&id=4a503fe5-1f50-4514-b39d-f1868501e9a4&ff=1', img:'img/stunt.jpg', alt:'Stunt group on stage'},
+    {p:'nrg', n:'Knott’s State Championship', season:'2025-26', url:ZB+'nrg/nrg-2026/knotts-state-championship?ct=3&gt=1&st=1&id=60d2ef80-b037-419a-8de0-99f952f931b2&ff=1', img:'img/hero.jpg', alt:'Athlete mid-jump under blue lights'},
+    {p:'nrg', n:'NRG', season:'2025-26', url:ZB+'nrg/nrg-2026/nrg-1?ct=2&gt=1&st=1&id=ec55e20a-7d8d-4f2c-84a0-865e8f137507&ff=1', img:'img/live.jpg', alt:'Flyer in a heel stretch'},
+    {p:'cheerpros', n:'CheerPros', season:'2025-26', url:ZB+'cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1', img:'img/team.jpg', alt:'Team on stage'}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const el = id => document.getElementById(id);
@@ -458,7 +500,16 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
   };
   draw();
   el('q').addEventListener('input',draw);
-  el('prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prod=b.dataset.p;draw()});
+  let xi=0,turn=-30,sx=null;
+  const xr=()=>{const P=producers[xi];el('cam').style.setProperty('--turn',turn+'deg');el('xcount').textContent=(xi+1)+' / '+producers.length;el('xlogo').src=P.logo;el('xlogo').alt=P.n+' logo';el('xname').textContent=P.n;el('xgo').textContent='View '+P.n+' events'};
+  const xs=d=>{xi=(xi+d+producers.length)%producers.length;turn+=d*175;xr();prod=producers[xi].id;draw()};
+  el('xprev').onclick=()=>xs(-1);el('xnext').onclick=()=>xs(1);
+  const st=el('stage');st.addEventListener('pointerdown',e=>{sx=e.clientX;st.setPointerCapture(e.pointerId)});
+  st.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>32)xs(d<0?1:-1);else xs(1)});
+  st.addEventListener('pointercancel',()=>sx=null);
+  el('xgo').addEventListener('click',()=>{prod=producers[xi].id;draw()});
+  xr();
+  el('prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prod=b.dataset.p;const k=producers.findIndex(p=>p.id==prod);if(k>=0&&k!=xi){turn+=(k>xi?1:-1)*175;xi=k;xr()}draw()});
 
 }
 </script>
