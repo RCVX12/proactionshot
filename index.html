@@ -54,6 +54,14 @@ nav a.hot{background:var(--pink);color:#fff;border-radius:40px;padding:12px 18px
 .hero .txt{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(40px,6vw,80px) max(5vw,16px)}
 .hero .pic{position:relative;overflow:hidden}
 .hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hero .reel{position:absolute;inset:0}
+.hero .reel img{position:absolute;inset:0;opacity:0;animation:reel 20s infinite;transform-origin:50% 30%}
+.hero .reel img:nth-child(1){opacity:1;animation-delay:0s}
+.hero .reel img:nth-child(2){animation-delay:5s}
+.hero .reel img:nth-child(3){animation-delay:10s}
+.hero .reel img:nth-child(4){animation-delay:15s}
+@keyframes reel{0%{opacity:0;transform:scale(1.02)}5%{opacity:1}25%{opacity:1}31%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){.hero .reel img{animation:none}.hero .reel img:not(:first-child){display:none}}
 .hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--black),transparent 30%)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .cta-card{position:absolute;right:max(3vw,16px);bottom:max(3vw,16px);z-index:1;width:min(calc(100% - 32px),320px);padding:20px;border-radius:18px;background:#0b0b0de0;border:1px solid #ffffff22}
@@ -178,7 +186,12 @@ footer .links a{text-decoration:none}
     </div>
   </div>
   <div class="pic">
-    <img src="img/hero.jpg" alt="Cheer athlete mid-jump on stage under blue lights" width="840" height="935">
+    <div class="reel" aria-label="Action photos from cheer events" role="img">
+      <img src="img/hero.jpg" alt="" width="840" height="935">
+      <img src="img/stunt.jpg" alt="" width="1080" height="880" loading="lazy">
+      <img src="img/live.jpg" alt="" width="780" height="1070" loading="lazy">
+      <img src="img/galleries.jpg" alt="" width="1080" height="670" loading="lazy">
+    </div>
   </div>
 </section>
 
