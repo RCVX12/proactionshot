@@ -245,6 +245,11 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 .svc-pics .dots i.on{width:22px;border-radius:6px;background:var(--pink);box-shadow:var(--glow-p)}
 .svc-pics .tap{position:absolute;right:14px;top:14px;z-index:2;font:400 10.5px var(--m);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:30px;background:#0b0b0dcc;border:1px solid #fb029e88;box-shadow:0 0 14px #fb029e44}
 .svc-pics:hover .tap{color:var(--pink)}
+
+.selfie{display:flex;gap:16px;align-items:center;max-width:720px;margin-top:22px;padding:16px 20px;border-radius:18px;background:linear-gradient(#141419,#141419) padding-box,var(--grad) border-box;border:1px solid transparent;box-shadow:0 0 30px #7a01fb33}
+.selfie .ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--grad);font-size:22px;box-shadow:var(--glow-p)}
+.selfie div{font-size:15.5px;color:#d6d9e0}
+.selfie b{color:#fff}
 </style>
 </head>
 <body>
@@ -286,6 +291,7 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
     <span class="label">Galleries</span>
     <h2>Find your <em>photos.</em></h2>
     <p class="lead">Pick your gym or event and open its album. Photos are bought and downloaded right there.</p>
+    <div class="selfie"><span class="ico" aria-hidden="true">◉</span><div><b>Find yourself with a selfie.</b> Open your album and tap <b>Face Finder</b>. Take a selfie and it shows every photo you are in, in seconds.</div></div>
     <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
     <label class="find"><span class="sr">Search events</span><input id="q" type="search" placeholder="Search your gym or event…" autocomplete="off"></label>
     <div class="ev" id="evs"></div>
@@ -335,7 +341,7 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
     <p class="lead">Four steps and you are done. Checkout is secure through our Zenfolio store.</p>
     <ol class="steps">
       <li><small>Galleries</small><h3>Find your event</h3><p>By date, gym or competition name.</p></li>
-      <li><small>Select</small><h3>Find your photos</h3><p>Browse by team or division and mark your favorites.</p></li>
+      <li><small>Select</small><h3>Find your photos</h3><p>Use Face Finder with a selfie, or browse by team or division.</p></li>
       <li><small>Format</small><h3>Choose your format</h3><p>Digital download, prints or the full athlete package.</p></li>
       <li><small>Delivery</small><h3>Pay and download</h3><p>Get your photos instantly or by email.</p></li>
     </ol>
