@@ -251,7 +251,6 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 .selfie div{font-size:15.5px;color:#d6d9e0}
 .selfie b{color:#fff}
 
-<<<<<<< HEAD
 .prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:18px 0 8px}
 .prods button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--graphite);color:#fff;cursor:pointer;text-align:left;transition:border-color .25s,box-shadow .25s,transform .25s}
 .prods button b{font:400 14px var(--m);letter-spacing:.1em;text-transform:uppercase}
@@ -264,10 +263,8 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 .card.off:hover{transform:none;box-shadow:none;border-color:transparent}
 .card .soon{position:absolute;left:12px;top:12px;font:400 10px var(--m);letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:20px;background:#0b0b0dd9;border:1px solid #ffffff44}
 .find{margin-top:24px}
-=======
 .svc-pics{background:#0b0b0d}
 .svc-pics img{object-fit:contain!important;object-position:50% 50%!important}
->>>>>>> main
 </style>
 </head>
 <body>
@@ -308,22 +305,12 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
   <div class="wrap">
     <span class="label">Galleries</span>
     <h2>Find your <em>photos.</em></h2>
-<<<<<<< HEAD
     <p class="lead">Choose the event producer, then your event. Purchase and download all in one place.</p>
     <label class="find"><span class="sr">Search events</span><input id="q" type="search" placeholder="Search event, gym or city…" autocomplete="off"></label>
     <div class="prods" id="prods" role="tablist" aria-label="Event producers"></div>
     <div id="evlist"></div>
     <p class="empty" id="none" hidden>No match yet. Try another name, or <a class="more" href="#contact">ask us →</a></p>
     <div class="selfie"><span class="ico" aria-hidden="true">◉</span><div><b>Find yourself with a selfie.</b> Open your album and tap <b>Face Finder</b>. Take a selfie and it shows every photo you are in, in seconds.</div></div>
-=======
-    <p class="lead">Pick your gym or event and open its album. Purchase and download all in one place.</p>
-    <div class="selfie"><span class="ico" aria-hidden="true">◉</span><div><b>Find yourself with a selfie.</b> Open your album and tap <b>Face Finder</b>. Take a selfie and it shows every photo you are in, in seconds.</div></div>
-    <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
-    <label class="find"><span class="sr">Search events</span><input id="q" type="search" placeholder="Search your gym or event…" autocomplete="off"></label>
-    <div class="ev" id="evs"></div>
-    <p class="empty" id="none" hidden>No match yet. <a class="more" href="https://proactionphotography.zenfoliosite.com/cali-showcase-1" target="_blank" rel="noopener">See all events →</a></p>
-    <p style="margin-top:20px"><a class="more" href="https://proactionphotography.zenfoliosite.com/cali-showcase-1" target="_blank" rel="noopener">See all events →</a></p>
->>>>>>> main
   </div>
 </section>
 
@@ -466,28 +453,12 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
       return `<button role="tab" aria-selected="${prod==p.id}" data-p="${p.id}"><b>${esc(p.n)}</b><small>${c} event${c==1?'':'s'}</small></button>`}).join('');
     const list=events.filter(e=>(prod=='all'||e.p==prod)&&(!q||[e.n,e.city,e.gyms,e.date,(producers.find(p=>p.id==e.p)||{}).n].join(' ').toLowerCase().includes(q)));
     el('none').hidden=list.length>0;
-<<<<<<< HEAD
     const seasons=[...new Set(list.map(e=>e.season))].sort().reverse();
     el('evlist').innerHTML=seasons.map(se=>`<h3 class="season">${esc(seasonName(se))}</h3><div class="ev">${list.filter(e=>e.season==se).map(card).join('')}</div>`).join('');
   };
   draw();
   el('q').addEventListener('input',draw);
   el('prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prod=b.dataset.p;draw()});
-=======
-    el('evs').innerHTML = list.map(e => `
-      <a class="card" href="${esc(e.url || Z)}" target="_blank" rel="noopener">
-        <div class="photo"><img src="${esc(e.img)}" alt="${esc(e.alt)}" loading="lazy"></div>
-        <div class="body">
-          <h3>${esc(e.n)}</h3>
-          <span class="meta">Open album <span style="color:var(--pink)">→</span></span>
-        </div>
-      </a>`).join('');
-  };
-  draw();
-  el('q').addEventListener('input',e=>draw(e.target.value));
-  const names=events.map(e=>`<a href="${esc(e.url||Z)}" tabindex="-1" target="_blank" rel="noopener">${esc(e.n)}</a><i>✦</i>`).join('');
-  el('mq').innerHTML=names+names+names+names;
->>>>>>> main
 
 }
 </script>
