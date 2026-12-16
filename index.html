@@ -42,7 +42,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 header{position:sticky;top:0;z-index:10;background:#0b0b0dee;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:88px;max-width:none;padding-inline:max(5vw,16px)}
 .logo{flex:none;display:block}
-.logo img{width:300px;max-width:72vw;height:auto}
+.logo{display:flex!important;align-items:center;gap:16px;text-decoration:none}
+.logo img{width:134px;height:auto}
+.logo .tag{font:400 12px/1.5 var(--m);letter-spacing:.2em;text-transform:uppercase;color:#fff;border-left:1px solid #fb029e;padding-left:16px}
+.logo .tag em{font-style:normal;color:var(--pink);text-shadow:0 0 10px #fb029e88}
 nav{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none;padding:4px}
 nav a{flex:none;text-decoration:none;font-size:11px;padding:12px 12px;color:#d6d9e0}
 nav a:hover{color:var(--pink)}
@@ -153,7 +156,7 @@ textarea{min-height:120px;resize:vertical}
 
 footer{border-top:1px solid #ffffff14;padding-block:40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:22px 32px;justify-content:space-between;align-items:center;padding-inline:max(5vw,16px);max-width:none}
-footer .logo img{width:300px}
+footer .logo img{width:134px}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:10.5px}
 footer .links a{text-decoration:none}
 .credit{font-size:10px;color:var(--steel)}
@@ -241,7 +244,7 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#home" aria-label="PRO ACTION, home"><img src="img/logo-horizontal.svg" alt="PRO ACTION Sports Photography, Look like a pro" width="300" height="67"></a>
+    <a class="logo" href="#home" aria-label="ProAction Shot, home"><img src="img/logo-mark.svg" alt="PRO ACTION" width="134" height="67"><span class="tag">Look like<br>a <em>pro.</em></span></a>
     <nav aria-label="Sections">
       <a href="#events">Galleries</a>
       <a href="#services">Services</a>
@@ -374,7 +377,7 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#home"><img src="img/logo-horizontal.svg" alt="PRO ACTION Sports Photography" width="300" height="67"></a>
+    <a class="logo" href="#home"><img src="img/logo-mark.svg" alt="PRO ACTION" width="134" height="67"><span class="tag">Look like<br>a <em>pro.</em></span></a>
     <div class="links"><a href="#events">Galleries</a><a href="#services">Services</a><a href="#contact">Book</a></div>
     <span class="credit">Sports photography · <b>@proactionshot</b></span>
     <span class="credit">An <b>RCVX</b> brand · © 2026 ProActionShot</span>
@@ -386,9 +389,9 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
   // Zenfolio: events page and one album per event.
   const Z = 'https://proactionphotography.zenfoliosite.com/cali-showcase-1';
   const events = [
-    {n:'California All Stars', t:'Cali Showcase', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/california-all-starts?ct=3&gt=1&st=1&id=45978760-a8d2-43dd-b0d1-93fecd41279e&ff=1', img:'img/galleries.jpg', alt:'Athletes celebrating on stage'},
-    {n:'NRG', t:'Cali Showcase', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/nrg?ct=3&gt=1&st=1&id=23755fc6-1f5a-4bec-b35a-ef0c36b9b4c9&ff=1', img:'img/live.jpg', alt:'Flyer in a heel stretch'},
-    {n:'CheerPros', t:'Cali Showcase', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1', img:'img/team.jpg', alt:'Team pyramid on stage'},
+    {n:'California All Stars', t:'Gym', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/california-all-starts?ct=3&gt=1&st=1&id=45978760-a8d2-43dd-b0d1-93fecd41279e&ff=1', img:'img/galleries.jpg', alt:'Athletes celebrating on stage'},
+    {n:'NRG', t:'Gym', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/nrg?ct=3&gt=1&st=1&id=23755fc6-1f5a-4bec-b35a-ef0c36b9b4c9&ff=1', img:'img/live.jpg', alt:'Flyer in a heel stretch'},
+    {n:'CheerPros', t:'Gym', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1', img:'img/team.jpg', alt:'Team pyramid on stage'},
     {n:'Thunder Clinic', t:'Clinic', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/thunder-clinic?ct=2&gt=1&st=1&id=5c088f67-6884-41ec-bfcb-eb8a9b5cafdc&ff=1', img:'img/flyer-bw.jpg', alt:'Black and white photo of a flyer in the air'}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
