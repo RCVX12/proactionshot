@@ -250,6 +250,19 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 .selfie .ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--grad);font-size:22px;box-shadow:var(--glow-p)}
 .selfie div{font-size:15.5px;color:#d6d9e0}
 .selfie b{color:#fff}
+
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:18px 0 8px}
+.prods button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--graphite);color:#fff;cursor:pointer;text-align:left;transition:border-color .25s,box-shadow .25s,transform .25s}
+.prods button b{font:400 14px var(--m);letter-spacing:.1em;text-transform:uppercase}
+.prods button small{font-size:13px;color:var(--steel)}
+.prods button:hover{border-color:#7a01fb;transform:translateY(-3px)}
+.prods button[aria-selected=true]{border-color:var(--pink);box-shadow:var(--glow-p),inset 0 0 0 1px var(--pink);background:linear-gradient(135deg,#7a01fb22,#fb029e22),var(--graphite)}
+.season{margin:34px 0 0;font-size:13px;letter-spacing:.2em;color:var(--steel);display:flex;align-items:center;gap:14px}
+.season::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#7a01fb88,transparent)}
+.card.off{opacity:.6;cursor:default}
+.card.off:hover{transform:none;box-shadow:none;border-color:transparent}
+.card .soon{position:absolute;left:12px;top:12px;font:400 10px var(--m);letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:20px;background:#0b0b0dd9;border:1px solid #ffffff44}
+.find{margin-top:24px}
 </style>
 </head>
 <body>
@@ -290,13 +303,12 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
   <div class="wrap">
     <span class="label">Galleries</span>
     <h2>Find your <em>photos.</em></h2>
-    <p class="lead">Pick your gym or event and open its album. Photos are bought and downloaded right there.</p>
+    <p class="lead">Choose the event producer, then your event. Photos are bought and downloaded right in the album.</p>
+    <label class="find"><span class="sr">Search events</span><input id="q" type="search" placeholder="Search event, gym or city…" autocomplete="off"></label>
+    <div class="prods" id="prods" role="tablist" aria-label="Event producers"></div>
+    <div id="evlist"></div>
+    <p class="empty" id="none" hidden>No match yet. Try another name, or <a class="more" href="#contact">ask us →</a></p>
     <div class="selfie"><span class="ico" aria-hidden="true">◉</span><div><b>Find yourself with a selfie.</b> Open your album and tap <b>Face Finder</b>. Take a selfie and it shows every photo you are in, in seconds.</div></div>
-    <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
-    <label class="find"><span class="sr">Search events</span><input id="q" type="search" placeholder="Search your gym or event…" autocomplete="off"></label>
-    <div class="ev" id="evs"></div>
-    <p class="empty" id="none" hidden>No match yet. <a class="more" href="https://proactionphotography.zenfoliosite.com/cali-showcase-1">See all events →</a></p>
-    <p style="margin-top:20px"><a class="more" href="https://proactionphotography.zenfoliosite.com/cali-showcase-1">See all events →</a></p>
   </div>
 </section>
 
@@ -408,35 +420,43 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 {
   // Zenfolio: events page and one album per event.
   const Z = 'https://proactionphotography.zenfoliosite.com/cali-showcase-1';
+  // EVENT DATA: add one line per event. p = producer id, season = "2025-26", url = Zenfolio album.
+  const producers = [
+    {id:'cali', n:'Cali Showcase', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1'},
+    {id:'cheerpros', n:'CheerPros', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1'},
+    {id:'nrg', n:'NRG', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/nrg?ct=3&gt=1&st=1&id=23755fc6-1f5a-4bec-b35a-ef0c36b9b4c9&ff=1'}
+  ];
   const events = [
-    {n:'California All Stars', t:'Gym', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/california-all-starts?ct=3&gt=1&st=1&id=45978760-a8d2-43dd-b0d1-93fecd41279e&ff=1', img:'img/galleries.jpg', alt:'Athletes celebrating on stage'},
-    {n:'NRG', t:'Gym', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/nrg?ct=3&gt=1&st=1&id=23755fc6-1f5a-4bec-b35a-ef0c36b9b4c9&ff=1', img:'img/cover-nrg.jpg', alt:'NRG Dance and Cheer: collage of cheer and dance photos around the NRG logo'},
-    {n:'CheerPros', t:'Gym', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1', img:'img/team.jpg', alt:'Team pyramid on stage'},
-    {n:'Thunder Clinic', t:'Clinic', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/thunder-clinic?ct=2&gt=1&st=1&id=5c088f67-6884-41ec-bfcb-eb8a9b5cafdc&ff=1', img:'img/flyer-bw.jpg', alt:'Black and white photo of a flyer in the air'}
+    {p:'cali', n:'Cali Showcase 2026', season:'2025-26', date:'', city:'', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1', img:'img/galleries.jpg', alt:'Athletes celebrating on stage', gyms:'California All Stars, Thunder Clinic'},
+    {p:'cheerpros', n:'CheerPros', season:'2025-26', date:'', city:'', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1', img:'img/team.jpg', alt:'Team on stage'},
+    {p:'nrg', n:'NRG Dance and Cheer', season:'2025-26', date:'', city:'', url:'https://proactionphotography.zenfoliosite.com/cali-showcase-1/nrg?ct=3&gt=1&st=1&id=23755fc6-1f5a-4bec-b35a-ef0c36b9b4c9&ff=1', img:'img/cover-nrg.jpg', alt:'NRG Dance and Cheer collage'},
+    {p:'nrg', n:'NRG first season', season:'2024-25', date:'', city:'', url:'', img:'img/live.jpg', alt:'Flyer in a heel stretch'}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const el = id => document.getElementById(id);
 
 
 
-  const draw = (q='') => {
-    q=q.trim().toLowerCase();
-    const list=events.filter(e=>!q||(e.n+' '+e.t).toLowerCase().includes(q));
+  let prod='all';
+  const seasonName = x => { const [a,b]=x.split('-'); return `${a}–${b} season`; };
+  const card = e => { const P=producers.find(p=>p.id==e.p); const meta=[e.date,e.city].filter(Boolean).join(' · ');
+    const inner=`<div class="photo"><img src="${esc(e.img)}" alt="${esc(e.alt)}" loading="lazy">${e.url?'':'<span class="soon">Coming soon</span>'}</div>
+      <div class="body"><span class="kicker" style="margin-bottom:6px;font-size:10.5px">${esc(P?P.n:'')}</span><h3>${esc(e.n)}</h3>
+      ${meta?`<span class="meta">${esc(meta)}</span>`:''}${e.gyms?`<span class="meta">${esc(e.gyms)}</span>`:''}
+      <span class="meta" style="margin-top:auto;padding-top:10px">${e.url?'Open album <span style="color:var(--pink)">→</span>':'Album opens after the event'}</span></div>`;
+    return e.url?`<a class="card" href="${esc(e.url)}">${inner}</a>`:`<div class="card off">${inner}</div>`; };
+  const draw = () => {
+    const q=el('q').value.trim().toLowerCase();
+    el('prods').innerHTML=[{id:'all',n:'All events'},...producers].map(p=>{const c=events.filter(e=>p.id=='all'||e.p==p.id).length;
+      return `<button role="tab" aria-selected="${prod==p.id}" data-p="${p.id}"><b>${esc(p.n)}</b><small>${c} event${c==1?'':'s'}</small></button>`}).join('');
+    const list=events.filter(e=>(prod=='all'||e.p==prod)&&(!q||[e.n,e.city,e.gyms,e.date,(producers.find(p=>p.id==e.p)||{}).n].join(' ').toLowerCase().includes(q)));
     el('none').hidden=list.length>0;
-    el('evs').innerHTML = list.map(e => `
-      <a class="card" href="${esc(e.url || Z)}">
-        <div class="photo"><img src="${esc(e.img)}" alt="${esc(e.alt)}" loading="lazy"></div>
-        <div class="body">
-          <span class="kicker" style="margin-bottom:6px;font-size:10.5px">${esc(e.t)}</span>
-          <h3>${esc(e.n)}</h3>
-          <span class="meta">Open album <span style="color:var(--pink)">→</span></span>
-        </div>
-      </a>`).join('');
+    const seasons=[...new Set(list.map(e=>e.season))].sort().reverse();
+    el('evlist').innerHTML=seasons.map(se=>`<h3 class="season">${esc(seasonName(se))}</h3><div class="ev">${list.filter(e=>e.season==se).map(card).join('')}</div>`).join('');
   };
   draw();
-  el('q').addEventListener('input',e=>draw(e.target.value));
-  const names=events.map(e=>`<a href="${esc(e.url||Z)}" tabindex="-1">${esc(e.n)}</a><i>✦</i>`).join('');
-  el('mq').innerHTML=names+names+names+names;
+  el('q').addEventListener('input',draw);
+  el('prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prod=b.dataset.p;draw()});
 
 }
 </script>
