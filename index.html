@@ -144,7 +144,7 @@ nav a.hot{background:var(--pink);color:#fff;border-radius:40px;padding:12px 18px
 dl{display:grid;gap:18px;margin:28px 0}
 dt{font-size:10.5px;color:var(--steel);margin-bottom:4px}
 dd{margin:0;font-weight:600;font-size:17px}
-form{display:grid;gap:16px;background:var(--black);border-radius:20px;padding:clamp(20px,3vw,32px)}
+form:not(.xsearch):not([method=dialog]){display:grid;gap:16px;background:var(--black);border-radius:20px;padding:clamp(20px,3vw,32px)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media (max-width:520px){.two{grid-template-columns:1fr}}
 label{display:grid;gap:6px;font-weight:600;font-size:14px}
@@ -200,8 +200,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pink);box-s
 body.has-cursor .cursor-glow{opacity:1}
 main,header,footer{position:relative}
 header{z-index:10}
-.card,.pk>div,.steps li,form{position:relative;isolation:isolate}
-.card::after,.pk>div::after,.steps li::after,form::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#fb029e30,transparent 60%)}
+.card,.pk>div,.steps li,form:not(.xsearch):not([method=dialog]){position:relative;isolation:isolate}
+.card::after,.pk>div::after,.steps li::after,form:not(.xsearch):not([method=dialog])::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#fb029e30,transparent 60%)}
 .card:hover::after,.pk>div:hover::after,.steps li:hover::after,form:hover::after{opacity:1}
 h1,h2{transition:text-shadow .3s}
 h1:hover,h2:hover{text-shadow:0 0 14px #ffffff55,0 0 34px #d804e966}
@@ -304,7 +304,8 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 dialog#albums{width:min(94vw,560px);max-height:88dvh;padding:22px;border:1px solid #fb029e88;border-radius:22px;background:#140b1f;color:#fff;box-shadow:0 0 60px #7a01fb66}
 dialog#albums::backdrop{background:#07040bdd;backdrop-filter:blur(4px)}
 .dtop{display:flex;align-items:center;gap:14px}
-.dtop h2{flex:1;margin:0;font-size:clamp(16px,3vw,22px)}
+.dtop form{flex:none}
+.dtop h2{flex:1;min-width:0;margin:0;font-size:clamp(16px,3vw,22px)}
 .dlogo{width:64px;height:48px;object-fit:contain;filter:drop-shadow(0 0 8px #a73be5aa)}
 .alist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
 .alist a{display:flex;align-items:center;gap:14px;padding:10px;border-radius:14px;background:#22142f;text-decoration:none;border:1px solid transparent;transition:border-color .2s,box-shadow .2s,transform .2s}
@@ -317,6 +318,38 @@ dialog#albums::backdrop{background:#07040bdd;backdrop-filter:blur(4px)}
 dialog#albums .more{display:inline-block;margin:18px 0 6px}
 dialog#albums .selfie{margin-top:14px}
 dialog#albums .season{margin-top:20px}
+.xtitle{margin:6px 0 16px;font-size:clamp(32px,4.6vw,54px);text-transform:none;letter-spacing:-.01em}
+.xsearch{position:relative;text-align:left;margin:0 auto 14px;max-width:460px;z-index:5}
+.xsearch label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.xsearch input{width:100%;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #ff9be688;background:#1c0b2ecc;color:#fff;font:inherit;font-size:16px}
+.xsearch input:focus{outline:none;border-color:var(--pink);box-shadow:var(--glow-p)}
+.xstatus{margin:8px 2px 0;font-size:13px;color:var(--steel)}
+.xresults{list-style:none;margin:6px 0 0;padding:0;max-height:300px;overflow:auto;border-radius:12px;display:grid;gap:6px}
+.xresults a{display:grid;gap:2px;padding:10px 14px;border-radius:12px;background:#22142f;text-decoration:none;font-weight:700;border:1px solid transparent}
+.xresults a:hover,.xresults a:focus{border-color:var(--pink);outline:none}
+.xresults small{font-weight:400;color:var(--steel)}
+.scene{position:absolute;inset:0 -8%;z-index:-1;overflow:hidden;border-radius:26px;pointer-events:none;mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:brightness(.6) saturate(1.05);opacity:0;transition:opacity .85s}
+.scene img.on{opacity:.8}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0910d9,transparent 30%,transparent 70%,#0b0910d9)}
+.stage{isolation:isolate}
+.stage.travel .cam{animation:fly .78s both}
+@keyframes fly{0%{opacity:1;scale:1}45%{opacity:0;scale:2.1;filter:blur(3px)}55%{opacity:0;scale:.4}100%{opacity:1;scale:1}}
+details.ev{border-radius:14px;background:#22142f;border:1px solid transparent}
+details.ev[open]{border-color:#fb029e66}
+details.ev summary{display:flex;align-items:center;gap:14px;padding:10px;cursor:pointer;list-style:none}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}
+details.ev summary span{flex:1;display:grid;gap:2px}
+details.ev summary i{font-style:normal;color:var(--pink);font-size:22px;transition:transform .2s}
+details.ev[open] summary i{transform:rotate(90deg)}
+.tlist{list-style:none;margin:0;padding:0 10px 12px;display:grid;gap:6px;max-height:320px;overflow:auto}
+.tlist a{display:block;padding:9px 12px;border-radius:10px;background:#140b1f;text-decoration:none;font-size:14px;font-weight:700;border:1px solid transparent}
+.tlist a:hover{border-color:var(--pink)}
+.tlist li+li a{text-transform:uppercase}
+.tlist li:first-child a{color:var(--pink)}
+@media (max-width:820px){.xtitle{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.stage.travel .cam{animation:none}.scene img{transition:none}}
 </style>
 </head>
 <body>
@@ -351,8 +384,16 @@ dialog#albums .season{margin-top:20px}
       <img src="img/galleries.jpg" alt="" width="1080" height="670" loading="lazy">
     </div>
     <div class="explorer">
-      <span class="xkick">Find your event</span>
+      <span class="xkick">ProAction Shot</span>
+      <h2 class="xtitle">Find your event.</h2>
+      <form class="xsearch" id="xsearch" role="search" autocomplete="off">
+        <label for="xq">Search by team or event</label>
+        <input id="xq" type="search" placeholder="Rangers, Westcliff, NRG Nationals…" enterkeyhint="search">
+        <p class="xstatus" id="xstatus" aria-live="polite" hidden></p>
+        <ul class="xresults" id="xresults"></ul>
+      </form>
       <div class="stage" id="stage" aria-hidden="true">
+        <div class="scene"><img alt=""><img alt=""></div>
         <div class="cam" id="cam">
           <div class="cbody">
             <div class="ctop"><span class="cbtn"></span><span class="cflashbox"></span></div>
@@ -369,7 +410,7 @@ dialog#albums .season{margin-top:20px}
         <button type="button" class="xbtn" id="xnext" aria-label="Next event producer">›</button>
       </div>
       <button type="button" class="btn" id="xgo">View events</button>
-      <p class="hint">Swipe the camera or tap the arrows.</p>
+      <p class="hint">Swipe the camera or use the arrows to browse.</p>
     </div>
   </div>
 </section>
@@ -487,45 +528,133 @@ dialog#albums .season{margin-top:20px}
 
 <script>
 {
-  // Zenfolio: events page and one album per event.
-  const Z = 'https://proactionphotography.zenfoliosite.com/cali-showcase-1';
-  // EVENT DATA: add one line per event. p = producer id, season = "2025-26", url = Zenfolio album.
+  // Zenfolio data (from the camera demo). Add events under seasons, team galleries under teamsByEvent.
   const ZB='https://proactionphotography.zenfoliosite.com/cali-showcase-1/';
   const producers = [
-    {id:'cali', n:'Cali Showcase', logo:'img/logos/cali.webp', url:ZB.slice(0,-1)},
-    {id:'nrg', n:'NRG Dance and Cheer', logo:'img/logos/nrg.webp', url:ZB+'nrg?ct=3&gt=1&st=1&id=23755fc6-1f5a-4bec-b35a-ef0c36b9b4c9&ff=1'},
-    {id:'cheerpros', n:'CheerPros', logo:'img/logos/cheerpros.webp', url:ZB+'cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1'}
+    {n:'California All Stars', t:'California All Stars', logo:'img/logos/cali.webp', path:'california-all-starts?ct=3&gt=1&st=1&id=45978760-a8d2-43dd-b0d1-93fecd41279e&ff=1', scenes:['cali-1','cali-2']},
+    {n:'NRG', t:'NRG Dance and Cheer', logo:'img/logos/nrg.webp', path:'nrg?ct=3&gt=1&st=1&id=23755fc6-1f5a-4bec-b35a-ef0c36b9b4c9&ff=1', scenes:['nrg-1','nrg-2']},
+    {n:'CheerPros', t:'CheerPros', logo:'img/logos/cheerpros.webp', path:'cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1', scenes:['cheerpros-1','cheerpros-2']}
   ];
-  const events = [
-    {p:'cali', n:'Cali Showcase 2026', season:'2025-26', url:ZB.slice(0,-1), img:'img/galleries.jpg', alt:'Athletes celebrating on stage', gyms:'California All Stars, Thunder Clinic'},
-    {p:'nrg', n:'NRG Nationals', season:'2025-26', url:ZB+'nrg/nrg-2026/nrg-nationals?ct=3&gt=1&st=1&id=f5ff6c0f-3343-432d-bdcc-dff88ba76d07&ff=1', img:'img/cover-nrg.jpg', alt:'NRG Dance and Cheer collage'},
-    {p:'nrg', n:'Golden Championship', season:'2025-26', url:ZB+'nrg/nrg-2026/golden-championship?ct=3&gt=1&st=1&id=4a503fe5-1f50-4514-b39d-f1868501e9a4&ff=1', img:'img/stunt.jpg', alt:'Stunt group on stage'},
-    {p:'nrg', n:'Knott’s State Championship', season:'2025-26', url:ZB+'nrg/nrg-2026/knotts-state-championship?ct=3&gt=1&st=1&id=60d2ef80-b037-419a-8de0-99f952f931b2&ff=1', img:'img/hero.jpg', alt:'Athlete mid-jump under blue lights'},
-    {p:'nrg', n:'NRG', season:'2025-26', url:ZB+'nrg/nrg-2026/nrg-1?ct=2&gt=1&st=1&id=ec55e20a-7d8d-4f2c-84a0-865e8f137507&ff=1', img:'img/live.jpg', alt:'Flyer in a heel stretch'},
-    {p:'cheerpros', n:'CheerPros', season:'2025-26', url:ZB+'cheerpros?ct=3&gt=1&st=1&id=185d8923-4495-482a-bd43-1d4f96f082dd&ff=1', img:'img/team.jpg', alt:'Team on stage'}
+  const seasons = {
+    'California All Stars': [{year:2026, albums:[
+      ['Cali Showcase 2026','california-all-starts/cali-showcase-2026?ct=3&gt=1&st=1&id=ba488f9b-e5cd-4936-9716-18176eaab14d&ff=1','img/galleries.jpg']]}],
+    CheerPros: [{year:2026, albums:[
+      ['SoCal Championship 2026','cheerpros/socal-championship-2026?ct=3&gt=1&st=1&id=f3983164-c4b8-4410-8f08-9e46d2089ae9&ff=1','img/team.jpg'],
+      ['Nfinity Westcliff Showcase 2026','cheerpros/nfinity-westcliff-showcase-2026?ct=3&gt=1&st=1&id=0ab9d442-a089-492a-b067-66749ef97aa2&ff=1','img/stunt.jpg'],
+      ['Orange County Cheer and Dance Showcase','cheerpros/orange-county-cheer-and-dance-showcase?ct=3&gt=1&st=1&id=0a9be3ec-bc22-4bf4-bf42-8aca180a32b8&ff=1','img/live.jpg']]}],
+    NRG: [{year:2026, albums:[
+      ['NRG Nationals','nrg/nrg-2026/nrg-nationals?ct=3&gt=1&st=1&id=f5ff6c0f-3343-432d-bdcc-dff88ba76d07&ff=1','img/cover-nrg.jpg'],
+      ['Golden Championship','nrg/nrg-2026/golden-championship?ct=3&gt=1&st=1&id=4a503fe5-1f50-4514-b39d-f1868501e9a4&ff=1','img/stunt.jpg'],
+      ['Knott’s State Championship','nrg/nrg-2026/knotts-state-championship?ct=3&gt=1&st=1&id=60d2ef80-b037-419a-8de0-99f952f931b2&ff=1','img/hero.jpg'],
+      ['NRG','nrg/nrg-2026/nrg-1?ct=2&gt=1&st=1&id=ec55e20a-7d8d-4f2c-84a0-865e8f137507&ff=1','img/live.jpg']]}]
+  };
+  const teamsByEvent = [
+    ['California All Stars', 'Cali Showcase 2026', [
+      ['Rangers','rangers','765bb3e1-df50-49fd-a502-a73f53968325'],
+      ['Smoed','smoed-1','13cf6650-1517-43e1-863e-72f9ee928a08'],
+      ['Cali Coed','cali-coed','7b6fd3d0-5130-4401-8f5c-ac3dcce64b81'],
+      ['Reign','reign','a2d473f3-8d22-499d-96e8-5757dbc78dcd'],
+      ['Lady Bullets','lady-bullets-1','c5f93f13-9477-410e-9a1a-ac2f9946bc2f'],
+      ['Pink Army','pink-army','2dee258e-951b-4bed-9a3c-bd28579bd167'],
+      ['Glow','glow','89a03985-d1cc-4b01-bf24-b35ab9eecefe'],
+      ['Strikers','strikers','d1b0bae1-725f-4347-a760-d94f1287e113'],
+      ['Bombshells','bombshells','ca975785-51fb-4a65-9fff-5cc0634c3e9f'],
+      ['Electric','electric','04b5e317-7a17-476c-98c5-ee1161d44980'],
+      ['Fame','fame','cfbee608-8a04-4177-80b2-c028c35d0c8d'],
+      ['Platinum','platinum','c3d1e884-3a04-48c3-8157-1f3c15e0a0d5'],
+      ['Onyx','onyx','bf43d293-738b-4961-af88-36ec71d5af1b'],
+      ['Chaos','chaos','4c8699ee-6429-4de5-8145-ab6232095db5'],
+      ['Legends','legends','7b41be8a-024b-470d-91d7-39d7c710f3aa']
+    ]],
+    ['CheerPros', 'SoCal Championship 2026', [
+      ['Whittier Redskins Gremlins','whittier-redskins-gremlins','dee7657b-5347-4652-8003-87ba986384dd'],
+      ['Gardena Sweethearts 9U','gardena-sweethearts-9u','26042cc3-f9fe-413f-aac3-7b5c07545cba'],
+      ['Buena Park Lady Chargers 13U','buena-park-lady-chargers-13u','bce92c5c-bd79-487f-ac83-3d335b3075ea']
+    ]],
+    ['CheerPros', 'Nfinity Westcliff Showcase 2026', [
+      ['Summit HS Freshmen','01---summit-hs---hs-freshmen---novice-show-cheer','4a1e5e75-9440-4601-804f-5d643264e494'],
+      ['Hope International University, Stunt 1','12---hope-international-university---stunt-1-1','03743c21-237f-4542-8884-10964a37bc6d'],
+      ['Rise Up Athletics, Show Cheer 2','19---rise-up-athletics---show-cheer-2-1','b1e5c5f4-b094-444a-a07c-737753564acd']
+    ]],
+    ['CheerPros', 'Orange County Cheer and Dance Showcase', [
+      ['Westcliff University','westcliff-university','081de1f2-5c7d-4f9c-90e2-4a75e5457d80'],
+      ['Royal Force Athletics, Reign','royal-force-athletics---reign','bddab4fd-00d6-4521-9d6b-fd1de7d67d2c'],
+      ['Murrieta Mavericks Fearless','murrieta-mavericks-fearless','aa79517b-f46d-4cad-a01c-061e322eafe0'],
+      ['Long Beach Poly HS','long-beach-poly-hs','82536945-7f71-452c-8cd1-20455e694772']
+    ]]
   ];
+  const publishedGallerySlugs = {
+    'Cali Showcase 2026': 'glow|strikers|j3|bombshells|invy|pink-army|code-3|c3|electric|fame|platinum|onyx|legends|chaos|jsl4y|glamour|smoed-1|cali-coed|rangers|lady-bullets-1|spice|covert|crush|jr-gunz|bluettes|rapture|insidious|genesis|reign|lady-legacy|sugar|steel|j-glock|y2k|snipers|junior-black|majors|j2crew|luxury|bliss-mesa|halo|white-gold|royalty|code-blue|scandal|shazam|j-fab|blush|little-giants|lady-swagg|youth-ops|cobalt|mini-militia|surge|eclipse|sergeants|junior-gold|pistols|swat|loyalty|twilight|starlight|cadets|bliss-sm-2|pink-1|luis-angels-1|mini-mints|bb-gunz-1|tiny-divas|tiny-tanks|team-official-photo',
+    'SoCal Championship 2026': 'yac-elevate---tca-12u-l1|whittier-redskins-gremlins---level-2|whittier-redskins-jr-pee-wees|whittier-redskins-jr-gremlins|whittier-redskins-jr-midgets|whittier-redskins-jr-midgets---level-2|whittier-redskins-pee-wee|whittier-redskins-pee-wee---level-2|whittier-redskins-gremlins|whittier-redskins-cheer-mascots|gardena-sweethearts-9u|gardena-mohicans-powerpuff-gurlz|gardena-mohicans---12u|chino-lady-colts---tiny-mites|gardena-mohicans---11u|gardena-13u-slay-queenz|gardena-10u-dena-dollz|buena-park-lady-chargers-13u|chino-lady-colts---mitey-mites-2|buena-park-lady-chargers-10u|buena-park-lady-chargers-8u|buena-park-lady-chargers-6u|ady-aces---yic-14u-l1|yac-sprinkles---tca-6u-l1-limited-exhibition',
+    'Nfinity Westcliff Showcase 2026': '01---summit-hs---hs-freshmen---novice-show-cheer|12---hope-international-university---stunt-1-1|13---summit-hs---partner-stunt-1-1|14---westcliff-university---partner-stunt-2---dayton-and-jayci|15---hope-international-university---all-girl-group-stunt-2-1|16---summit-hs---partner-stunt-2-1|17---irvine-cheer-cranes---show-cheer|18---hope-international-university---all-girl-group-stunt-3-1|19---rise-up-athletics---show-cheer-2-1|20---summit-hs---hs-jv---coed-game-day|21---hope-international-university---stunt-2-1|22---summit-hs---hs-varsity---coed-game-day|23---rise-up-athletics---show-cheer-3-1|24---hope-international-university---game-day-1|25---valley-wide-elite-athletics---partner-stunt|26---beckman-hs---hs-varsity---show-cheer-2|27---hope-international-university---show-cheer-1-1|28---mt-san-antonio-college---show-cheer|29---hope-international-university---show-cheer-2-1|02---wilson-hs---hs-jv---show-cheer|03---summit-hs---hs-jv---intermediate-coed-show-cheer|04---hope-international-university---all-girl-group-stunt-1-1|05---rise-up-athletics---show-cheer-1-1|06---wilson-hs---hs-varsity---show-cheer|07---beckman-hs---hs-varsity---show-cheer-1|08---century-hs---hs-varsity---show-cheer|09---summit-hs---hs-varsity---intermediate-coed-show-cheer|11---westcliff-university---benjamin-and-ximena---partner-stunt',
+    'Orange County Cheer and Dance Showcase': 'westcliff-university|hoover-hs---small|savanna-hs|cerritos-hs---med|hoover-hs---large|summit-hs---peter--serenity|cerritos-hs---1|royal-force-athletics---rubiez|saint-barbara-school|rancho-viejo-ms|summit-hs---yadiel--rosie|summit-hs---1025-am|murrieta-mavericks-fearless|royal-force-athletics---reign|summit-hs---1050-am|cerritos-hs---2|schurr-hs---1040-am|schurr-hs---1110-am|summit-hs---1125-am|century-hs|long-beach-poly-hs|los-osos-hs'
+  };
+  const galleryLabels = {
+    'bliss-sm-2': 'BLISS SM', 'pink-1': 'PINK', 'luis-angels-1': "LUIS’ ANGELS",
+    'bb-gunz-1': 'BB GUNZ', 'j-fab': 'J-FAB', 'j-glock': 'J-GLOCK'
+  };
+  function galleryLabel(slug, eventName) {
+    if (galleryLabels[slug]) return galleryLabels[slug];
+    let label = slug;
+    if (eventName === 'Nfinity Westcliff Showcase 2026') {
+      label = label.replace(/^\d+---/, '').replace(/(-\d)-1$/, '$1').replace(/(game-day)-1$/, '$1');
+    }
+    return label.replaceAll('---', ' · ').replaceAll('--', ' & ').replaceAll('-', ' ').toUpperCase();
+  }
+  const eventTeams = new Map();
+  for (const [brand, eventName, teams] of teamsByEvent) {
+    const [, eventPath] = seasons[brand].flatMap(x=>x.albums).find(([name]) => name === eventName);
+    const dir = eventPath.split('?')[0];
+    const entries = teams.map(([name, slug, id]) => ({name, detail:eventName, path:dir+'/'+slug+'?ct=2&gt=1&st=1&id='+id+'&ff=1'}));
+    const known = new Set(teams.map(t => t[1]));
+    for (const slug of publishedGallerySlugs[eventName].split('|')) if (!known.has(slug)) entries.push({name:galleryLabel(slug, eventName), detail:eventName, path:dir+'/'+slug});
+    entries.sort((a,b) => a.name.localeCompare(b.name,'en',{numeric:true}));
+    eventTeams.set(eventPath, entries);
+  }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const el = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-
-
-  const seasonName = x => { const [a,b]=x.split('-'); return `${a}–${b} season`; };
-  const openAlbums = () => { const P=producers[xi]; const list=events.filter(e=>e.p==P.id);
-    el('dtitle').textContent=P.n; el('dlogo').src=P.logo; el('dlogo').alt=P.n+' logo'; el('dall').href=P.url;
-    const seasons=[...new Set(list.map(e=>e.season))].sort().reverse();
-    el('dlist').innerHTML=seasons.map(se=>`<h3 class="season">${esc(seasonName(se))}</h3><ul class="alist">${list.filter(e=>e.season==se).map(e=>`<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><img src="${esc(e.img)}" alt="" loading="lazy"><span><b>${esc(e.n)}</b>${e.gyms?`<small>${esc(e.gyms)}</small>`:''}</span><i>→</i></a></li>`).join('')}</ul>`).join('');
+  // Albums dialog: events by season, each opens to its team galleries
+  const openAlbums = () => { const P=producers[xi];
+    el('dtitle').textContent=P.t; el('dlogo').src=P.logo; el('dlogo').alt=P.t+' logo'; el('dall').href=ZB+P.path;
+    el('dlist').innerHTML=(seasons[P.n]||[]).map(se=>`<h3 class="season">${se.year} season</h3><ul class="alist">${se.albums.map(([n,p,img])=>{const t=eventTeams.get(p)||[];
+      return `<li><details class="ev"><summary><img src="${esc(img)}" alt="" loading="lazy"><span><b>${esc(n)}</b><small>${t.length?t.length+' team galleries':'Event gallery'}</small></span><i>›</i></summary><ul class="tlist">${[{name:'Open full event on Zenfolio →',path:p},...t].map(x=>`<li><a href="${esc(ZB+x.path)}" target="_blank" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ul></details></li>`}).join('')}</ul>`).join('');
+    const only=el('dlist').querySelectorAll('details'); if(only.length==1) only[0].open=true;
     el('albums').showModal(); };
-  let xi=0,turn=-28,sx=null;
-  const xr=()=>{const P=producers[xi];el('cam').style.setProperty('--turn',turn+'deg');el('xcount').textContent=(xi+1)+' / '+producers.length;el('xlogo').src=P.logo;el('xlogo').alt=P.n+' logo';el('xname').textContent=P.n;el('xgo').textContent='View '+P.n+' albums'};
+
+  // Search by team or event
+  const norm = v => v.toLowerCase().normalize('NFD').replace(/[̀-ͯ’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const catalog = producers.flatMap(P => [{name:P.t, detail:'Event collection', path:P.path},
+    ...(seasons[P.n]||[]).flatMap(se => se.albums.map(([n,p]) => ({name:n, detail:P.t+' · '+se.year, path:p})))]);
+  for (const t of eventTeams.values()) catalog.push(...t);
+  const search = () => { let q=norm(el('xq').value); if(q=='energy'||q=='energi') q='nrg';
+    const st=el('xstatus'), out=el('xresults'); out.innerHTML=''; st.hidden=!q; if(!q) return;
+    const words=q.split(' ');
+    const m=catalog.map(e=>{const t=norm(e.name);return {e,r:t==q?0:t.startsWith(q)?1:t.includes(q)?2:3,ok:words.every(w=>norm(e.name+' '+e.detail).includes(w))}}).filter(x=>x.ok).sort((a,b)=>a.r-b.r).slice(0,40);
+    st.textContent=m.length?m.length+(m.length==1?' result':' results'):'No matches yet. Try the event name.';
+    out.innerHTML=m.map(({e})=>`<li><a href="${esc(ZB+e.path)}" target="_blank" rel="noopener">${esc(e.name)}<small>${esc(e.detail)}</small></a></li>`).join(''); };
+  el('xq').addEventListener('input', search);
+  el('xsearch').addEventListener('submit', e => { e.preventDefault(); el('xresults').querySelector('a')?.focus(); });
+
+  // Camera: swipe or arrows travel between producers, background scene photos per producer
+  let xi=0,turn=-28,sx=null,frame=0,act=0,timer,busy=false;
+  const imgs=[...document.querySelectorAll('.scene img')];
+  const showScene=()=>{const src='img/scenes/'+producers[xi].scenes[frame]+'.webp';const cur=imgs[act],nx=imgs[1-act];if(cur.getAttribute('src')==src)return;nx.src=src;nx.decode().then(()=>{nx.classList.add('on');cur.classList.remove('on');act=1-act}).catch(()=>{})};
+  const cycle=()=>{clearInterval(timer);if(reduce.matches||document.hidden)return;timer=setInterval(()=>{frame=(frame+1)%producers[xi].scenes.length;showScene()},4200)};
+  const xr=()=>{const P=producers[xi];el('cam').style.setProperty('--turn',turn+'deg');el('xcount').textContent=(xi+1)+' / '+producers.length;el('xlogo').src=P.logo;el('xlogo').alt=P.t+' logo';el('xname').textContent=P.n;el('xgo').textContent='View events'};
   const fl=()=>{const f=el('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
-  const xs=d=>{xi=(xi+d+producers.length)%producers.length;turn+=d*180;fl();xr()};
+  const change=d=>{xi=(xi+d+producers.length)%producers.length;turn=xi%2?26:-28;frame=0;xr();showScene();cycle()};
+  const xs=d=>{if(busy)return;if(reduce.matches){change(d);return}busy=true;const st=el('stage');st.classList.add('travel');fl();setTimeout(()=>change(d),370);setTimeout(()=>{st.classList.remove('travel');busy=false},780)};
   el('xprev').onclick=()=>xs(-1);el('xnext').onclick=()=>xs(1);
   const st=el('stage');st.addEventListener('pointerdown',e=>{sx=e.clientX;st.setPointerCapture(e.pointerId)});
   st.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>32)xs(d<0?1:-1);else{fl();openAlbums()}});
   st.addEventListener('pointercancel',()=>sx=null);
   el('xgo').addEventListener('click',openAlbums);
   document.addEventListener('keydown',e=>{if(el('albums').open)return;if(e.target.closest('input,textarea,select'))return;if(e.key=='ArrowLeft')xs(-1);if(e.key=='ArrowRight')xs(1)});
+  document.addEventListener('visibilitychange',cycle);
   el('albums').addEventListener('click',e=>{if(e.target===el('albums'))el('albums').close()});
+  showScene();cycle();
   xr();
 
 }
@@ -540,7 +669,7 @@ box.addEventListener('click',next);box.addEventListener('keydown',e=>{if(e.key==
 show();
 L.forEach((l,i)=>{l.addEventListener('mouseenter',()=>set(i));l.addEventListener('focus',()=>set(i));l.addEventListener('click',()=>set(i))});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
-const els=document.querySelectorAll('.band h2,.band .lead,.pk>div,.steps li,.photo:not(.svc-pics),.svc-pics,.teams,form');
+const els=document.querySelectorAll('.band h2,.band .lead,.pk>div,.steps li,.photo:not(.svc-pics),.svc-pics,.teams,form#f');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 els.forEach(el=>{el.classList.add('rv');const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')))}else io.observe(el)})}})();
 </script>
@@ -549,7 +678,7 @@ els.forEach(el=>{el.classList.add('rv');const r=el.getBoundingClientRect();if(r.
 let x=0,y=0,tx=0,ty=0,raf;const tick=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;g.style.transform=`translate(${x}px,${y}px)`;raf=(Math.abs(tx-x)+Math.abs(ty-y)>.5)?requestAnimationFrame(tick):0};
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;document.body.classList.add('has-cursor');if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
 document.addEventListener('pointerleave',()=>document.body.classList.remove('has-cursor'));
-document.querySelectorAll('.card,.pk>div,.steps li,form').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}))})();
+document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}))})();
 </script>
 </body>
 </html>
