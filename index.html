@@ -250,6 +250,9 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 .selfie .ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--grad);font-size:22px;box-shadow:var(--glow-p)}
 .selfie div{font-size:15.5px;color:#d6d9e0}
 .selfie b{color:#fff}
+
+.svc-pics{background:#0b0b0d}
+.svc-pics img{object-fit:contain!important;object-position:50% 50%!important}
 </style>
 </head>
 <body>
@@ -269,7 +272,7 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 <main>
 <section class="hero" id="home">
   <div class="txt">
-    <span class="kicker">Sports photography · Murrieta, California</span>
+    <span class="kicker">Staff nationwide</span>
     <h1>Look like<br>a <em>pro.</em></h1>
     <p class="lead">Action shots, team photos, portraits, ceremonies and photo booth for cheer events. We capture the moment, you download it from your online gallery.</p>
     <div class="cta">
@@ -290,13 +293,13 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
   <div class="wrap">
     <span class="label">Galleries</span>
     <h2>Find your <em>photos.</em></h2>
-    <p class="lead">Pick your gym or event and open its album. Photos are bought and downloaded right there.</p>
+    <p class="lead">Pick your gym or event and open its album. Purchase and download all in one place.</p>
     <div class="selfie"><span class="ico" aria-hidden="true">◉</span><div><b>Find yourself with a selfie.</b> Open your album and tap <b>Face Finder</b>. Take a selfie and it shows every photo you are in, in seconds.</div></div>
     <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
     <label class="find"><span class="sr">Search events</span><input id="q" type="search" placeholder="Search your gym or event…" autocomplete="off"></label>
     <div class="ev" id="evs"></div>
-    <p class="empty" id="none" hidden>No match yet. <a class="more" href="https://proactionphotography.zenfoliosite.com/cali-showcase-1">See all events →</a></p>
-    <p style="margin-top:20px"><a class="more" href="https://proactionphotography.zenfoliosite.com/cali-showcase-1">See all events →</a></p>
+    <p class="empty" id="none" hidden>No match yet. <a class="more" href="https://proactionphotography.zenfoliosite.com/cali-showcase-1" target="_blank" rel="noopener">See all events →</a></p>
+    <p style="margin-top:20px"><a class="more" href="https://proactionphotography.zenfoliosite.com/cali-showcase-1" target="_blank" rel="noopener">See all events →</a></p>
   </div>
 </section>
 
@@ -306,7 +309,6 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
     <div>
       <span class="label">Services</span>
       <h2>Every moment, <em>covered.</em></h2>
-      <p class="lead">From the first stunt to the last bow, at the competition, the gym or your event.</p>
       <ol class="svc-list">
         <li data-i="0" tabindex="0" class="on"><h3>Action shots</h3><p>Every athlete, every routine, ready to download after the event.</p></li>
         <li data-i="1" tabindex="0"><h3>Team photos</h3><p>Official team picture plus individual photos of each athlete.</p></li>
@@ -374,7 +376,7 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
         <div><dt>Text us</dt><dd><a href="sms:+19514849933" style="text-decoration:none">(951) 484-9933</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:proactionshot@gmail.com" style="text-decoration:none">proactionshot@gmail.com</a></dd></div>
         <div><dt>Instagram</dt><dd><a href="https://instagram.com/proactionshot" style="text-decoration:none">@proactionshot</a></dd></div>
-        <div><dt>Based in</dt><dd>Murrieta, California</dd></div>
+        <div><dt>Coverage</dt><dd>Staff nationwide</dd></div>
       </dl>
     </div>
     <form id="f" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
@@ -425,10 +427,9 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
     const list=events.filter(e=>!q||(e.n+' '+e.t).toLowerCase().includes(q));
     el('none').hidden=list.length>0;
     el('evs').innerHTML = list.map(e => `
-      <a class="card" href="${esc(e.url || Z)}">
+      <a class="card" href="${esc(e.url || Z)}" target="_blank" rel="noopener">
         <div class="photo"><img src="${esc(e.img)}" alt="${esc(e.alt)}" loading="lazy"></div>
         <div class="body">
-          <span class="kicker" style="margin-bottom:6px;font-size:10.5px">${esc(e.t)}</span>
           <h3>${esc(e.n)}</h3>
           <span class="meta">Open album <span style="color:var(--pink)">→</span></span>
         </div>
@@ -436,7 +437,7 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
   };
   draw();
   el('q').addEventListener('input',e=>draw(e.target.value));
-  const names=events.map(e=>`<a href="${esc(e.url||Z)}" tabindex="-1">${esc(e.n)}</a><i>✦</i>`).join('');
+  const names=events.map(e=>`<a href="${esc(e.url||Z)}" tabindex="-1" target="_blank" rel="noopener">${esc(e.n)}</a><i>✦</i>`).join('');
   el('mq').innerHTML=names+names+names+names;
 
 }
