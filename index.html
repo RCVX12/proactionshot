@@ -238,6 +238,13 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 .find input{border-radius:40px;padding-left:22px;background:var(--graphite)}
 .card .photo .brand{position:absolute;left:14px;bottom:12px;font:400 13px var(--m);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:30px;background:#0b0b0dcc;border:1px solid #fb029e88;box-shadow:0 0 14px #fb029e44}
 .empty{color:var(--steel);margin-top:18px}
+
+.svc-pics{cursor:pointer}
+.svc-pics .dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;z-index:2}
+.svc-pics .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff66;transition:all .3s}
+.svc-pics .dots i.on{width:22px;border-radius:6px;background:var(--pink);box-shadow:var(--glow-p)}
+.svc-pics .tap{position:absolute;right:14px;top:14px;z-index:2;font:400 10.5px var(--m);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:30px;background:#0b0b0dcc;border:1px solid #fb029e88;box-shadow:0 0 14px #fb029e44}
+.svc-pics:hover .tap{color:var(--pink)}
 </style>
 </head>
 <body>
@@ -302,12 +309,19 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
         <li data-i="4" tabindex="0"><h3>Photo booth</h3><p>Backdrop, lights and instant photos for your guests.</p></li>
       </ol>
     </div>
-    <div class="photo svc-pics">
-      <img class="on" src="img/live.jpg" alt="Action shot: flyer in a heel stretch held up by a base" width="780" height="1070" loading="lazy">
-      <img src="img/svc-team.jpg" alt="Team photo: three cheerleaders in red uniforms posing together on a studio backdrop" width="900" height="1350" loading="lazy" style="object-position:50% 20%">
-      <img src="img/svc-portrait.jpg" alt="Portrait: cheerleader posing with red pom-poms on a studio backdrop" width="900" height="1350" loading="lazy" style="object-position:50% 15%">
-      <img src="img/galleries.jpg" alt="Ceremony: athletes celebrating on stage" width="1080" height="670" loading="lazy">
-      <img src="img/flyer-bw.jpg" alt="Photo booth style black and white shot of a flyer" width="1080" height="960" loading="lazy">
+    <div class="photo svc-pics" role="button" tabindex="0" aria-label="Show next photo">
+      <img class="on" data-s="0" src="img/live.jpg" alt="Action shot: flyer in a heel stretch held up by a base" width="780" height="1070" loading="lazy">
+      <img data-s="0" src="img/stunt.jpg" alt="Action shot: stunt group on stage" width="1080" height="880" loading="lazy">
+      <img data-s="0" src="img/hero.jpg" alt="Action shot: athlete mid-jump under blue lights" width="840" height="935" loading="lazy">
+      <img data-s="1" src="img/svc-team.jpg" alt="Team photo: three cheerleaders in red uniforms posing together on a studio backdrop" width="900" height="1347" loading="lazy" style="object-position:50% 20%">
+      <img data-s="1" src="img/svc-team-2.jpg" alt="Team photo: two cheerleaders with pom-poms on a studio backdrop" width="900" height="601" loading="lazy">
+      <img data-s="2" src="img/svc-portrait.jpg" alt="Portrait: cheerleader posing with red pom-poms on a studio backdrop" width="900" height="1347" loading="lazy" style="object-position:50% 15%">
+      <img data-s="2" src="img/svc-portrait-2.jpg" alt="Portrait: cheerleader with arms crossed on a studio backdrop" width="900" height="1347" loading="lazy" style="object-position:50% 15%">
+      <img data-s="2" src="img/svc-portrait-3.jpg" alt="Portrait: smiling cheerleader with hands on hips on a studio backdrop" width="900" height="1347" loading="lazy" style="object-position:50% 15%">
+      <img data-s="3" src="img/galleries.jpg" alt="Ceremony: athletes celebrating on stage" width="1080" height="670" loading="lazy">
+      <img data-s="4" src="img/flyer-bw.jpg" alt="Photo booth style black and white shot of a flyer" width="1080" height="960" loading="lazy">
+      <div class="dots" aria-hidden="true"></div>
+      <span class="tap" aria-hidden="true">Tap for more →</span>
     </div>
   </div>
 </section>
@@ -421,8 +435,13 @@ h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #
 }
 </script>
 <script>
-(()=>{const L=[...document.querySelectorAll('.svc-list li')],P=[...document.querySelectorAll('.svc-pics img')];
-const set=i=>{L.forEach((l,k)=>l.classList.toggle('on',k==i));P.forEach((p,k)=>p.classList.toggle('on',k==i))};
+(()=>{const L=[...document.querySelectorAll('.svc-list li')],box=document.querySelector('.svc-pics'),P=[...box.querySelectorAll('img')],D=box.querySelector('.dots'),T=box.querySelector('.tap');let cur=0,k=0;
+const group=()=>P.filter(p=>p.dataset.s==cur);
+const show=()=>{const g=group();P.forEach(p=>p.classList.remove('on'));g[k%g.length].classList.add('on');D.innerHTML=g.length>1?g.map((_,j)=>`<i class="${j==k%g.length?'on':''}"></i>`).join(''):'';T.hidden=g.length<2};
+const set=i=>{if(i==cur)return;cur=i;k=0;L.forEach((l,j)=>l.classList.toggle('on',j==i));show()};
+const next=()=>{k++;show()};
+box.addEventListener('click',next);box.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();next()}});
+show();
 L.forEach((l,i)=>{l.addEventListener('mouseenter',()=>set(i));l.addEventListener('focus',()=>set(i));l.addEventListener('click',()=>set(i))});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
 const els=document.querySelectorAll('.band h2,.band .lead,.pk>div,.steps li,.photo:not(.svc-pics),.svc-pics,.teams,form');
