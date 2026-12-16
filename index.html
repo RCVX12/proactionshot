@@ -194,6 +194,32 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pink);box-s
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card:hover,.pk>div:hover,.steps li:hover,.btn:hover{transform:none}}
+
+/* interactive glow */
+.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,#d804e92e 0%,#7a01fb1a 35%,transparent 68%);opacity:0;transition:opacity .4s;will-change:transform;mix-blend-mode:screen}
+body.has-cursor .cursor-glow{opacity:1}
+main,header,footer{position:relative}
+header{z-index:10}
+.card,.pk>div,.steps li,form{position:relative;isolation:isolate}
+.card::after,.pk>div::after,.steps li::after,form::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#fb029e30,transparent 60%)}
+.card:hover::after,.pk>div:hover::after,.steps li:hover::after,form:hover::after{opacity:1}
+h1,h2{transition:text-shadow .3s}
+h1:hover,h2:hover{text-shadow:0 0 14px #ffffff55,0 0 34px #d804e966}
+h1:hover em,h2:hover em{text-shadow:0 0 10px #fb029e,0 0 30px #fb029e,0 0 60px #7a01fb}
+.svc-list li:hover h3,.svc-list li.on h3{text-shadow:0 0 10px #fb029eaa,0 0 28px #7a01fb88}
+.btn,nav a.hot{position:relative;overflow:hidden;isolation:isolate}
+.btn::after,nav a.hot::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;z-index:-1;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::after,nav a.hot:hover::after{left:120%}
+.btn{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 #fb029e00}50%{box-shadow:0 0 22px #fb029e66}}
+.photo img{transition:transform .8s,filter .5s}
+.why .photo:hover img,.teams .photo:hover img{transform:scale(1.05);filter:saturate(1.2)}
+.photo{transition:box-shadow .4s}
+.photo:hover{box-shadow:0 0 0 1px #fb029e88,0 0 44px #7a01fb55}
+.more:hover,.go:hover span,footer a:hover,dd a:hover{text-shadow:0 0 10px #fb029e;color:#fff}
+.quote{transition:border-color .3s,box-shadow .3s}
+.quote:hover{box-shadow:-6px 0 22px -8px #fb029e}
+@media (hover:none),(prefers-reduced-motion:reduce){.cursor-glow{display:none}.btn{animation:none}}
 </style>
 </head>
 <body>
@@ -403,6 +429,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 const els=document.querySelectorAll('.band h2,.band .lead,.card,.pk>div,.steps li,.photo:not(.svc-pics),.svc-pics,.teams,form');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 els.forEach(el=>{el.classList.add('rv');io.observe(el)})}})();
+</script>
+<script>
+(()=>{if(matchMedia('(hover:none)').matches)return;const g=document.createElement('div');g.className='cursor-glow';g.setAttribute('aria-hidden','true');document.body.prepend(g);
+let x=0,y=0,tx=0,ty=0,raf;const tick=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;g.style.transform=`translate(${x}px,${y}px)`;raf=(Math.abs(tx-x)+Math.abs(ty-y)>.5)?requestAnimationFrame(tick):0};
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;document.body.classList.add('has-cursor');if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+document.addEventListener('pointerleave',()=>document.body.classList.remove('has-cursor'));
+document.querySelectorAll('.card,.pk>div,.steps li,form').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}))})();
 </script>
 </body>
 </html>
