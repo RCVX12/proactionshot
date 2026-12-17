@@ -398,31 +398,63 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .camsvc[data-s="2"]{--sc:linear-gradient(180deg,#24324a,#0b0b0d 75%);--lt:radial-gradient(ellipse 50% 40% at 70% 20%,#ffd9a855,transparent)}
 .camsvc[data-s="3"]{--sc:radial-gradient(ellipse at 50% 30%,#3d2a12,#0b0b0d 70%);--lt:radial-gradient(circle at 50% 0,#ffd27a55,transparent 50%),radial-gradient(circle at 10% 80%,#fb029e22,transparent 40%)}
 .camsvc[data-s="4"]{--sc:radial-gradient(ellipse at 50% 50%,#3a0a4a,#0b0b0d 70%);--lt:conic-gradient(from 0deg at 50% 0,#7a01fb33,#fb029e44,#5bd1ff33,#7a01fb33)}
-.cs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:18px}
-.cback{position:relative;display:grid;grid-template-columns:1fr 64px;gap:16px;padding:46px 18px 22px 22px;border-radius:30px;background:linear-gradient(135deg,#7a01fb,#d804e9 55%,#fb029e);box-shadow:inset 0 0 0 2px #ff9be6,inset 0 0 40px #ffffff44,0 30px 80px #000c,0 0 80px #d804e955;transform:perspective(1200px) rotateY(-8deg) rotateX(4deg);transition:transform .6s}
-.cback:hover{transform:perspective(1200px) rotateY(-2deg) rotateX(2deg)}
-.cb-top{position:absolute;left:0;right:0;top:-22px;height:30px;display:flex;justify-content:flex-end;gap:18px;padding-right:34px}
-.cb-dial{width:64px;height:22px;margin-top:8px;border-radius:8px 8px 3px 3px;background:repeating-linear-gradient(90deg,#2a1640 0 3px,#4b2a70 3px 6px);border:1px solid #ff9be6;transition:background-position .6s}
-.cb-shutter{width:44px;height:30px;border-radius:14px 14px 4px 4px;border:0;cursor:pointer;background:radial-gradient(circle at 40% 30%,#fff,#fb029e 60%);box-shadow:0 0 18px #fb029e}
-.cb-shutter:active{transform:translateY(4px)}
-.cb-screen{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#05030a;border:6px solid #120a1e;box-shadow:inset 0 0 0 1px #ffffff22,0 0 0 2px #2a1640;touch-action:pan-y;cursor:grab}
-.cb-screen img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s,transform .6s}
-.cb-screen img.swap{opacity:0;transform:scale(1.04)}
-.hud{position:absolute;inset:0;pointer-events:none;font:700 11px/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+.cs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:18px}
+.dock{position:relative;aspect-ratio:290/172;width:100%;border-radius:30px;border:1px dashed #ffffff22}
+.dock span{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:13px;color:var(--steel)}
+.cbk{position:absolute;inset:0;border-radius:20px;transform:translateZ(-71px) rotateY(180deg);backface-visibility:hidden;background:linear-gradient(135deg,#7a01fb,#d804e9 55%,#fb029e);box-shadow:inset 0 0 0 2px #ff9be6,inset 0 0 24px #ffffff44;display:grid;grid-template-columns:1fr 44px;gap:8px;padding:10px 8px 10px 10px}
+.cb-screen{position:relative;border-radius:6px;overflow:hidden;background:#05030a;border:3px solid #120a1e;touch-action:pan-y;cursor:grab}
+.cb-screen img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s,transform .6s}
+.cb-bg{object-fit:cover;filter:blur(8px) brightness(.45);transform:scale(1.15)}
+.cb-img{object-fit:contain}
+.cb-screen img.swap{opacity:0}
+.hud{position:absolute;inset:0;pointer-events:none;font:700 6px/1 system-ui,sans-serif;color:#fff;text-shadow:0 0 2px #000}
 .hud span{position:absolute}
-.h-mode{left:10px;top:10px;padding:4px 7px;border-radius:4px;background:#0009;letter-spacing:.08em}
-.h-rec{right:10px;top:10px;color:#ff4f7a}
-.h-af{left:50%;top:50%;width:26%;height:30%;translate:-50% -50%;border:2px solid #7dff9b;border-radius:4px;opacity:.85;animation:af 2.4s infinite}
+.h-mode{left:5px;top:5px;padding:2px 3px;border-radius:2px;background:#0009;letter-spacing:.06em}
+.h-rec{right:5px;top:5px;color:#ff4f7a}
+.h-af{left:50%;top:42%;width:22%;height:26%;translate:-50% -50%;border:1px solid #7dff9b;border-radius:2px;opacity:.8;animation:af 2.4s infinite}
 @keyframes af{0%,100%{scale:1}10%{scale:1.15}20%{scale:1}}
-.h-exp{left:10px;bottom:10px;letter-spacing:.04em}
-.h-cnt{right:10px;bottom:10px}
+.h-exp{left:5px;bottom:5px}.h-cnt{right:5px;bottom:5px}
 .cb-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .cb-flash.go{animation:flash .45s ease-out}
-.cb-side{display:grid;justify-items:center;align-content:space-between;padding:6px 0}
-.cb-side img{width:56px;filter:brightness(0) invert(1)}
-.pad{width:52px;height:52px;border-radius:50%;background:#2a1640;border:2px solid #ff9be6;display:grid;place-items:center}
-.pad i{width:18px;height:18px;border-radius:50%;background:#fb029e;box-shadow:0 0 10px #fb029e}
-.knob{width:30px;height:30px;border-radius:50%;background:#140a22;border:2px solid #a84cd0}
+.cb-side{display:grid;justify-items:center;align-content:space-between;padding:4px 0}
+.cb-side img{width:38px;filter:brightness(0) invert(1)}
+.pad{width:30px;height:30px;padding:0;border-radius:50%;background:#2a1640;border:2px solid #ff9be6;display:grid;place-items:center;cursor:pointer}
+.pad i{width:11px;height:11px;border-radius:50%;background:#fb029e;box-shadow:0 0 8px #fb029e}
+.knob{width:18px;height:18px;border-radius:50%;background:#140a22;border:2px solid #a84cd0}
+.fly.docked .fcam{animation:none}
+.fly .cbk{pointer-events:none}.fly.docked .cbk{pointer-events:auto}
+/* 3D set that changes per service */
+.set{position:absolute;inset:0;perspective:900px;overflow:hidden}
+.set.move{animation:dolly .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes dolly{0%{transform:scale(1.12) translateX(6%);filter:blur(4px)}100%{transform:none;filter:none}}
+.wall{position:absolute;inset:0 0 38%;background:var(--wall);transition:background 1s}
+.floor{position:absolute;left:-60%;right:-60%;bottom:-20%;height:62%;transform-origin:50% 0;transform:rotateX(72deg);background:repeating-linear-gradient(90deg,var(--grid) 0 2px,transparent 2px 70px),repeating-linear-gradient(0deg,var(--grid) 0 2px,transparent 2px 70px),var(--floor);animation:grid 6s linear infinite;transition:background-color 1s}
+@keyframes grid{to{background-position:0 70px,0 70px,0 0}}
+.prop{position:absolute;inset:0;opacity:0;transform:translateY(40px) scale(.95);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.camsvc[data-s="0"] .p0,.camsvc[data-s="1"] .p1,.camsvc[data-s="2"] .p2,.camsvc[data-s="3"] .p3,.camsvc[data-s="4"] .p4{opacity:1;transform:none}
+.beam{position:absolute;top:-10%;left:var(--x);width:220px;height:90%;margin-left:-110px;background:linear-gradient(#bfe6ff66,transparent 85%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform:rotate(var(--r));transform-origin:50% 0;filter:blur(2px);animation:sweep 5s ease-in-out infinite alternate}
+@keyframes sweep{to{transform:rotate(calc(var(--r)*-1))}}
+.crowd{position:absolute;left:0;right:0;top:44%;height:14%;background:radial-gradient(circle,#ffffff22 1px,transparent 2px) 0 0/14px 10px;opacity:.6}
+.soft{position:absolute;left:var(--x);top:16%;width:10%;min-width:70px;aspect-ratio:3/4;border-radius:6px;background:radial-gradient(#fff,#e8e8f0 60%,#a8a8b8);box-shadow:0 0 60px #ffffffaa,0 0 140px #ffffff55}
+.soft::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:120%;background:#666}
+.roll{position:absolute;left:28%;right:28%;top:6%;bottom:30%;background:linear-gradient(#5a5e6a,#2e3038);border-radius:6px 6px 0 0;box-shadow:inset 0 10px 0 #777}
+.sun{position:absolute;left:62%;top:10%;width:120px;height:120px;border-radius:50%;background:radial-gradient(#fff3d6,#ffc46b 50%,transparent 70%);filter:blur(1px)}
+.sea{position:absolute;left:0;right:0;top:40%;height:22%;background:linear-gradient(#2f5f8f,#7fb3d4 40%,#e9dcc0);opacity:.7}
+.arch{position:absolute;left:50%;top:6%;width:min(46%,420px);aspect-ratio:1/1.1;translate:-50% 0;border:10px solid #e8c27a;border-bottom:0;border-radius:50% 50% 0 0;box-shadow:0 0 30px #ffd27a88,inset 0 0 30px #ffd27a55}
+.lightsline{position:absolute;left:0;right:0;top:8%;height:40px;background:radial-gradient(circle,#ffe7a8 2px,transparent 3px) 0 0/34px 40px;filter:drop-shadow(0 0 6px #ffd27a);animation:twinkle 1.6s steps(2) infinite}
+@keyframes twinkle{50%{opacity:.6}}
+.neonf{position:absolute;left:50%;top:8%;width:min(40%,360px);aspect-ratio:3/4;translate:-50% 0;border:6px solid #fb029e;border-radius:18px;box-shadow:0 0 20px #fb029e,0 0 60px #fb029e,inset 0 0 20px #fb029e}
+.neonw{position:absolute;left:50%;top:2%;translate:-50% 0;font:900 28px var(--m);letter-spacing:.3em;color:#7fe3ff;text-shadow:0 0 10px #5bd1ff,0 0 30px #5bd1ff}
+.camsvc[data-s="0"]{--wall:radial-gradient(ellipse at 50% 0,#123b7a,#070912 70%);--floor:#0a1f4d;--grid:#3d8bff33}
+.camsvc[data-s="1"]{--wall:linear-gradient(#2b2d34,#15161b);--floor:#22232a;--grid:#ffffff14}
+.camsvc[data-s="2"]{--wall:linear-gradient(#5b86b8,#a8c8de 60%,#e9dcc0);--floor:#cbb48c;--grid:#00000014}
+.camsvc[data-s="3"]{--wall:radial-gradient(ellipse at 50% 20%,#4a3416,#120b05 75%);--floor:#2a1d0c;--grid:#ffd27a22}
+.camsvc[data-s="4"]{--wall:radial-gradient(ellipse at 50% 30%,#3a0a4a,#0b0410 75%);--floor:#14061c;--grid:#fb029e44}
+.scenebg img{opacity:.25}
+.scenebg::after{z-index:1;background:linear-gradient(180deg,#0b0b0dcc,transparent 25%,transparent 60%,#0b0b0de6)}
+.cinfo{position:relative;z-index:2;padding:22px;border-radius:20px;background:#0b0b0dcc;backdrop-filter:blur(6px)}
+@media (max-width:860px){.cs{grid-template-columns:1fr}.dock{margin-bottom:34px}}
+@media (prefers-reduced-motion:reduce){.beam,.floor,.lightsline,.h-af{animation:none}.set.move{animation:none}}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .modes button{min-height:42px;padding:0 16px;border-radius:40px;border:1px solid #ffffff33;background:#0b0b0d99;color:#fff;font:800 11.5px var(--m);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
 .modes button[aria-selected=true]{background:var(--pink);border-color:var(--pink);box-shadow:var(--glow-p)}
@@ -433,8 +465,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .how li{counter-increment:h;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:#0b0b0daa;border:1px solid #ffffff1a;animation:howin .5s both;animation-delay:calc(var(--i)*.08s)}
 .how li::before{content:counter(h);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad);font:900 14px var(--m)}
 @keyframes howin{from{opacity:0;transform:translateX(16px)}}
-@media (max-width:860px){.cs{grid-template-columns:1fr}.cback{transform:none;grid-template-columns:1fr 44px;padding:40px 12px 14px 14px;gap:10px}.cb-side img{width:40px}.pad{width:38px;height:38px}.knob{width:22px;height:22px}}
-@media (prefers-reduced-motion:reduce){.h-af{animation:none}.how li{animation:none}.cback{transition:none}}
+@media (prefers-reduced-motion:reduce){.how li{animation:none}}
 /* floating camera that stays with you while scrolling */
 .fsd{position:absolute;right:-6px;top:52px;width:44px;height:58px;border-radius:4px 12px 4px 4px;background:linear-gradient(160deg,#2b2f38,#0f1116);border:1px solid #9aa3b5;display:grid;place-content:center;text-align:center;transform:translate3d(calc(var(--sd,0)*170px),calc(var(--sd,0)*-60px),calc(var(--sd,0)*40px)) rotate(calc(var(--sd,0)*18deg));opacity:calc(var(--sd,0)*4);box-shadow:0 0 14px #fb029e88}
 .fsd b{font:900 11px var(--m);color:var(--pink)}
@@ -449,7 +480,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .fly .cmark{translate:calc(var(--tp,0)*-80px) calc(var(--tp,0)*-70px)}
 .fly .cled{translate:calc(var(--tp,0)*60px) calc(var(--tp,0)*-80px)}
 
-.fly{position:fixed;left:0;top:0;z-index:40;width:290px;height:172px;pointer-events:none;opacity:0;transform-origin:0 0;will-change:transform,opacity;perspective:900px}
+.fly{position:fixed;left:0;top:0;z-index:40;width:290px;height:172px;pointer-events:none;opacity:0;transform-origin:0 0;perspective:900px}
 .fly .fcam{cursor:pointer;pointer-events:auto;animation:float 5s ease-in-out infinite;transition:none}
 .fly.off .fcam{pointer-events:none}
 .fflash{position:absolute;inset:-40%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0,#ffd6f3aa 22%,transparent 60%);opacity:0}
@@ -471,9 +502,17 @@ details.ev[open] summary i{transform:rotate(90deg)}
   </div>
 </header>
 
-<div class="fly" id="fly" aria-hidden="true">
+<div class="fly" id="fly">
 <div class="cam fcam" id="fcam">
           <div class="cbody">
+            <div class="cbk" id="cback">
+              <div class="cb-screen" id="cbscreen">
+                <img class="cb-bg" id="cbbg" alt=""><img class="cb-img" id="cbimg" alt="">
+                <div class="hud" aria-hidden="true"><span class="h-mode" id="hmode">MODE · ACTION</span><span class="h-rec">● LIVE</span><span class="h-af"></span><span class="h-exp" id="hexp"></span><span class="h-cnt" id="hcnt"></span></div>
+                <div class="cb-flash" id="cbflash"></div>
+              </div>
+              <div class="cb-side"><img src="img/logo-mark.svg" alt=""><button type="button" class="pad" id="cbshot" aria-label="Next photo"><i></i></button><span class="knob"></span></div>
+            </div>
             <div class="fsd"><b>PRO</b><small>256GB</small></div>
             <div class="fsn"><i></i></div>
             <div class="ctop"><span class="cbtn"></span><span class="cflashbox"></span></div>
@@ -541,26 +580,21 @@ details.ev[open] summary i{transform:rotate(90deg)}
 
 
 <section class="band camsvc" id="services" data-s="0">
-  <div class="scenebg" aria-hidden="true"><img id="sbg" alt=""><span class="lights"></span></div>
+  <div class="scenebg" aria-hidden="true"><img id="sbg" alt=""><span class="lights"></span>
+    <div class="set" id="set"><div class="wall"></div><div class="floor"></div>
+      <div class="prop p0"><i class="beam" style="--x:18%;--r:12deg"></i><i class="beam" style="--x:50%;--r:0deg"></i><i class="beam" style="--x:82%;--r:-12deg"></i><b class="crowd"></b></div>
+      <div class="prop p1"><i class="soft" style="--x:12%"></i><i class="soft" style="--x:78%"></i><b class="roll"></b></div>
+      <div class="prop p2"><i class="sun"></i><b class="sea"></b></div>
+      <div class="prop p3"><i class="arch"></i><b class="lightsline"></b></div>
+      <div class="prop p4"><i class="neonf"></i><b class="neonw">SMILE</b></div>
+    </div></div>
   <div class="wrap">
     <div class="phead">
       <div><span class="label">Services · <b>02 Through the lens</b></span>
       <h2>Every moment, <em>covered.</em></h2></div>
     </div>
     <div class="cs">
-      <div class="cback" id="cback">
-        <div class="cb-top"><span class="cb-dial" id="cbdial" aria-hidden="true"></span><button type="button" class="cb-shutter" id="cbshot" aria-label="Next photo"></button></div>
-        <div class="cb-screen" id="cbscreen" role="img" aria-live="polite">
-          <img id="cbimg" alt="">
-          <div class="hud" aria-hidden="true">
-            <span class="h-mode" id="hmode">MODE · ACTION</span><span class="h-rec">● LIVE</span>
-            <span class="h-af"></span>
-            <span class="h-exp" id="hexp">1/1000 · f2.8 · ISO 3200</span><span class="h-cnt" id="hcnt">1/3</span>
-          </div>
-          <div class="cb-flash" id="cbflash"></div>
-        </div>
-        <div class="cb-side" aria-hidden="true"><img src="img/logo-mark.svg" alt=""><span class="pad"><i></i></span><span class="knob"></span></div>
-      </div>
+      <div class="dock" id="dock" aria-hidden="true"><span>Swipe or tap the screen for more photos</span></div>
       <div class="cinfo">
         <div class="modes" id="modes" role="tablist" aria-label="Choose a service"></div>
         <span class="scene-tag" id="stag">Scene · Competition floor</span>
@@ -821,12 +855,12 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
   $('modes').innerHTML=S.map((s,i)=>`<button type="button" role="tab" data-s="${i}" aria-selected="${i==0}">${s.n}</button>`).join('');
   const flash=()=>{const f=$('cbflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
   const swap=(el,src,alt)=>{el.classList.add('swap');const t=new Image();t.src=src;t.decode().catch(()=>{}).finally(()=>{el.src=src;if(alt!=null)el.alt=alt;requestAnimationFrame(()=>el.classList.remove('swap'))})};
-  const showPhoto=()=>{const s=S[cur],p=s.p[k%s.p.length];swap(img,p[0],s.n+': '+p[1]);$('hcnt').textContent=(k%s.p.length+1)+'/'+s.p.length};
+  const showPhoto=()=>{const s=S[cur],p=s.p[k%s.p.length];swap(img,p[0],s.n+': '+p[1]);swap($('cbbg'),p[0]);$('hcnt').textContent=(k%s.p.length+1)+'/'+s.p.length};
   const setSvc=i=>{cur=i;k=0;const s=S[i];sec.dataset.s=i;
     $('hmode').textContent='MODE · '+s.m;$('hexp').textContent=s.x;$('stag').textContent='Scene · '+s.sc;$('sname').textContent=s.n;$('sdesc').textContent=s.d;
     $('show').innerHTML=s.h.map((t,j)=>`<li style="--i:${j}">${t}</li>`).join('');$('sbookfor').textContent='Talk to us about '+s.n.toLowerCase();
-    [...$('modes').children].forEach((b,j)=>b.setAttribute('aria-selected',j==i));$('cbdial').style.backgroundPosition=(i*14)+'px 0';
-    flash();showPhoto();swap(bg,s.p[0][0]);auto()};
+    [...$('modes').children].forEach((b,j)=>b.setAttribute('aria-selected',j==i));
+    flash();showPhoto();swap(bg,s.p[0][0]);const st=$('set');st.classList.remove('move');void st.offsetWidth;st.classList.add('move');auto()};
   const next=()=>{k++;flash();showPhoto();auto()};
   const auto=()=>{clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{if(inView){k++;showPhoto()}},3500)};
   let inView=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:.3}).observe(sec);
@@ -847,7 +881,7 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
   // Poses per section: x,y as fraction of viewport (camera center), scale, turnY, tiltX, rotZ
   const desk={home:[.75,.55,1,-28,-12,0,0,0,0,0],services:[.72,.2,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.14,.38,.55,-150,-14,6,0,0,1,0],about:[.86,.36,.55,30,-8,-6,0,0,0,1],contact:[.5,.14,.45,-20,-16,0,0,0,0,0]};
   const mob={home:[.5,.45,.8,-28,-12,0,0,0,0,0],services:[.74,.14,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.26,.14,.42,-150,-14,6,0,0,1,0],about:[.74,.14,.42,30,-8,-6,0,0,0,1],contact:[.5,.12,.4,-20,-16,0,0,0,0,0]};
-  const fly=document.getElementById('fly'),fc=document.getElementById('fcam'),ff=document.getElementById('fflash');
+  const dock=document.getElementById('dock'),fly=document.getElementById('fly'),fc=document.getElementById('fcam'),ff=document.getElementById('fflash');
   const ids=['home','services','how-to-buy','about','contact'],secs=ids.map(i=>document.getElementById(i));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -863,16 +897,22 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
     const arc=Math.sin(e*Math.PI);const W=290,H=172,x=v[0]*innerWidth-W*v[2]/2,y=v[1]*vh-H*v[2]/2+arc*vh*(innerWidth<820?.3:.12);
     const ex=k=>Math.max(v[k],arc*(k==6?1:.85)).toFixed(3);
     fc.style.setProperty('--tp',ex(6));fc.style.setProperty('--lo',ex(7));fc.style.setProperty('--sd',ex(8));fc.style.setProperty('--sn',ex(9));
-    fly.style.transform=`translate3d(${x}px,${y}px,0) scale(${v[2]}) rotate(${v[5]+arc*(i%2?-14:14)}deg)`;
-    fc.style.transform=`rotateX(${v[4]}deg) rotateY(${v[3]+spin}deg)`;
+    // dock: the travelling camera lands in Services, turns around and its screen shows the photos
+    const r=dock.getBoundingClientRect(),dist=Math.abs(r.top+r.height/2-vh*.5)/vh;let f=Math.max(0,Math.min(1,(.7-dist)/.32));f=f*f*(3-2*f);
+    const ds=r.width/W,dx=r.left+r.width/2-W*ds/2,dy=r.top+r.height/2-H*ds/2;
+    const tN=v[3]+spin,tD=180+360*Math.round((tN-180)/360),rz=v[5]+arc*(i%2?-14:14);
+    if(f>0){['--tp','--lo','--sd','--sn'].forEach(p=>fc.style.setProperty(p,(parseFloat(fc.style.getPropertyValue(p))*(1-f)).toFixed(3)))}
+    fly.style.transform=`translate3d(${lerp(x,dx,f)}px,${lerp(y,dy,f)}px,0) scale(${lerp(v[2],ds,f)}) rotate(${lerp(rz,0,f)}deg)`;
+    fc.style.transform=`rotateX(${lerp(v[4],0,f)}deg) rotateY(${lerp(tN,tD,f)}deg)`;
+    fly.classList.toggle('docked',f>.92);
     // hand-off from the hero camera: visible once the hero has mostly scrolled away
-    const hero=secs[0],o=Math.max(0,Math.min(1,(scrollY-hero.offsetHeight*.45)/(hero.offsetHeight*.3)));
+    const hero=secs[0],o=Math.max(f,Math.min(1,Math.max(0,(scrollY-hero.offsetHeight*.45)/(hero.offsetHeight*.3))));
     fly.style.opacity=o;fly.classList.toggle('off',o<.5);
     const cur=t>.5&&b?i+1:i;if(cur!=lastSec){if(lastSec>-1&&cur>0&&o>.5)fire();lastSec=cur}
   };
   let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})};
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
-  fc.addEventListener('click',()=>{fire();setTimeout(()=>{document.getElementById('home').scrollIntoView({behavior:reduce.matches?'auto':'smooth'})},250)});
+  fc.addEventListener('click',()=>{if(fly.classList.contains('docked'))return;fire();setTimeout(()=>{document.getElementById('home').scrollIntoView({behavior:reduce.matches?'auto':'smooth'})},250)});
   fc.setAttribute('title','Find your team');
 })();
 </script>
