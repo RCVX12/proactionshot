@@ -486,6 +486,63 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .fflash{position:absolute;inset:-40%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0,#ffd6f3aa 22%,transparent 60%);opacity:0}
 .fflash.go{animation:flash .5s ease-out}
 @media (prefers-reduced-motion:reduce){.fly .fcam{animation:none}}
+
+/* screen layers for each section */
+.lyr{position:absolute;inset:0;opacity:0;pointer-events:none;background:#0a0612;transition:opacity .45s;font:600 7.5px/1.25 system-ui,sans-serif;color:#fff}
+.fly[data-mode=buy] .L-buy,.fly[data-mode=about] .L-about,.fly[data-mode=contact] .L-contact{opacity:1;pointer-events:auto}
+.ui{position:absolute;inset:8px;display:grid;align-content:start;gap:5px;opacity:0;transform:translateX(12px);transition:opacity .4s,transform .4s}
+.L-buy[data-step="0"] .u0,.L-buy[data-step="1"] .u1,.L-buy[data-step="2"] .u2,.L-buy[data-step="3"] .u3{opacity:1;transform:none}
+.ui b{font:900 9px var(--m);text-transform:uppercase;letter-spacing:.06em;color:#ff9be6}
+.sbar{display:flex;align-items:center;gap:3px;padding:4px 6px;border-radius:4px;border:1px solid #ff9be688;background:#1c0b2e;width:fit-content;overflow:hidden;white-space:nowrap;animation:type 1.6s steps(7) both}
+.sbar i{width:1px;height:9px;background:#fff;animation:blink .8s infinite}
+@keyframes type{from{max-width:10px}to{max-width:120px}}
+.res{padding:4px 6px;border-radius:4px;background:#22142f;animation:howin .4s both;animation-delay:1.4s}
+.res+.res{animation-delay:1.6s}
+.selfie{width:34px;height:34px;border-radius:50%;border:2px solid #7dff9b;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#f3c7a8 28%,transparent 30%),radial-gradient(ellipse at 50% 100%,#f3c7a8 45%,#2a1640 47%)}
+.selfie i{position:absolute;left:0;right:0;height:2px;background:#7dff9b;box-shadow:0 0 6px #7dff9b;animation:scan 1.2s ease-in-out infinite alternate}
+@keyframes scan{from{top:0}to{top:100%}}
+.thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.thumbs i{aspect-ratio:1;border-radius:2px;background:#3a2a50}
+.thumbs i.hit{background:var(--grad);box-shadow:0 0 0 1px #fff;animation:howin .4s both .9s}
+.fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.fmt i{font-style:normal;text-align:center;padding:10px 2px;border-radius:5px;background:#22142f;border:1px solid #ffffff22}
+.fmt i.sel{border-color:#fb029e;box-shadow:0 0 8px #fb029e;background:#3a0a33}
+.ok{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1f9d55;font-size:16px;animation:howin .5s both}
+.bar{height:6px;border-radius:4px;background:#22142f;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grad);animation:load 1.8s ease-out both}
+@keyframes load{from{width:0}to{width:100%}}
+.L-about img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:opacity .5s}
+.L-about img.swap{opacity:0}
+.cap{position:absolute;left:8px;right:8px;bottom:8px;font:900 11px/1.15 var(--m);text-transform:uppercase;text-shadow:0 1px 6px #000}
+.cap em{font-style:normal;color:#ff4fb8}
+.L-contact{display:grid;align-content:center;padding:10px 12px;background:radial-gradient(ellipse at 50% 0,#3a0a4a,#0a0612 70%)}
+.vf-t{font:900 11px var(--m);color:#ff9be6;letter-spacing:.08em;margin-bottom:5px}
+.vf{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin:0}
+.vf dt{color:#b9a6d6;text-transform:uppercase;font-size:6px;letter-spacing:.12em;align-self:center}
+.vf dd{margin:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-r{position:absolute;right:8px;top:8px;color:#7dff9b;font-size:6.5px}
+/* mini 3D diorama for each service */
+.mini{height:190px;perspective:700px;display:grid;place-items:center;margin:4px 0 8px;overflow:hidden}
+.plat{position:relative;width:200px;height:200px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);border-radius:14px;background:var(--pf,#0a1f4d);box-shadow:0 0 0 2px #ffffff22,0 30px 40px #000a;transition:background .6s;animation:spinp 14s linear infinite}
+@keyframes spinp{50%{transform:rotateX(58deg) rotateZ(-8deg)}}
+.plat::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 17px),repeating-linear-gradient(0deg,#ffffff14 0 1px,transparent 1px 17px)}
+.fig{position:absolute;left:var(--x);top:var(--y);font-size:var(--s,26px);line-height:1;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateZ(38deg) rotateX(-70deg);animation:pop .5s both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;translate:0 0 30px}}
+.fig.cam::after{content:"";position:absolute;left:50%;top:30%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 20px 10px #fff;opacity:0;animation:fl 2.2s infinite 1s}
+@keyframes fl{0%,85%,100%{opacity:0}90%{opacity:1}}
+.wallp{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform-origin:50% 100%;transform:translate(-50%,-100%) rotateX(-90deg);background:var(--bg);border-radius:4px;box-shadow:0 0 14px var(--gl,transparent)}
+/* section layouts with docks */
+.buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center;margin:10px 0 40px}
+.bsteps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.bsteps button{width:100%;text-align:left;display:grid;gap:3px;padding:14px 16px;border-radius:16px;border:1px solid #ffffff1f;background:#0b0b0d;color:#fff;cursor:pointer;transition:all .25s;font:inherit}
+.bsteps small{font:800 10.5px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+.bsteps b{font:900 17px var(--m);text-transform:uppercase}
+.bsteps span{color:var(--steel);font-size:14px}
+.bsteps button[aria-pressed=true]{border-color:var(--pink);box-shadow:var(--glow-p);background:linear-gradient(135deg,#7a01fb22,#fb029e22),#0b0b0d;transform:translateX(6px)}
+.contact .dock{margin:18px 0 44px}
+.why .dock{align-self:center}
+@media (max-width:860px){.buy{grid-template-columns:1fr}.buy .dock{order:-1;margin-bottom:34px}}
+@media (prefers-reduced-motion:reduce){.plat{animation:none}.fig{animation:none}}
 </style>
 </head>
 <body>
@@ -509,6 +566,14 @@ details.ev[open] summary i{transform:rotate(90deg)}
               <div class="cb-screen" id="cbscreen">
                 <img class="cb-bg" id="cbbg" alt=""><img class="cb-img" id="cbimg" alt="">
                 <div class="hud" aria-hidden="true"><span class="h-mode" id="hmode">MODE · ACTION</span><span class="h-rec">● LIVE</span><span class="h-af"></span><span class="h-exp" id="hexp"></span><span class="h-cnt" id="hcnt"></span></div>
+                <div class="lyr L-buy" id="lbuy" data-step="0">
+                  <div class="ui u0"><b>Find your team</b><span class="sbar">Rangers<i></i></span><span class="res">Rangers · Cali Showcase 2026</span><span class="res">Rangers Black · NRG Nationals</span></div>
+                  <div class="ui u1"><b>Face Finder</b><span class="selfie"><i></i></span><span class="thumbs"><i></i><i class="hit"></i><i></i><i class="hit"></i><i></i><i></i><i class="hit"></i><i></i></span><small>3 photos of you found</small></div>
+                  <div class="ui u2"><b>Choose your format</b><span class="fmt"><i>Digital</i><i class="sel">Prints</i><i>Package</i></span></div>
+                  <div class="ui u3"><b>Pay and download</b><span class="ok">✓</span><span class="bar"><i></i></span><small>Saved to your phone</small></div>
+                </div>
+                <div class="lyr L-about" id="labout"><img alt="" id="laimg"><span class="cap" id="lacap"></span></div>
+                <div class="lyr L-contact"><span class="vf-t">BOOK A CALL</span><dl class="vf"><dt>Name</dt><dd id="vn">Your name</dd><dt>Service</dt><dd id="vs">Event coverage</dd><dt>Date</dt><dd id="vd">Any date</dd><dt>Call me</dt><dd id="vc">Any time</dd></dl><span class="vf-r">● READY</span></div>
                 <div class="cb-flash" id="cbflash"></div>
               </div>
               <div class="cb-side"><img src="img/logo-mark.svg" alt=""><button type="button" class="pad" id="cbshot" aria-label="Next photo"><i></i></button><span class="knob"></span></div>
@@ -594,12 +659,13 @@ details.ev[open] summary i{transform:rotate(90deg)}
       <h2>Every moment, <em>covered.</em></h2></div>
     </div>
     <div class="cs">
-      <div class="dock" id="dock" aria-hidden="true"><span>Swipe or tap the screen for more photos</span></div>
+      <div class="dock" data-mode="svc" aria-hidden="true"><span>Swipe or tap the screen for more photos</span></div>
       <div class="cinfo">
         <div class="modes" id="modes" role="tablist" aria-label="Choose a service"></div>
         <span class="scene-tag" id="stag">Scene · Competition floor</span>
         <h3 id="sname">Action shots</h3>
         <p id="sdesc">Every athlete, every routine, ready to download after the event.</p>
+        <div class="mini" aria-hidden="true"><div class="plat" id="plat"></div></div>
         <ol class="how" id="show"></ol>
         <a class="book" id="sbook" href="#contact"><span>Book a call</span><small id="sbookfor">Talk to us about action shots</small></a>
       </div>
@@ -613,13 +679,16 @@ details.ev[open] summary i{transform:rotate(90deg)}
       <div><span class="label">How to buy · <b>03 The shutter</b></span>
       <h2>From the mat to your <em>phone.</em></h2></div>
     </div>
-    <p class="lead">Four steps and you are done. Checkout is secure through our Zenfolio store.</p>
-    <ol class="steps">
-      <li><small>Galleries</small><h3>Find your event</h3><p>By date, gym or competition name.</p></li>
-      <li><small>Select</small><h3>Find your photos</h3><p>Use Face Finder with a selfie, or browse by team or division.</p></li>
-      <li><small>Format</small><h3>Choose your format</h3><p>Digital download, prints or the full athlete package.</p></li>
-      <li><small>Delivery</small><h3>Pay and download</h3><p>Get your photos instantly or by email.</p></li>
-    </ol>
+    <p class="lead">Four steps and you are done. Watch them on the camera, or tap a step.</p>
+    <div class="buy">
+      <ol class="bsteps" id="bsteps">
+        <li><button type="button" data-k="0" aria-pressed="true"><small>01 · Galleries</small><b>Find your team</b><span>Search your team or event, or browse by producer.</span></button></li>
+        <li><button type="button" data-k="1" aria-pressed="false"><small>02 · Select</small><b>Find your photos</b><span>Take a selfie in Face Finder, or browse your team.</span></button></li>
+        <li><button type="button" data-k="2" aria-pressed="false"><small>03 · Format</small><b>Choose your format</b><span>Digital download, prints or the full athlete package.</span></button></li>
+        <li><button type="button" data-k="3" aria-pressed="false"><small>04 · Delivery</small><b>Pay and download</b><span>Secure checkout. Photos land on your phone.</span></button></li>
+      </ol>
+      <div class="dock" data-mode="buy" aria-hidden="true"><span>Tap the steps to see them on the camera</span></div>
+    </div>
     <p class="note"><b style="color:#fff">Can’t find your photo?</b> Send us the event, the team and the approximate time.</p>
   </div>
 </section>
@@ -635,7 +704,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
         <p class="lead">ProAction Shot brings an athlete’s eye to cheer photography. Built on 20 years of competitive sports experience and photographing athletes since 2023, our mission is to give cheer the professional coverage it deserves and help families relive the moments that made the routine.</p>
         <p class="lead">We shoot with professional gear built for speed, and every family gets an online gallery where they find their photos fast.</p>
       </div>
-      <div class="photo"><img src="img/galleries.jpg" alt="Cheer athletes celebrating on stage with arms up" width="1080" height="670" loading="lazy"></div>
+      <div class="dock" data-mode="about" aria-hidden="true"><span>Our story, through the lens</span></div>
     </div>
     <p class="quote">Part of the <em>RCVX</em> family.</p>
   </div>
@@ -649,6 +718,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
         <h2>Book a <em>call.</em></h2></div>
       </div>
       <p class="lead">Tell us about your event, gym or team and the best time to reach you. We will call you to talk about what you need.</p>
+      <div class="dock" data-mode="contact" aria-hidden="true"><span>Your request appears on the camera as you type</span></div>
       <dl>
         <div><dt>Text us</dt><dd><a href="sms:+19514849933" style="text-decoration:none">(951) 484-9933</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:proactionshot@gmail.com" style="text-decoration:none">proactionshot@gmail.com</a></dd></div>
@@ -805,7 +875,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
   const cycle=()=>{clearInterval(timer);if(reduce.matches||document.hidden)return;timer=setInterval(()=>{frame=(frame+1)%producers[xi].scenes.length;showScene()},4200)};
   const xr=()=>{const P=producers[xi];el('cam').style.setProperty('--turn',turn+'deg');el('xcount').textContent=(xi+1)+' / '+producers.length;el('xlogo').src=P.logo;el('xlogo').alt=P.t+' logo';el('xname').textContent=P.n;el('xgo').textContent='View events'};
   const fl=()=>{const f=el('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
-  const change=d=>{xi=(xi+d+producers.length)%producers.length;turn=xi%2?26:-28;frame=0;xr();showScene();cycle()};
+  const change=d=>{xi=(xi+d+producers.length)%producers.length;turn+=d*360;frame=0;xr();showScene();cycle()};
   const xs=d=>{if(busy)return;if(reduce.matches){change(d);return}busy=true;const st=el('stage');st.classList.add('travel');fl();setTimeout(()=>change(d),370);setTimeout(()=>{st.classList.remove('travel');busy=false},780)};
   el('xprev').onclick=()=>xs(-1);el('xnext').onclick=()=>xs(1);
   const st=el('stage');st.addEventListener('pointerdown',e=>{sx=e.clientX;st.setPointerCapture(e.pointerId)});
@@ -816,6 +886,11 @@ details.ev[open] summary i{transform:rotate(90deg)}
   document.addEventListener('visibilitychange',cycle);
   el('albums').addEventListener('click',e=>{if(e.target===el('albums'))el('albums').close()});
   showScene();cycle();
+  // autoplay: producers rotate on their own; pauses while someone interacts
+  let lastUse=0;const used=()=>lastUse=Date.now();
+  ['pointerdown','keydown','focusin'].forEach(ev=>el('home').addEventListener(ev,used));
+  let heroIn=true;new IntersectionObserver(es=>heroIn=es[0].isIntersecting,{threshold:.3}).observe(el('home'));
+  setInterval(()=>{if(reduce.matches||document.hidden||!heroIn||el('albums').open||Date.now()-lastUse<8000||document.activeElement===el('xq'))return;xs(1)},4200);
   xr();
 
 }
@@ -881,7 +956,7 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
   // Poses per section: x,y as fraction of viewport (camera center), scale, turnY, tiltX, rotZ
   const desk={home:[.75,.55,1,-28,-12,0,0,0,0,0],services:[.72,.2,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.14,.38,.55,-150,-14,6,0,0,1,0],about:[.86,.36,.55,30,-8,-6,0,0,0,1],contact:[.5,.14,.45,-20,-16,0,0,0,0,0]};
   const mob={home:[.5,.45,.8,-28,-12,0,0,0,0,0],services:[.74,.14,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.26,.14,.42,-150,-14,6,0,0,1,0],about:[.74,.14,.42,30,-8,-6,0,0,0,1],contact:[.5,.12,.4,-20,-16,0,0,0,0,0]};
-  const dock=document.getElementById('dock'),fly=document.getElementById('fly'),fc=document.getElementById('fcam'),ff=document.getElementById('fflash');
+  const docks=[...document.querySelectorAll('.dock')],fly=document.getElementById('fly'),fc=document.getElementById('fcam'),ff=document.getElementById('fflash');
   const ids=['home','services','how-to-buy','about','contact'],secs=ids.map(i=>document.getElementById(i));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -898,7 +973,7 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
     const ex=k=>Math.max(v[k],arc*(k==6?1:.85)).toFixed(3);
     fc.style.setProperty('--tp',ex(6));fc.style.setProperty('--lo',ex(7));fc.style.setProperty('--sd',ex(8));fc.style.setProperty('--sn',ex(9));
     // dock: the travelling camera lands in Services, turns around and its screen shows the photos
-    const r=dock.getBoundingClientRect(),dist=Math.abs(r.top+r.height/2-vh*.5)/vh;let f=Math.max(0,Math.min(1,(.7-dist)/.32));f=f*f*(3-2*f);
+    let r,f=0,dm='';for(const d of docks){const q=d.getBoundingClientRect(),dist=Math.abs(q.top+q.height/2-vh*.5)/vh;let g=Math.max(0,Math.min(1,(.62-dist)/.3));g=g*g*(3-2*g);if(g>=f){f=g;r=q;dm=d.dataset.mode}}if(!r)r=docks[0].getBoundingClientRect();if(f>.5&&fly.dataset.mode!==dm){fly.dataset.mode=dm;document.dispatchEvent(new CustomEvent('camdock',{detail:dm}))}
     const ds=r.width/W,dx=r.left+r.width/2-W*ds/2,dy=r.top+r.height/2-H*ds/2;
     const tN=v[3]+spin,tD=180+360*Math.round((tN-180)/360),rz=v[5]+arc*(i%2?-14:14);
     if(f>0){['--tp','--lo','--sd','--sn'].forEach(p=>fc.style.setProperty(p,(parseFloat(fc.style.getPropertyValue(p))*(1-f)).toFixed(3)))}
@@ -914,6 +989,42 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
   fc.addEventListener('click',()=>{if(fly.classList.contains('docked'))return;fire();setTimeout(()=>{document.getElementById('home').scrollIntoView({behavior:reduce.matches?'auto':'smooth'})},250)});
   fc.setAttribute('title','Find your team');
+})();
+</script>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  // services diorama
+  const M=[
+    {pf:'#0a2a66',w:[],f:[['🤸',50,45,30],['🤸‍♀️',30,60,24],['🤸‍♂️',68,62,24],['📸',90,92,24,'cam'],['☁️',12,15,20],['📱',88,18,20]]},
+    {pf:'#2a2b33',w:[[50,18,'70%','42%','linear-gradient(#6a6e7a,#3a3c44)']],f:[['💡',12,24,22],['💡',88,24,22],['🧍',38,42,24],['🧍‍♀️',50,42,24],['🧍',62,42,24],['📸',50,92,26,'cam']]},
+    {pf:'#cbb48c',w:[[50,12,'80%','36%','linear-gradient(#ffc46b,#7fb3d4 60%,#e9dcc0)']],f:[['🧍‍♀️',50,42,30],['🌴',14,30,24],['💡',82,40,20],['📸',50,92,26,'cam']]},
+    {pf:'#3a2a12',w:[[50,16,'60%','46%','radial-gradient(circle at 50% 100%,transparent 46%,#e8c27a 47% 53%,transparent 54%)','#ffd27a']],f:[['👸',50,40,30],['🤵',34,44,24],['💃',66,44,24],['🎂',18,70,20],['📸',50,92,26,'cam']]},
+    {pf:'#1a0622',w:[[50,18,'56%','48%','linear-gradient(#14061c,#14061c) padding-box,linear-gradient(135deg,#fb029e,#7fe3ff) border-box','#fb029e']],f:[['🥳',42,44,24],['😎',58,44,24],['📸',50,80,24,'cam'],['🖨️',86,70,20],['🎞️',86,40,18]]}
+  ];
+  const plat=$('plat');
+  const draw=i=>{const m=M[i];plat.style.setProperty('--pf',m.pf);
+    plat.innerHTML=m.w.map(([x,y,w,h,bg,gl])=>`<i class="wallp" style="--x:${x}%;--y:${y}%;--w:${w};--h:${h};--bg:${bg};--gl:${gl||'transparent'};${i==4?'border:4px solid transparent':''}"></i>`).join('')+
+      m.f.map(([e,x,y,sz,c],j)=>`<span class="fig ${c||''}" style="--x:${x}%;--y:${y}%;--s:${sz}px;--d:${j*.08}s">${e}</span>`).join('')};
+  draw(0);
+  document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(+b.dataset.s)});
+  // how to buy on the camera
+  const fly=$('fly'),lb=$('lbuy'),bs=$('bsteps');let step=0,bt,lastTap=0;
+  const flash=()=>{const f=$('cbflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
+  const setStep=k=>{step=k;lb.dataset.step=k;[...lb.children].forEach(u=>{u.querySelectorAll('*').forEach(n=>{n.style.animation='none';void n.offsetWidth;n.style.animation=''})});
+    [...bs.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));flash()};
+  bs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lastTap=Date.now();setStep(+b.dataset.k)});
+  setInterval(()=>{if(fly.dataset.mode!=='buy'||!fly.classList.contains('docked')||Date.now()-lastTap<9000)return;setStep((step+1)%4)},3600);
+  // about slideshow on the camera
+  const A=[['img/svc-action-b.jpg','<em>20 years</em> of competitive sports'],['img/galleries.jpg','Shooting athletes <em>since 2023</em>'],['img/svc-portrait-a.jpg','Staff <em>nationwide</em>'],['img/stunt.jpg','An online gallery for <em>every family</em>']];
+  let ai=0;const showA=()=>{const im=$('laimg');im.classList.add('swap');setTimeout(()=>{im.src=A[ai][0];$('lacap').innerHTML=A[ai][1];im.classList.remove('swap')},250)};showA();
+  setInterval(()=>{if(fly.dataset.mode!=='about')return;ai=(ai+1)%A.length;showA()},3200);
+  // contact: the camera previews the request as it is typed
+  const bind=(i,o,d,fmt)=>{const n=$(i);if(!n)return;const up=()=>{$(o).textContent=(fmt?fmt(n.value):n.value)||d};n.addEventListener('input',up);n.addEventListener('change',up);up()};
+  bind('nm','vn','Your name');bind('tp','vs','Event coverage');bind('ct','vc','Any time');
+  bind('dt','vd','Any date',v=>v?new Date(v+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'');
+  $('f').addEventListener('submit',()=>{flash()});
+  document.addEventListener('camdock',()=>flash());
 })();
 </script>
 </body>
