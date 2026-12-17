@@ -375,43 +375,66 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .lens{transform:translate3d(0,calc(var(--p)*150px),calc(var(--p)*180px)) scale(calc(1 + var(--p)*.25))}
 .cmark{translate:calc(var(--p)*-60px) calc(var(--p)*-40px)}
 .cled{translate:calc(var(--p)*40px) calc(var(--p)*-50px)}
-/* 3D services gallery */
-.svc3d{overflow:hidden}
-.g3{text-align:center}
-.g3-stage{position:relative;height:420px;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;margin-top:10px}
-.g3-stage:active{cursor:grabbing}
-.g3-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(calc(var(--r)*-1)) rotateX(-4deg) rotateY(var(--rot,0deg))}
-.g3-card{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);border-radius:18px;padding:3px;transform:rotateY(var(--a)) translateZ(var(--r));backface-visibility:hidden;background:#2a1640;cursor:pointer;transition:filter .4s,opacity .4s}
-.g3-card img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block;pointer-events:none}
-.g3-card.front{background:conic-gradient(from var(--ang),#7a01fb,#d804e9,#fb029e,#fff,#7a01fb);animation:ang 3s linear infinite;box-shadow:0 0 40px #fb029e88}
-.g3-card:not(.front){filter:brightness(.55) saturate(.8)}
-@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes ang{to{--ang:360deg}}
-.g3-card.cta{text-decoration:none;color:#fff;display:grid;place-items:center;background:conic-gradient(from var(--ang),#7a01fb,#d804e9,#fb029e,#fff,#7a01fb);animation:ang 3s linear infinite}
-.g3-card.cta div{width:100%;height:100%;border-radius:15px;background:#140b1f;display:grid;place-content:center;gap:10px;padding:16px}
-.g3-card.cta b{font:900 22px/1.1 var(--m);text-transform:uppercase}
-.g3-card.cta small{color:var(--steel)}
-.g3-card.cta i{font-style:normal;color:var(--pink);font-size:28px}
-.g3-lens{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px 0 0 -200px;border-radius:50%;display:grid;place-items:center;opacity:.55;transform:scale(.3) rotate(-120deg);transition:transform 1.4s cubic-bezier(.2,.9,.25,1.1),opacity 1s;pointer-events:none}
-.g3.in .g3-lens{transform:none;opacity:1}
-.g3-lens span{position:absolute;border-radius:50%;border:3px solid #ffb3f066;box-shadow:0 0 30px #fb029e44,inset 0 0 30px #7a01fb55}
-.g3-lens span:nth-child(1){inset:0;border-width:6px;border-color:#ffb3f0aa}.g3-lens span:nth-child(2){inset:16px}.g3-lens span:nth-child(3){inset:30px;border-style:dashed}
-.g3-lens img{position:absolute;width:30px;top:-15px;left:50%;margin-left:-15px;opacity:.9}
-.g3-lens::before{content:"LOOK LIKE A PRO · 02";position:absolute;bottom:-4px;font:800 10px var(--m);letter-spacing:.3em;color:#ffb3f0;background:#0b0b0d;padding:0 8px;white-space:nowrap}
-.g3-hint{font-size:13px;color:var(--steel);margin:0 auto 10px;max-width:none}
-.g3-copy h3{margin:0 0 6px;font-size:clamp(22px,3vw,30px)}
-.g3-copy p{margin:0 auto 18px;max-width:440px;color:#d6d8e0}
-.g3-picker{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:26px}
-.g3-picker button{min-height:44px;padding:0 18px;border-radius:40px;border:1px solid #ffffff33;background:transparent;color:#fff;font:800 12px var(--m);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-.g3-picker button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);box-shadow:var(--glow-p)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px #ff9be6;animation:none}
+.btn.ghost:hover{background:#fb029e22}
+/* Services through the camera display */
 .book{position:relative;display:inline-grid;gap:4px;padding:18px 34px;border-radius:20px;text-decoration:none;isolation:isolate;background:#140b1f;overflow:hidden}
 .book::before{content:"";position:absolute;inset:-2px;z-index:-2;border-radius:inherit;background:conic-gradient(from var(--ang),#7a01fb,#d804e9,#fb029e,#fff,#7a01fb);animation:ang 3s linear infinite}
 .book::after{content:"";position:absolute;inset:3px;z-index:-1;border-radius:17px;background:#140b1f}
 .book span{font:900 20px var(--m);text-transform:uppercase;letter-spacing:.06em}
 .book small{color:var(--steel)}
 .book:hover{box-shadow:0 0 40px #fb029e88}
-@media (max-width:760px){.g3-stage{height:320px}.g3-lens{width:290px;height:290px;margin:-145px 0 0 -145px}.phead{gap:14px}.part{width:64px;height:64px}.p-lens .pglass{inset:18px}}
-@media (prefers-reduced-motion:reduce){.part,.g3-lens{transition:none}.g3-card.front,.g3-card.cta,.book::before{animation:none}}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ang{to{--ang:360deg}}
+
+.camsvc{position:relative;overflow:hidden;isolation:isolate}
+.scenebg{position:absolute;inset:0;z-index:-1;background:var(--sc,#0b0b0d);transition:background 1s}
+.scenebg img{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) saturate(1.3) brightness(.45);opacity:.75;transition:opacity .6s}
+.scenebg img.swap{opacity:0}
+.scenebg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0dcc,transparent 30%,transparent 70%,#0b0b0d)}
+.scenebg .lights{position:absolute;inset:0;background:var(--lt);mix-blend-mode:screen;opacity:.8;transition:background 1s}
+.camsvc[data-s="0"]{--sc:radial-gradient(ellipse at 50% 110%,#0d3a8a,#0b0b0d 65%);--lt:radial-gradient(ellipse 30% 60% at 20% -10%,#5bb8ff55,transparent),radial-gradient(ellipse 30% 60% at 80% -10%,#fb029e44,transparent)}
+.camsvc[data-s="1"]{--sc:radial-gradient(ellipse at 50% 40%,#3a3d46,#0b0b0d 70%);--lt:radial-gradient(circle at 15% 30%,#ffffff33,transparent 35%),radial-gradient(circle at 85% 30%,#ffffff33,transparent 35%)}
+.camsvc[data-s="2"]{--sc:linear-gradient(180deg,#24324a,#0b0b0d 75%);--lt:radial-gradient(ellipse 50% 40% at 70% 20%,#ffd9a855,transparent)}
+.camsvc[data-s="3"]{--sc:radial-gradient(ellipse at 50% 30%,#3d2a12,#0b0b0d 70%);--lt:radial-gradient(circle at 50% 0,#ffd27a55,transparent 50%),radial-gradient(circle at 10% 80%,#fb029e22,transparent 40%)}
+.camsvc[data-s="4"]{--sc:radial-gradient(ellipse at 50% 50%,#3a0a4a,#0b0b0d 70%);--lt:conic-gradient(from 0deg at 50% 0,#7a01fb33,#fb029e44,#5bd1ff33,#7a01fb33)}
+.cs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:18px}
+.cback{position:relative;display:grid;grid-template-columns:1fr 64px;gap:16px;padding:46px 18px 22px 22px;border-radius:30px;background:linear-gradient(135deg,#7a01fb,#d804e9 55%,#fb029e);box-shadow:inset 0 0 0 2px #ff9be6,inset 0 0 40px #ffffff44,0 30px 80px #000c,0 0 80px #d804e955;transform:perspective(1200px) rotateY(-8deg) rotateX(4deg);transition:transform .6s}
+.cback:hover{transform:perspective(1200px) rotateY(-2deg) rotateX(2deg)}
+.cb-top{position:absolute;left:0;right:0;top:-22px;height:30px;display:flex;justify-content:flex-end;gap:18px;padding-right:34px}
+.cb-dial{width:64px;height:22px;margin-top:8px;border-radius:8px 8px 3px 3px;background:repeating-linear-gradient(90deg,#2a1640 0 3px,#4b2a70 3px 6px);border:1px solid #ff9be6;transition:background-position .6s}
+.cb-shutter{width:44px;height:30px;border-radius:14px 14px 4px 4px;border:0;cursor:pointer;background:radial-gradient(circle at 40% 30%,#fff,#fb029e 60%);box-shadow:0 0 18px #fb029e}
+.cb-shutter:active{transform:translateY(4px)}
+.cb-screen{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#05030a;border:6px solid #120a1e;box-shadow:inset 0 0 0 1px #ffffff22,0 0 0 2px #2a1640;touch-action:pan-y;cursor:grab}
+.cb-screen img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s,transform .6s}
+.cb-screen img.swap{opacity:0;transform:scale(1.04)}
+.hud{position:absolute;inset:0;pointer-events:none;font:700 11px/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+.hud span{position:absolute}
+.h-mode{left:10px;top:10px;padding:4px 7px;border-radius:4px;background:#0009;letter-spacing:.08em}
+.h-rec{right:10px;top:10px;color:#ff4f7a}
+.h-af{left:50%;top:50%;width:26%;height:30%;translate:-50% -50%;border:2px solid #7dff9b;border-radius:4px;opacity:.85;animation:af 2.4s infinite}
+@keyframes af{0%,100%{scale:1}10%{scale:1.15}20%{scale:1}}
+.h-exp{left:10px;bottom:10px;letter-spacing:.04em}
+.h-cnt{right:10px;bottom:10px}
+.cb-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.cb-flash.go{animation:flash .45s ease-out}
+.cb-side{display:grid;justify-items:center;align-content:space-between;padding:6px 0}
+.cb-side img{width:56px;filter:brightness(0) invert(1)}
+.pad{width:52px;height:52px;border-radius:50%;background:#2a1640;border:2px solid #ff9be6;display:grid;place-items:center}
+.pad i{width:18px;height:18px;border-radius:50%;background:#fb029e;box-shadow:0 0 10px #fb029e}
+.knob{width:30px;height:30px;border-radius:50%;background:#140a22;border:2px solid #a84cd0}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.modes button{min-height:42px;padding:0 16px;border-radius:40px;border:1px solid #ffffff33;background:#0b0b0d99;color:#fff;font:800 11.5px var(--m);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.modes button[aria-selected=true]{background:var(--pink);border-color:var(--pink);box-shadow:var(--glow-p)}
+.scene-tag{display:inline-block;font:800 11px var(--m);letter-spacing:.2em;text-transform:uppercase;color:#f3a4e4}
+.cinfo h3{font-size:clamp(24px,3vw,34px);margin:6px 0 8px}
+.cinfo>p{color:#d6d8e0;margin:0 0 16px}
+.how{list-style:none;counter-reset:h;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.how li{counter-increment:h;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:#0b0b0daa;border:1px solid #ffffff1a;animation:howin .5s both;animation-delay:calc(var(--i)*.08s)}
+.how li::before{content:counter(h);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad);font:900 14px var(--m)}
+@keyframes howin{from{opacity:0;transform:translateX(16px)}}
+@media (max-width:860px){.cs{grid-template-columns:1fr}.cback{transform:none;grid-template-columns:1fr 44px;padding:40px 12px 14px 14px;gap:10px}.cb-side img{width:40px}.pad{width:38px;height:38px}.knob{width:22px;height:22px}}
+@media (prefers-reduced-motion:reduce){.h-af{animation:none}.how li{animation:none}.cback{transition:none}}
 /* floating camera that stays with you while scrolling */
 .fsd{position:absolute;right:-6px;top:52px;width:44px;height:58px;border-radius:4px 12px 4px 4px;background:linear-gradient(160deg,#2b2f38,#0f1116);border:1px solid #9aa3b5;display:grid;place-content:center;text-align:center;transform:translate3d(calc(var(--sd,0)*170px),calc(var(--sd,0)*-60px),calc(var(--sd,0)*40px)) rotate(calc(var(--sd,0)*18deg));opacity:calc(var(--sd,0)*4);box-shadow:0 0 14px #fb029e88}
 .fsd b{font:900 11px var(--m);color:var(--pink)}
@@ -467,7 +490,8 @@ details.ev[open] summary i{transform:rotate(90deg)}
     <h1>Look like<br>a <em>pro.</em></h1>
     <p class="lead">Action shots, team photos, portraits, ceremonies and photo booth for cheer events. We capture the moment, you download it from your online gallery.</p>
     <div class="cta">
-      <a class="btn" href="#stage" id="findbtn">Find my photos</a>
+      <a class="btn" href="#contact" id="findbtn">Book a call</a>
+      <a class="btn ghost" href="sms:+19514849933">Text us</a>
     </div>
   </div>
   <div class="pic xhero">
@@ -479,7 +503,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
     </div>
     <div class="explorer">
       <span class="xkick">ProAction Shot · 01 The camera</span>
-      <h2 class="xtitle">Find your event.</h2>
+      <h2 class="xtitle">Find your team.</h2>
       <form class="xsearch" id="xsearch" role="search" autocomplete="off">
         <label for="xq">Search by team or event</label>
         <input id="xq" type="search" placeholder="Rangers, Westcliff, NRG Nationals…" enterkeyhint="search">
@@ -516,21 +540,35 @@ details.ev[open] summary i{transform:rotate(90deg)}
 </dialog>
 
 
-<section class="band svc3d" id="services">
+<section class="band camsvc" id="services" data-s="0">
+  <div class="scenebg" aria-hidden="true"><img id="sbg" alt=""><span class="lights"></span></div>
   <div class="wrap">
     <div class="phead">
-      <div><span class="label">Services · <b>02 The lens</b></span>
+      <div><span class="label">Services · <b>02 Through the lens</b></span>
       <h2>Every moment, <em>covered.</em></h2></div>
     </div>
-    <div class="g3" id="g3">
-      <div class="g3-stage" id="g3stage">
-        <div class="g3-lens" aria-hidden="true"><span></span><span></span><span></span><img src="img/shutter-white.svg" alt=""></div>
-        <div class="g3-ring" id="g3ring"></div>
+    <div class="cs">
+      <div class="cback" id="cback">
+        <div class="cb-top"><span class="cb-dial" id="cbdial" aria-hidden="true"></span><button type="button" class="cb-shutter" id="cbshot" aria-label="Next photo"></button></div>
+        <div class="cb-screen" id="cbscreen" role="img" aria-live="polite">
+          <img id="cbimg" alt="">
+          <div class="hud" aria-hidden="true">
+            <span class="h-mode" id="hmode">MODE · ACTION</span><span class="h-rec">● LIVE</span>
+            <span class="h-af"></span>
+            <span class="h-exp" id="hexp">1/1000 · f2.8 · ISO 3200</span><span class="h-cnt" id="hcnt">1/3</span>
+          </div>
+          <div class="cb-flash" id="cbflash"></div>
+        </div>
+        <div class="cb-side" aria-hidden="true"><img src="img/logo-mark.svg" alt=""><span class="pad"><i></i></span><span class="knob"></span></div>
       </div>
-      <p class="g3-hint">Drag to spin the gallery. Tap a photo to bring it to the front.</p>
-      <div class="g3-copy" aria-live="polite"><h3 id="g3name">Action shots</h3><p id="g3desc">Every athlete, every routine, ready to download after the event.</p></div>
-      <div class="g3-picker" id="g3pick" role="group" aria-label="Choose a service"></div>
-      <a class="book" id="g3book" href="#contact"><span>Book a call</span><small id="g3bookfor">Talk to us about action shots</small></a>
+      <div class="cinfo">
+        <div class="modes" id="modes" role="tablist" aria-label="Choose a service"></div>
+        <span class="scene-tag" id="stag">Scene · Competition floor</span>
+        <h3 id="sname">Action shots</h3>
+        <p id="sdesc">Every athlete, every routine, ready to download after the event.</p>
+        <ol class="how" id="show"></ol>
+        <a class="book" id="sbook" href="#contact"><span>Book a call</span><small id="sbookfor">Talk to us about action shots</small></a>
+      </div>
     </div>
   </div>
 </section>
@@ -760,44 +798,44 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
 </script>
 <script>
 (()=>{
-  // 3D services gallery
+  // Services shown on the camera display; each service changes the scene
   const S=[
-    {n:'Action shots',d:'Every athlete, every routine, ready to download after the event.',f:'Event coverage',p:[['img/live.jpg','Flyer in a heel stretch held up by a base'],['img/stunt.jpg','Stunt group on stage'],['img/hero.jpg','Athlete mid-jump under blue lights']]},
-    {n:'Team photos',d:'Official team picture plus individual photos of each athlete.',f:'Team or gym package',p:[['img/svc-team.jpg','Three cheerleaders posing together on a studio backdrop'],['img/svc-team-2.jpg','Two cheerleaders with pom-poms']]},
-    {n:'Portraits',d:'One-on-one athlete sessions with pro backdrops and lighting.',f:'Portraits',p:[['img/svc-portrait.jpg','Cheerleader posing with red pom-poms'],['img/svc-portrait-2.jpg','Cheerleader with arms crossed'],['img/svc-portrait-3.jpg','Smiling cheerleader with hands on hips']]},
-    {n:'Ceremonies',d:'Awards, banquets and the big moments of the season.',f:'Ceremony',p:[['img/galleries.jpg','Athletes celebrating on stage']]},
-    {n:'Photo booth',d:'Backdrop, lights and instant photos for your guests.',f:'Photo booth',p:[['img/flyer-bw.jpg','Black and white shot of a flyer']]}
+    {n:'Action shots',m:'ACTION',x:'1/1000 · f2.8 · ISO 3200',sc:'Competition floor',d:'Every athlete, every routine, ready to download after the event.',f:'Event coverage',
+     h:['We shoot every routine from the side of the mat.','Photos go live in your event gallery on Zenfolio.','Find yourself with a selfie in Face Finder and download.'],
+     p:[['img/svc-action-b.jpg','Cheerleader hitting a pose on the mat'],['img/svc-action-a.jpg','Dancer in a high kick at NRG'],['img/svc-action-c.jpg','Cheer team performing a sharp motion'],['img/svc-action-e.jpg','Dancer mid routine'],['img/stunt.jpg','Stunt group on stage']]},
+    {n:'Team photos',m:'TEAM',x:'1/200 · f8 · ISO 200',sc:'Studio backdrop',d:'Official team picture plus individual photos of each athlete.',f:'Team or gym package',
+     h:['We set up a backdrop at your gym or the event.','Team picture first, then every athlete one by one.','Coaches get one gallery to share with every family.'],
+     p:[['img/svc-team.jpg','Three cheerleaders posing together on a studio backdrop'],['img/svc-team-2.jpg','Two cheerleaders with pom-poms']]},
+    {n:'Portraits',m:'PORTRAIT',x:'1/500 · f1.8 · ISO 100',sc:'On location',d:'Senior and athlete sessions on location or in the studio.',f:'Portraits',
+     h:['Pick a location, like the beach, or our studio setup.','Guided posing with pro lighting, solo or with friends.','A private gallery to choose your favorites.'],
+     p:[['img/svc-portrait-a.jpg','Three senior cheerleaders on the beach'],['img/svc-portrait-c.jpg','Two cheerleaders back to back on the beach'],['img/svc-portrait-b.jpg','Two cheerleaders posing on the sand'],['img/svc-portrait.jpg','Cheerleader with red pom-poms in the studio']]},
+    {n:'Ceremonies',m:'EVENT',x:'1/250 · f4 · ISO 400',sc:'Celebration',d:'Banquets, senior nights, quinceañeras and sweet 16s.',f:'Ceremony',
+     h:['We plan the key moments with you before the day.','Family and group portraits plus candids all night.','The full gallery delivered online to share.'],
+     p:[['img/svc-cer-b.jpg','Quinceañera with her parents on a golf course'],['img/svc-cer-c.jpg','Quinceañera with family and court'],['img/svc-cer-a.jpg','Quinceañera with her parents under the trees']]},
+    {n:'Photo booth',m:'BOOTH',x:'1/160 · f5.6 · ISO 400',sc:'Neon booth',d:'Backdrop, lights and instant photos for your guests.',f:'Photo booth',
+     h:['We set up the backdrop and lights at your event.','Guests take photos and get them on the spot.','Every shot is also saved in an online gallery.'],
+     p:[['img/flyer-bw.jpg','Black and white shot of a flyer']]}
   ];
-  const $=id=>document.getElementById(id), ring=$('g3ring'), stage=$('g3stage');
-  const items=[]; S.forEach((sv,si)=>sv.p.forEach(([src,alt])=>items.push({si,src,alt}))); items.push({cta:true});
-  const N=items.length, step=360/N;
-  const size=()=>{const m=innerWidth<760;const w=m?150:210,h=m?210:290;const r=Math.round((w/2+(m?14:22))/Math.tan(Math.PI/N));ring.style.cssText+=`;--w:${w}px;--h:${h}px;--r:${r}px`};
-  ring.innerHTML=items.map((it,i)=>it.cta?`<a class="g3-card cta" href="#contact" style="--a:${i*step}deg" data-i="${i}"><div><b>Book a call</b><small>Tell us about your event</small><i>→</i></div></a>`:`<div class="g3-card" style="--a:${i*step}deg" data-i="${i}"><img src="${it.src}" alt="${S[it.si].n}: ${it.alt}" loading="lazy"></div>`).join('');
-  const cards=[...ring.children];
-  $('g3pick').innerHTML=S.map((sv,i)=>`<button type="button" data-s="${i}" aria-pressed="${i==0}">${sv.n}</button>`).join('');
-  let rot=0,target=0,cur=-1,drag=null,auto=true,last=0;
-  const front=()=>((Math.round(-target/step)%N)+N)%N;
-  const setSvc=si=>{if(si==cur)return;cur=si;$('g3name').textContent=S[si].n;$('g3desc').textContent=S[si].d;$('g3bookfor').textContent='Talk to us about '+S[si].n.toLowerCase();
-    [...$('g3pick').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==si));};
-  const mark=()=>{const f=front();cards.forEach((c,i)=>c.classList.toggle('front',i==f));const it=items[f];if(!it.cta)setSvc(it.si)};
-  const goTo=i=>{const want=-i*step;let d=((want-target)%360+540)%360-180;target+=d;mark()};
-  const tick=t=>{const dt=Math.min(50,t-last);last=t;if(auto&&!drag&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&inView){target-=dt*.006;}
-    rot+=(target-rot)*.12;ring.style.setProperty('--rot',rot+'deg');if(auto&&!drag)mark();requestAnimationFrame(tick)};
-  let inView=false;
-  stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,t:target,moved:false};auto=false;stage.setPointerCapture(e.pointerId)});
-  stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;target=drag.t+dx*.35});
-  const up=e=>{if(!drag)return;const moved=drag.moved;drag=null;
-    if(!moved){const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.g3-card');if(c){const i=+c.dataset.i;if(i==front()&&c.classList.contains('cta')){location.hash='contact';return}goTo(i);return}}
-    goTo(((Math.round(-target/step)%N)+N)%N)};
-  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',()=>{drag=null});
-  $('g3pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;auto=false;goTo(items.findIndex(it=>it.si==+b.dataset.s))});
-  const pickForm=()=>{const sel=document.getElementById('tp');if(sel&&cur>=0)sel.value=S[cur].f};
-  $('g3book').addEventListener('click',pickForm);ring.addEventListener('click',e=>{if(e.target.closest('.cta'))pickForm()});
-  addEventListener('resize',size);size();mark();requestAnimationFrame(tick);
-  // camera parts mount as each section enters; lens mounts in the gallery
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.target.id=='g3'){inView=en.isIntersecting;if(inView)en.target.classList.add('in');return}
-    if(en.isIntersecting){en.target.querySelector('.part')?.classList.add('in');io.unobserve(en.target)}}),{threshold:.35});
-  document.querySelectorAll('.phead').forEach(p=>io.observe(p));io.observe($('g3'));
+  const $=id=>document.getElementById(id), sec=$('services'), scr=$('cbscreen'), img=$('cbimg'), bg=$('sbg');
+  let cur=0,k=0,timer;
+  $('modes').innerHTML=S.map((s,i)=>`<button type="button" role="tab" data-s="${i}" aria-selected="${i==0}">${s.n}</button>`).join('');
+  const flash=()=>{const f=$('cbflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
+  const swap=(el,src,alt)=>{el.classList.add('swap');const t=new Image();t.src=src;t.decode().catch(()=>{}).finally(()=>{el.src=src;if(alt!=null)el.alt=alt;requestAnimationFrame(()=>el.classList.remove('swap'))})};
+  const showPhoto=()=>{const s=S[cur],p=s.p[k%s.p.length];swap(img,p[0],s.n+': '+p[1]);$('hcnt').textContent=(k%s.p.length+1)+'/'+s.p.length};
+  const setSvc=i=>{cur=i;k=0;const s=S[i];sec.dataset.s=i;
+    $('hmode').textContent='MODE · '+s.m;$('hexp').textContent=s.x;$('stag').textContent='Scene · '+s.sc;$('sname').textContent=s.n;$('sdesc').textContent=s.d;
+    $('show').innerHTML=s.h.map((t,j)=>`<li style="--i:${j}">${t}</li>`).join('');$('sbookfor').textContent='Talk to us about '+s.n.toLowerCase();
+    [...$('modes').children].forEach((b,j)=>b.setAttribute('aria-selected',j==i));$('cbdial').style.backgroundPosition=(i*14)+'px 0';
+    flash();showPhoto();swap(bg,s.p[0][0]);auto()};
+  const next=()=>{k++;flash();showPhoto();auto()};
+  const auto=()=>{clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{if(inView){k++;showPhoto()}},3500)};
+  let inView=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:.3}).observe(sec);
+  $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSvc(+b.dataset.s)});
+  $('cbshot').addEventListener('click',next);
+  let sx=null;scr.addEventListener('pointerdown',e=>{sx=e.clientX});
+  scr.addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>30){k=Math.max(0,k+(d<0?1:-1));flash();showPhoto();auto()}else next()});
+  $('sbook').addEventListener('click',()=>{const sel=$('tp');if(sel)sel.value=S[cur].f});
+  setSvc(0);
   // hero camera comes apart as you scroll down
   const cam=document.getElementById('cam'),hero=document.getElementById('home');
   const onScroll=()=>{const p=Math.max(0,Math.min(1,scrollY/(hero.offsetHeight*.7)));cam.style.setProperty('--p',p.toFixed(3))};
@@ -807,7 +845,7 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
 <script>
 (()=>{
   // Poses per section: x,y as fraction of viewport (camera center), scale, turnY, tiltX, rotZ
-  const desk={home:[.75,.55,1,-28,-12,0,0,0,0,0],services:[.86,.3,.55,-40,-10,-8,0,1,0,0],'how-to-buy':[.14,.38,.55,-150,-14,6,0,0,1,0],about:[.86,.36,.55,30,-8,-6,0,0,0,1],contact:[.5,.14,.45,-20,-16,0,0,0,0,0]};
+  const desk={home:[.75,.55,1,-28,-12,0,0,0,0,0],services:[.72,.2,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.14,.38,.55,-150,-14,6,0,0,1,0],about:[.86,.36,.55,30,-8,-6,0,0,0,1],contact:[.5,.14,.45,-20,-16,0,0,0,0,0]};
   const mob={home:[.5,.45,.8,-28,-12,0,0,0,0,0],services:[.74,.14,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.26,.14,.42,-150,-14,6,0,0,1,0],about:[.74,.14,.42,30,-8,-6,0,0,0,1],contact:[.5,.12,.4,-20,-16,0,0,0,0,0]};
   const fly=document.getElementById('fly'),fc=document.getElementById('fcam'),ff=document.getElementById('fflash');
   const ids=['home','services','how-to-buy','about','contact'],secs=ids.map(i=>document.getElementById(i));
@@ -835,7 +873,7 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
   let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})};
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
   fc.addEventListener('click',()=>{fire();setTimeout(()=>{document.getElementById('home').scrollIntoView({behavior:reduce.matches?'auto':'smooth'})},250)});
-  fc.setAttribute('title','Find your event');
+  fc.setAttribute('title','Find your team');
 })();
 </script>
 </body>
