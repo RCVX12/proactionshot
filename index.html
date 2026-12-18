@@ -498,8 +498,8 @@ details.ev[open] summary i{transform:rotate(90deg)}
 @keyframes type{from{max-width:10px}to{max-width:120px}}
 .res{padding:4px 6px;border-radius:4px;background:#22142f;animation:howin .4s both;animation-delay:1.4s}
 .res+.res{animation-delay:1.6s}
-.selfie{width:34px;height:34px;border-radius:50%;border:2px solid #7dff9b;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#f3c7a8 28%,transparent 30%),radial-gradient(ellipse at 50% 100%,#f3c7a8 45%,#2a1640 47%)}
-.selfie i{position:absolute;left:0;right:0;height:2px;background:#7dff9b;box-shadow:0 0 6px #7dff9b;animation:scan 1.2s ease-in-out infinite alternate}
+.fsf{width:34px;height:34px;border-radius:50%;border:2px solid #7dff9b;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#f3c7a8 28%,transparent 30%),radial-gradient(ellipse at 50% 100%,#f3c7a8 45%,#2a1640 47%)}
+.fsf i{position:absolute;left:0;right:0;height:2px;background:#7dff9b;box-shadow:0 0 6px #7dff9b;animation:scan 1.2s ease-in-out infinite alternate}
 @keyframes scan{from{top:0}to{top:100%}}
 .thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
 .thumbs i{aspect-ratio:1;border-radius:2px;background:#3a2a50}
@@ -521,16 +521,62 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .vf dt{color:#b9a6d6;text-transform:uppercase;font-size:6px;letter-spacing:.12em;align-self:center}
 .vf dd{margin:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vf-r{position:absolute;right:8px;top:8px;color:#7dff9b;font-size:6.5px}
-/* mini 3D diorama for each service */
-.mini{height:190px;perspective:700px;display:grid;place-items:center;margin:4px 0 8px;overflow:hidden}
-.plat{position:relative;width:200px;height:200px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);border-radius:14px;background:var(--pf,#0a1f4d);box-shadow:0 0 0 2px #ffffff22,0 30px 40px #000a;transition:background .6s;animation:spinp 14s linear infinite}
-@keyframes spinp{50%{transform:rotateX(58deg) rotateZ(-8deg)}}
-.plat::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 17px),repeating-linear-gradient(0deg,#ffffff14 0 1px,transparent 1px 17px)}
-.fig{position:absolute;left:var(--x);top:var(--y);font-size:var(--s,26px);line-height:1;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateZ(38deg) rotateX(-70deg);animation:pop .5s both;animation-delay:var(--d,0s)}
-@keyframes pop{from{opacity:0;translate:0 0 30px}}
-.fig.cam::after{content:"";position:absolute;left:50%;top:30%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 20px 10px #fff;opacity:0;animation:fl 2.2s infinite 1s}
-@keyframes fl{0%,85%,100%{opacity:0}90%{opacity:1}}
-.wallp{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform-origin:50% 100%;transform:translate(-50%,-100%) rotateX(-90deg);background:var(--bg);border-radius:4px;box-shadow:0 0 14px var(--gl,transparent)}
+/* mini 3D diorama for each service: our camera always in front, taking the photo */
+.mini{position:relative;height:250px;perspective:560px;perspective-origin:50% 0%;display:grid;place-items:center;margin:4px 0 6px;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 90%,#7a01fb22,transparent 70%)}
+.mini::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,#fff,#fff0 70%);opacity:0;pointer-events:none}
+.mini.fire::after{animation:mfl .45s ease-out}
+@keyframes mfl{12%{opacity:.55}}
+.room{position:relative;width:250px;height:140px;margin-top:-56px;transform-style:preserve-3d;animation:sway 12s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotateX(-20deg) rotateY(-16deg)}to{transform:rotateX(-20deg) rotateY(16deg)}}
+.flr,.wal{position:absolute;left:0;width:250px;border-radius:6px;transition:background .6s}
+.flr{bottom:0;height:150px;transform-origin:50% 100%;transform:translateZ(60px) rotateX(90deg);background:var(--fl)}
+.wal{top:0;height:140px;transform:translateZ(-90px);background:var(--wl);box-shadow:0 0 24px var(--wg,transparent)}
+.it{position:absolute;bottom:var(--b,0px);left:var(--x);transform:translateX(-50%) translateZ(var(--z));transform-origin:50% 100%;animation:pop .5s both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;translate:0 -14px}}
+.it.p{font-size:var(--s,26px);line-height:1}
+.it.st{width:var(--w);height:var(--h);background:var(--bg);border-radius:3px 3px 0 0;box-shadow:0 0 16px var(--g,transparent)}
+.it.L{width:2px;height:var(--h,58px);background:#9aa3b5}
+.it.L::before,.it.L::after{content:"";position:absolute;bottom:0;width:14px;height:2px;background:#9aa3b5;left:-6px}
+.it.L b{position:absolute;bottom:100%;left:50%;width:24px;height:18px;margin-left:-12px;border-radius:3px;background:#eef0f4;box-shadow:0 0 6px #fff6;transform:rotateY(var(--ry,0deg))}
+.it.L.um b{width:30px;height:16px;margin-left:-15px;border-radius:15px 15px 2px 2px}
+.room.fire .it.L b{background:#fff;box-shadow:0 0 26px 12px #fff}
+.it.ref{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c9ccd3 55%,#8a8f99);transform:translateX(-50%) translateZ(var(--z)) rotateY(var(--ry,50deg))}
+.it.mc{width:2px;height:var(--h,26px);background:#555}
+.it.mc.hand{background:none}
+.it.mc b{position:absolute;bottom:100%;left:50%;width:30px;height:20px;margin-left:-15px;border-radius:5px;background:#121216;border:1px solid #2c2c34}
+.it.mc b::before{content:"";position:absolute;left:8px;top:-6px;width:12px;height:6px;border-radius:3px 3px 0 0;background:#121216}
+.it.mc b::after{content:"";position:absolute;inset:4px 9px 4px 4px;border-radius:2px;background:linear-gradient(135deg,#7a01fb,#fb029e)}
+.it.mc i{position:absolute;bottom:100%;left:50%;width:10px;height:10px;margin:0 0 4px -5px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 22px 12px #fff}
+.it.mc.main b{width:50px;height:32px;margin-left:-25px;box-shadow:0 0 0 1.5px #fb029e,0 0 16px #fb029e99}
+.it.mc.main b::after{inset:5px 15px 5px 5px}
+.it.mc.main b::before{left:12px;width:16px}
+.it.mc b s{position:absolute;right:3px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fb029e;box-shadow:0 0 6px #fb029e}
+.it.mc.fire i{animation:cfl .45s ease-out}
+.it.mc.fire b{animation:kick .3s}
+@keyframes cfl{15%{opacity:1}}
+@keyframes kick{40%{translate:0 2px}}
+.it.pad{width:2px;height:30px;background:#9aa3b5}
+.it.pad b{position:absolute;bottom:100%;left:50%;width:26px;height:19px;margin-left:-13px;border-radius:3px;border:2px solid #d9dce3;background:linear-gradient(135deg,#7a01fb,#fb029e)}
+.it.ph{width:10px;height:18px;border-radius:3px;border:1.5px solid #d9dce3;background:#111}
+.it.ph.got{background:linear-gradient(135deg,#7a01fb,#fb029e)}
+.it.snd{width:8px;height:6px;border-radius:1px;background:#fff;box-shadow:0 0 8px #fb029e;opacity:0}
+.it.snd.go{animation:snd 1s ease-in-out}
+@keyframes snd{10%{opacity:1}90%{opacity:1;transform:translateX(calc(-50% + var(--dx))) translateZ(var(--z2))}100%{opacity:0;transform:translateX(calc(-50% + var(--dx))) translateZ(var(--z2))}}
+.fg{position:absolute;left:0;right:0;bottom:0;height:0}
+.fg .it{transform:translateX(-50%);bottom:var(--b,0px)}
+.fg .it.mc{width:3px;height:var(--h,40px);background:linear-gradient(#444,#222)}
+.fg .it.mc b{width:46px;height:30px;margin-left:-23px}
+.fg .it.mc.main b{width:78px;height:50px;margin-left:-39px;border-radius:8px}
+.fg .it.mc.main b::before{left:22px;top:-9px;width:26px;height:9px}
+.fg .it.mc.main b::after{inset:7px 24px 7px 7px;border-radius:4px}
+.fg .it.mc.main b s{width:12px;height:12px;margin-top:-6px;right:6px}
+.fg .it.mc b em{position:absolute;left:7px;bottom:2px;font:900 6px var(--m);letter-spacing:.08em;color:#fff;font-style:normal;z-index:1}
+.fg .it.pad{height:50px}
+.fg .it.pad b{width:40px;height:29px;margin-left:-20px}
+.fg .it.ph{width:16px;height:28px}
+.fg .it.snd.go{animation:snd2 1s ease-in-out}
+@keyframes snd2{10%{opacity:1}90%{opacity:1;transform:translateX(calc(-50% + var(--dx))) translateY(var(--dy))}100%{opacity:0}}
+.mcap{position:absolute;left:10px;right:10px;top:8px;text-align:center;font:800 10.5px var(--m);letter-spacing:.14em;text-transform:uppercase;color:#e9dcff;text-shadow:0 1px 6px #000}
 /* section layouts with docks */
 .buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center;margin:10px 0 40px}
 .bsteps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
@@ -542,7 +588,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .contact .dock{margin:18px 0 44px}
 .why .dock{align-self:center}
 @media (max-width:860px){.buy{grid-template-columns:1fr}.buy .dock{order:-1;margin-bottom:34px}}
-@media (prefers-reduced-motion:reduce){.plat{animation:none}.fig{animation:none}}
+@media (prefers-reduced-motion:reduce){.room{animation:none;transform:rotateX(-20deg)}.it{animation:none}}
 </style>
 </head>
 <body>
@@ -568,7 +614,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
                 <div class="hud" aria-hidden="true"><span class="h-mode" id="hmode">MODE · ACTION</span><span class="h-rec">● LIVE</span><span class="h-af"></span><span class="h-exp" id="hexp"></span><span class="h-cnt" id="hcnt"></span></div>
                 <div class="lyr L-buy" id="lbuy" data-step="0">
                   <div class="ui u0"><b>Find your team</b><span class="sbar">Rangers<i></i></span><span class="res">Rangers · Cali Showcase 2026</span><span class="res">Rangers Black · NRG Nationals</span></div>
-                  <div class="ui u1"><b>Face Finder</b><span class="selfie"><i></i></span><span class="thumbs"><i></i><i class="hit"></i><i></i><i class="hit"></i><i></i><i></i><i class="hit"></i><i></i></span><small>3 photos of you found</small></div>
+                  <div class="ui u1"><b>Face Finder</b><span class="fsf"><i></i></span><span class="thumbs"><i></i><i class="hit"></i><i></i><i class="hit"></i><i></i><i></i><i class="hit"></i><i></i></span><small>3 photos of you found</small></div>
                   <div class="ui u2"><b>Choose your format</b><span class="fmt"><i>Digital</i><i class="sel">Prints</i><i>Package</i></span></div>
                   <div class="ui u3"><b>Pay and download</b><span class="ok">✓</span><span class="bar"><i></i></span><small>Saved to your phone</small></div>
                 </div>
@@ -665,7 +711,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
         <span class="scene-tag" id="stag">Scene · Competition floor</span>
         <h3 id="sname">Action shots</h3>
         <p id="sdesc">Every athlete, every routine, ready to download after the event.</p>
-        <div class="mini" aria-hidden="true"><div class="plat" id="plat"></div></div>
+        <div class="mini" id="mini" aria-hidden="true"><div class="room" id="room"></div><div class="fg" id="fg"></div><div class="mcap" id="mcap"></div></div>
         <ol class="how" id="show"></ol>
         <a class="book" id="sbook" href="#contact"><span>Book a call</span><small id="sbookfor">Talk to us about action shots</small></a>
       </div>
@@ -768,16 +814,16 @@ details.ev[open] summary i{transform:rotate(90deg)}
   ];
   const seasons = {
     'California All Stars': [{year:2026, albums:[
-      ['Cali Showcase 2026','california-all-starts/cali-showcase-2026?ct=3&gt=1&st=1&id=ba488f9b-e5cd-4936-9716-18176eaab14d&ff=1','img/galleries.jpg']]}],
+      ['Cali Showcase 2026','california-all-starts/cali-showcase-2026?ct=3&gt=1&st=1&id=ba488f9b-e5cd-4936-9716-18176eaab14d&ff=1','img/cover-cali.jpg']]}],
     CheerPros: [{year:2026, albums:[
-      ['SoCal Championship 2026','cheerpros/socal-championship-2026?ct=3&gt=1&st=1&id=f3983164-c4b8-4410-8f08-9e46d2089ae9&ff=1','img/team.jpg'],
-      ['Nfinity Westcliff Showcase 2026','cheerpros/nfinity-westcliff-showcase-2026?ct=3&gt=1&st=1&id=0ab9d442-a089-492a-b067-66749ef97aa2&ff=1','img/stunt.jpg'],
-      ['Orange County Cheer and Dance Showcase','cheerpros/orange-county-cheer-and-dance-showcase?ct=3&gt=1&st=1&id=0a9be3ec-bc22-4bf4-bf42-8aca180a32b8&ff=1','img/live.jpg']]}],
+      ['SoCal Championship 2026','cheerpros/socal-championship-2026?ct=3&gt=1&st=1&id=f3983164-c4b8-4410-8f08-9e46d2089ae9&ff=1','img/cover-socal.jpg'],
+      ['Nfinity Westcliff Showcase 2026','cheerpros/nfinity-westcliff-showcase-2026?ct=3&gt=1&st=1&id=0ab9d442-a089-492a-b067-66749ef97aa2&ff=1','img/cover-westcliff.jpg'],
+      ['Orange County Cheer and Dance Showcase','cheerpros/orange-county-cheer-and-dance-showcase?ct=3&gt=1&st=1&id=0a9be3ec-bc22-4bf4-bf42-8aca180a32b8&ff=1','img/cover-oc.jpg']]}],
     NRG: [{year:2026, albums:[
       ['NRG Nationals','nrg/nrg-2026/nrg-nationals?ct=3&gt=1&st=1&id=f5ff6c0f-3343-432d-bdcc-dff88ba76d07&ff=1','img/cover-nrg.jpg'],
-      ['Golden Championship','nrg/nrg-2026/golden-championship?ct=3&gt=1&st=1&id=4a503fe5-1f50-4514-b39d-f1868501e9a4&ff=1','img/stunt.jpg'],
-      ['Knott’s State Championship','nrg/nrg-2026/knotts-state-championship?ct=3&gt=1&st=1&id=60d2ef80-b037-419a-8de0-99f952f931b2&ff=1','img/hero.jpg'],
-      ['NRG','nrg/nrg-2026/nrg-1?ct=2&gt=1&st=1&id=ec55e20a-7d8d-4f2c-84a0-865e8f137507&ff=1','img/live.jpg']]}]
+      ['Golden Championship','nrg/nrg-2026/golden-championship?ct=3&gt=1&st=1&id=4a503fe5-1f50-4514-b39d-f1868501e9a4&ff=1','img/svc-action-b.jpg'],
+      ['Knott’s State Championship','nrg/nrg-2026/knotts-state-championship?ct=3&gt=1&st=1&id=60d2ef80-b037-419a-8de0-99f952f931b2&ff=1','img/svc-action-c.jpg'],
+      ['NRG','nrg/nrg-2026/nrg-1?ct=2&gt=1&st=1&id=ec55e20a-7d8d-4f2c-84a0-865e8f137507&ff=1','img/svc-action-e.jpg']]}]
   };
   const teamsByEvent = [
     ['California All Stars', 'Cali Showcase 2026', [
@@ -909,20 +955,20 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
 (()=>{
   // Services shown on the camera display; each service changes the scene
   const S=[
-    {n:'Action shots',m:'ACTION',x:'1/1000 · f2.8 · ISO 3200',sc:'Competition floor',d:'Every athlete, every routine, ready to download after the event.',f:'Event coverage',
-     h:['We shoot every routine from the side of the mat.','Photos go live in your event gallery on Zenfolio.','Find yourself with a selfie in Face Finder and download.'],
+    {n:'Action shots',m:'ACTION',x:'1/1000 · f2.8 · ISO 3200',sc:'Competition stage',d:'One to three photographers in front of the stage, so every athlete and every routine is covered.',f:'Event coverage',
+     h:['One to three photographers in front of the stage.','Photos go live in your event gallery on Zenfolio.','Find yourself with a selfie in Face Finder and download.'],
      p:[['img/svc-action-b.jpg','Cheerleader hitting a pose on the mat'],['img/svc-action-a.jpg','Dancer in a high kick at NRG'],['img/svc-action-c.jpg','Cheer team performing a sharp motion'],['img/svc-action-e.jpg','Dancer mid routine'],['img/stunt.jpg','Stunt group on stage']]},
-    {n:'Team photos',m:'TEAM',x:'1/200 · f8 · ISO 200',sc:'Studio backdrop',d:'Official team picture plus individual photos of each athlete.',f:'Team or gym package',
-     h:['We set up a backdrop at your gym or the event.','Team picture first, then every athlete one by one.','Coaches get one gallery to share with every family.'],
+    {n:'Team photos',m:'TEAM',x:'1/200 · f8 · ISO 200',sc:'Portable studio',d:'A portable studio with 4 flashes, a reflector and a backdrop. We bring it to your gym.',f:'Team or gym package',
+     h:['We set up 4 flashes, a reflector and a backdrop at your gym.','Team picture first, then every athlete one by one.','Coaches get one gallery to share with every family.'],
      p:[['img/svc-team.jpg','Three cheerleaders posing together on a studio backdrop'],['img/svc-team-2.jpg','Two cheerleaders with pom-poms']]},
-    {n:'Portraits',m:'PORTRAIT',x:'1/500 · f1.8 · ISO 100',sc:'On location',d:'Senior and athlete sessions on location or in the studio.',f:'Portraits',
-     h:['Pick a location, like the beach, or our studio setup.','Guided posing with pro lighting, solo or with friends.','A private gallery to choose your favorites.'],
+    {n:'Portraits',m:'PORTRAIT',x:'1/500 · f1.8 · ISO 100',sc:'Outdoors',d:'Outdoor sessions for seniors, athletes and models.',f:'Portraits',
+     h:['Pick an outdoor location, like the beach or a park.','Guided posing with natural light and a reflector, solo or with friends.','A private gallery to choose your favorites.'],
      p:[['img/svc-portrait-a.jpg','Three senior cheerleaders on the beach'],['img/svc-portrait-c.jpg','Two cheerleaders back to back on the beach'],['img/svc-portrait-b.jpg','Two cheerleaders posing on the sand'],['img/svc-portrait.jpg','Cheerleader with red pom-poms in the studio']]},
-    {n:'Ceremonies',m:'EVENT',x:'1/250 · f4 · ISO 400',sc:'Celebration',d:'Banquets, senior nights, quinceañeras and sweet 16s.',f:'Ceremony',
+    {n:'Ceremonies',m:'EVENT',x:'1/250 · f4 · ISO 400',sc:'Celebration',d:'Weddings, quinceañeras and ring parties.',f:'Ceremony',
      h:['We plan the key moments with you before the day.','Family and group portraits plus candids all night.','The full gallery delivered online to share.'],
      p:[['img/svc-cer-b.jpg','Quinceañera with her parents on a golf course'],['img/svc-cer-c.jpg','Quinceañera with family and court'],['img/svc-cer-a.jpg','Quinceañera with her parents under the trees']]},
-    {n:'Photo booth',m:'BOOTH',x:'1/160 · f5.6 · ISO 400',sc:'Neon booth',d:'Backdrop, lights and instant photos for your guests.',f:'Photo booth',
-     h:['We set up the backdrop and lights at your event.','Guests take photos and get them on the spot.','Every shot is also saved in an online gallery.'],
+    {n:'Photo booth',m:'BOOTH',x:'1/160 · f5.6 · ISO 400',sc:'Purple carpet booth',d:'Two flashes, a backdrop and a purple carpet with lights. Guests get their photos on their phone.',f:'Photo booth',
+     h:['We set up 2 flashes, the backdrop and the purple carpet with lights.','We shoot with a pro camera and an iPad sends each photo to the guest’s phone.','Every shot is also saved in an online gallery.'],
      p:[['img/flyer-bw.jpg','Black and white shot of a flyer']]}
   ];
   const $=id=>document.getElementById(id), sec=$('services'), scr=$('cbscreen'), img=$('cbimg'), bg=$('sbg');
@@ -936,8 +982,9 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
     $('show').innerHTML=s.h.map((t,j)=>`<li style="--i:${j}">${t}</li>`).join('');$('sbookfor').textContent='Talk to us about '+s.n.toLowerCase();
     [...$('modes').children].forEach((b,j)=>b.setAttribute('aria-selected',j==i));
     flash();showPhoto();swap(bg,s.p[0][0]);const st=$('set');st.classList.remove('move');void st.offsetWidth;st.classList.add('move');auto()};
-  const next=()=>{k++;flash();showPhoto();auto()};
-  const auto=()=>{clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{if(inView){k++;showPhoto()}},3500)};
+  const next=()=>{k++;flash();showPhoto();auto();document.dispatchEvent(new Event('minifire'))};
+  document.addEventListener('minishot',()=>{k++;flash();showPhoto()});
+  const auto=()=>{clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{if(inView)document.dispatchEvent(new Event('minishoot'))},3500)};
   let inView=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:.3}).observe(sec);
   $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSvc(+b.dataset.s)});
   $('cbshot').addEventListener('click',next);
@@ -956,7 +1003,7 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
   // Poses per section: x,y as fraction of viewport (camera center), scale, turnY, tiltX, rotZ
   const desk={home:[.75,.55,1,-28,-12,0,0,0,0,0],services:[.72,.2,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.14,.38,.55,-150,-14,6,0,0,1,0],about:[.86,.36,.55,30,-8,-6,0,0,0,1],contact:[.5,.14,.45,-20,-16,0,0,0,0,0]};
   const mob={home:[.5,.45,.8,-28,-12,0,0,0,0,0],services:[.74,.14,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.26,.14,.42,-150,-14,6,0,0,1,0],about:[.74,.14,.42,30,-8,-6,0,0,0,1],contact:[.5,.12,.4,-20,-16,0,0,0,0,0]};
-  const docks=[...document.querySelectorAll('.dock')],fly=document.getElementById('fly'),fc=document.getElementById('fcam'),ff=document.getElementById('fflash');
+  const mini=document.getElementById('mini'),docks=[...document.querySelectorAll('.dock')],fly=document.getElementById('fly'),fc=document.getElementById('fcam'),ff=document.getElementById('fflash');
   const ids=['home','services','how-to-buy','about','contact'],secs=ids.map(i=>document.getElementById(i));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -982,7 +1029,9 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
     fly.classList.toggle('docked',f>.92);
     // hand-off from the hero camera: visible once the hero has mostly scrolled away
     const hero=secs[0],o=Math.max(f,Math.min(1,Math.max(0,(scrollY-hero.offsetHeight*.45)/(hero.offsetHeight*.3))));
-    fly.style.opacity=o;fly.classList.toggle('off',o<.5);
+    // never cover the service diorama while travelling
+    let ov=1;if(f<.6&&mini){const q=mini.getBoundingClientRect(),cx=lerp(x,dx,f),cy=lerp(y,dy,f),sc=lerp(v[2],ds,f);if(cx<q.right&&cx+W*sc>q.left&&cy<q.bottom&&cy+H*sc>q.top)ov=.12}
+    fly.style.opacity=o*ov;fly.classList.toggle('off',o<.5);
     const cur=t>.5&&b?i+1:i;if(cur!=lastSec){if(lastSec>-1&&cur>0&&o>.5)fire();lastSec=cur}
   };
   let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})};
@@ -994,20 +1043,44 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
 <script>
 (()=>{
   const $=id=>document.getElementById(id);
-  // services diorama
+  // services diorama: our camera is always in front and takes the photo
+  const W='linear-gradient(#6a6e7a,#3a3c44)';
   const M=[
-    {pf:'#0a2a66',w:[],f:[['🤸',50,45,30],['🤸‍♀️',30,60,24],['🤸‍♂️',68,62,24],['📸',90,92,24,'cam'],['☁️',12,15,20],['📱',88,18,20]]},
-    {pf:'#2a2b33',w:[[50,18,'70%','42%','linear-gradient(#6a6e7a,#3a3c44)']],f:[['💡',12,24,22],['💡',88,24,22],['🧍',38,42,24],['🧍‍♀️',50,42,24],['🧍',62,42,24],['📸',50,92,26,'cam']]},
-    {pf:'#cbb48c',w:[[50,12,'80%','36%','linear-gradient(#ffc46b,#7fb3d4 60%,#e9dcc0)']],f:[['🧍‍♀️',50,42,30],['🌴',14,30,24],['💡',82,40,20],['📸',50,92,26,'cam']]},
-    {pf:'#3a2a12',w:[[50,16,'60%','46%','radial-gradient(circle at 50% 100%,transparent 46%,#e8c27a 47% 53%,transparent 54%)','#ffd27a']],f:[['👸',50,40,30],['🤵',34,44,24],['💃',66,44,24],['🎂',18,70,20],['📸',50,92,26,'cam']]},
-    {pf:'#1a0622',w:[[50,18,'56%','48%','linear-gradient(#14061c,#14061c) padding-box,linear-gradient(135deg,#fb029e,#7fe3ff) border-box','#fb029e']],f:[['🥳',42,44,24],['😎',58,44,24],['📸',50,80,24,'cam'],['🖨️',86,70,20],['🎞️',86,40,18]]}
+    {cap:'1 to 3 photographers in front of the stage',fl:'repeating-linear-gradient(90deg,#0d2f7a 0 40px,#0b2766 40px 42px)',wl:'radial-gradient(ellipse at 30% 0,#7a01fb66,transparent 45%),radial-gradient(ellipse at 70% 0,#fb029e55,transparent 45%),linear-gradient(#0a0a24,#16104a)',
+     it:[['st',50,-55,{w:'210px',h:'16px',bg:'linear-gradient(#2a3f9a,#18286a)',g:'#3a5cff66'}],['p',50,-60,{e:'🤸',s:30,b:16}],['p',28,-66,{e:'🙆‍♀️',s:24,b:16}],['p',72,-66,{e:'🤸‍♀️',s:24,b:16}],
+         ['mc',20,0,{h:46}],['mc',80,0,{h:46}],['mc',50,0,{h:22,main:1}]]},
+    {cap:'4 flashes, reflector and backdrop at your gym',fl:'repeating-linear-gradient(90deg,#b07a3f 0 14px,#9c6a34 14px 15px)',wl:'linear-gradient(#41464f,#2b2e35)',
+     it:[['st',50,-80,{w:'150px',h:'104px',bg:W}],['p',40,-66,{e:'🙋‍♀️',s:24}],['p',50,-70,{e:'🧍‍♀️',s:26}],['p',60,-66,{e:'💁‍♀️',s:24}],['ref',74,-30,{ry:'60deg'}],
+         ['L',10,-30,{h:62,ry:'35deg'}],['L',90,-30,{h:62,ry:'-35deg'}],['L',24,8,{h:50,ry:'25deg',um:1}],['L',76,8,{h:50,ry:'-25deg',um:1}],['mc',50,0,{h:22,main:1}]]},
+    {cap:'Outdoors: seniors and model sessions',fl:'linear-gradient(#e6cf9f,#cdb27e)',wl:'radial-gradient(circle at 70% 62%,#fff4c4 0 14px,#ffd27a55 15px,transparent 42px),linear-gradient(#ff9e5c,#ff7aa8 35%,#8fb8d8 72%,#3d7fb0)',
+     it:[['p',14,-70,{e:'🌴',s:42}],['p',88,-55,{e:'🌴',s:34}],['p',48,-40,{e:'🧑‍🎓',s:32}],['ref',72,-20,{ry:'-55deg'}],['mc',50,0,{h:22,main:1}]]},
+    {cap:'Weddings, quinceañeras and ring parties',fl:'linear-gradient(90deg,#2b4a2a 0 38%,#efe6d6 38% 62%,#2b4a2a 62%)',wl:'linear-gradient(#1b1430,#3a2140)',
+     it:[['st',50,-75,{w:'120px',h:'100px',bg:'radial-gradient(circle at 50% 100%,transparent 50%,#f3d7a0 51% 58%,transparent 59%)',g:'#ffd27a55'}],['p',43,-62,{e:'👰',s:28}],['p',57,-62,{e:'🤵',s:28}],
+         ['p',18,-35,{e:'👸',s:26}],['p',82,-35,{e:'💍',s:18,b:10}],['L',88,6,{h:52,ry:'-25deg',um:1}],['mc',50,0,{h:22,main:1}]]},
+    {cap:'Camera + iPad: photos straight to your phone',fl:'linear-gradient(#6a12c4,#3a0a70)',wl:'linear-gradient(#0b0b0d,#1a0622)',wg:'#fb029e55',
+     it:[['st',50,-80,{w:'150px',h:'104px',bg:'repeating-linear-gradient(45deg,#2a0b3a 0 8px,#3a0f52 8px 16px)',g:'#fb029e'}],['p',44,-62,{e:'🥳',s:26}],['p',58,-62,{e:'😎',s:26}],
+         ['L',16,-10,{h:62,ry:'30deg'}],['L',84,-10,{h:62,ry:'-30deg'}],['mc',34,0,{h:22,main:1}],['pad',66,0,{}],['snd',66,0,{b:'62px',dx:'70px',dy:'20px'}],['ph',90,0,{b:'34px'}],'bulbs']}
   ];
-  const plat=$('plat');
-  const draw=i=>{const m=M[i];plat.style.setProperty('--pf',m.pf);
-    plat.innerHTML=m.w.map(([x,y,w,h,bg,gl])=>`<i class="wallp" style="--x:${x}%;--y:${y}%;--w:${w};--h:${h};--bg:${bg};--gl:${gl||'transparent'};${i==4?'border:4px solid transparent':''}"></i>`).join('')+
-      m.f.map(([e,x,y,sz,c],j)=>`<span class="fig ${c||''}" style="--x:${x}%;--y:${y}%;--s:${sz}px;--d:${j*.08}s">${e}</span>`).join('')};
+  const mini=$('mini'),room=$('room'),fg=$('fg');let cs=0,ci=0;
+  const it=([t,x,z,o],j)=>{const st=`--x:${x}%;--z:${z}px;--d:${j*.06}s;`+(o.b!=null?`--b:${typeof o.b=='number'?o.b+'px':o.b};`:'');
+    if(t=='p')return`<span class="it p" style="${st}--s:${o.s}px">${o.e}</span>`;
+    if(t=='st')return`<i class="it st" style="${st}--w:${o.w};--h:${o.h};--bg:${o.bg};--g:${o.g||'transparent'}"></i>`;
+    if(t=='L')return`<i class="it L${o.um?' um':''}" style="${st}--h:${o.h}px;--ry:${o.ry}"><b></b></i>`;
+    if(t=='ref')return`<i class="it ref" style="${st}--ry:${o.ry}"></i>`;
+    if(t=='mc')return`<i class="it mc${o.main?' main':''}" style="${st}--h:${o.h}px"><b><s></s>${o.main?'<em>PRO ACTION</em>':''}</b><i></i></i>`;
+    if(t=='pad')return`<i class="it pad" style="${st}"><b></b></i>`;
+    if(t=='ph')return`<i class="it ph" style="${st}"></i>`;
+    if(t=='snd')return`<i class="it snd" style="${st}--dx:${o.dx};--dy:${o.dy||'0px'}"></i>`;return''};
+  const bulbs=()=>{let h='';for(let x=4;x<=96;x+=9)for(const z of[58,-88])h+=`<i class="it st" style="--x:${x}%;--z:${z}px;--w:5px;--h:5px;--bg:#fff0c9;--g:#ffd6ff;border-radius:50%;animation:none"></i>`;return h};
+  const draw=i=>{const m=M[i];cs=i;ci=0;mini.style.setProperty('--fl',m.fl);mini.style.setProperty('--wl',m.wl);mini.style.setProperty('--wg',m.wg||'transparent');
+    const F=['mc','pad','ph','snd'];room.innerHTML=`<div class="flr"></div><div class="wal"></div>`+m.it.map((x,j)=>x=='bulbs'?bulbs():F.includes(x[0])?'':it(x,j)).join('');fg.innerHTML=m.it.filter(x=>F.includes(x[0])).map(it).join('');$('mcap').textContent=m.cap};
+  const shoot=()=>{const cams=[...fg.querySelectorAll('.mc')];if(!cams.length)return;const c=cs==0?cams[ci++%cams.length]:cams.find(x=>x.classList.contains('main'));
+    [c,room,mini].forEach(n=>{n.classList.remove('fire');void n.offsetWidth;n.classList.add('fire')});setTimeout(()=>[c,room,mini].forEach(n=>n.classList.remove('fire')),480);
+    const sd=fg.querySelector('.snd'),ph=fg.querySelector('.ph');if(sd){ph.classList.remove('got');setTimeout(()=>{sd.classList.remove('go');void sd.offsetWidth;sd.classList.add('go')},500);setTimeout(()=>ph.classList.add('got'),1400)}};
   draw(0);
-  document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(+b.dataset.s)});
+  document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){draw(+b.dataset.s);setTimeout(shoot,700)}});
+  document.addEventListener('minishoot',()=>{shoot();setTimeout(()=>document.dispatchEvent(new Event('minishot')),180)});
+  document.addEventListener('minifire',shoot);
   // how to buy on the camera
   const fly=$('fly'),lb=$('lbuy'),bs=$('bsteps');let step=0,bt,lastTap=0;
   const flash=()=>{const f=$('cbflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
