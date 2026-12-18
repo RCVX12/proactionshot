@@ -400,7 +400,12 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .camsvc[data-s="4"]{--sc:radial-gradient(ellipse at 50% 50%,#3a0a4a,#0b0b0d 70%);--lt:conic-gradient(from 0deg at 50% 0,#7a01fb33,#fb029e44,#5bd1ff33,#7a01fb33)}
 .cs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:18px}
 .dock{position:relative;aspect-ratio:290/172;width:100%;border-radius:30px;border:1px dashed #ffffff22}
-.dock span{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:13px;color:var(--steel)}
+.dock .fly{position:absolute;left:0;top:0;opacity:1;pointer-events:auto;transform:scale(var(--k,1));z-index:1}
+.dock .fly .fcam{animation:none;transform:rotateY(180deg)}
+.pane{border:0;background:#05030a;box-shadow:0 0 0 1px #ff9be655,0 0 40px #7a01fb44}
+.pane .pin{position:absolute;left:0;top:0;width:290px;height:172px;transform-origin:0 0;scale:var(--k,1);border-radius:calc(30px / var(--k,1));overflow:hidden}
+.pane .lyr{opacity:1;pointer-events:auto}
+.dock>span{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:13px;color:var(--steel)}
 .cbk{position:absolute;inset:0;border-radius:20px;transform:translateZ(-71px) rotateY(180deg);backface-visibility:hidden;background:linear-gradient(135deg,#7a01fb,#d804e9 55%,#fb029e);box-shadow:inset 0 0 0 2px #ff9be6,inset 0 0 24px #ffffff44;display:grid;grid-template-columns:1fr 44px;gap:8px;padding:10px 8px 10px 10px}
 .cb-screen{position:relative;border-radius:6px;overflow:hidden;background:#05030a;border:3px solid #120a1e;touch-action:pan-y;cursor:grab}
 .cb-screen img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s,transform .6s}
@@ -605,34 +610,6 @@ details.ev[open] summary i{transform:rotate(90deg)}
   </div>
 </header>
 
-<div class="fly" id="fly">
-<div class="cam fcam" id="fcam">
-          <div class="cbody">
-            <div class="cbk" id="cback">
-              <div class="cb-screen" id="cbscreen">
-                <img class="cb-bg" id="cbbg" alt=""><img class="cb-img" id="cbimg" alt="">
-                <div class="hud" aria-hidden="true"><span class="h-mode" id="hmode">MODE · ACTION</span><span class="h-rec">● LIVE</span><span class="h-af"></span><span class="h-exp" id="hexp"></span><span class="h-cnt" id="hcnt"></span></div>
-                <div class="lyr L-buy" id="lbuy" data-step="0">
-                  <div class="ui u0"><b>Find your team</b><span class="sbar">Rangers<i></i></span><span class="res">Rangers · Cali Showcase 2026</span><span class="res">Rangers Black · NRG Nationals</span></div>
-                  <div class="ui u1"><b>Face Finder</b><span class="fsf"><i></i></span><span class="thumbs"><i></i><i class="hit"></i><i></i><i class="hit"></i><i></i><i></i><i class="hit"></i><i></i></span><small>3 photos of you found</small></div>
-                  <div class="ui u2"><b>Choose your format</b><span class="fmt"><i>Digital</i><i class="sel">Prints</i><i>Package</i></span></div>
-                  <div class="ui u3"><b>Pay and download</b><span class="ok">✓</span><span class="bar"><i></i></span><small>Saved to your phone</small></div>
-                </div>
-                <div class="lyr L-about" id="labout"><img alt="" id="laimg"><span class="cap" id="lacap"></span></div>
-                <div class="lyr L-contact"><span class="vf-t">BOOK A CALL</span><dl class="vf"><dt>Name</dt><dd id="vn">Your name</dd><dt>Service</dt><dd id="vs">Event coverage</dd><dt>Date</dt><dd id="vd">Any date</dd><dt>Call me</dt><dd id="vc">Any time</dd></dl><span class="vf-r">● READY</span></div>
-                <div class="cb-flash" id="cbflash"></div>
-              </div>
-              <div class="cb-side"><img src="img/logo-mark.svg" alt=""><button type="button" class="pad" id="cbshot" aria-label="Next photo"><i></i></button><span class="knob"></span></div>
-            </div>
-            <div class="fsd"><b>PRO</b><small>256GB</small></div>
-            <div class="fsn"><i></i></div>
-            <div class="ctop"><span class="cbtn"></span><span class="cflashbox"></span></div>
-            <img class="cmark" src="img/logo-mark.svg" alt="">
-            <span class="cled"></span>
-            <div class="lens"><div class="ring" style="--d:8px"></div><div class="ring" style="--d:16px"></div><div class="ring" style="--d:24px"></div><div class="ring" style="--d:32px"></div><div class="ring glass" style="--d:40px"><img class="aperture" src="img/shutter-white.svg" alt=""></div></div>
-          </div>
-        </div>
-<div class="fflash" id="fflash"></div></div>
 <main>
 <section class="hero" id="home">
   <div class="txt">
@@ -705,7 +682,30 @@ details.ev[open] summary i{transform:rotate(90deg)}
       <h2>Every moment, <em>covered.</em></h2></div>
     </div>
     <div class="cs">
-      <div class="dock" data-mode="svc" aria-hidden="true"><span>Swipe or tap the screen for more photos</span></div>
+      <div class="dock" data-mode="svc"><div class="fly docked" id="fly" data-mode="svc">
+<div class="cam fcam" id="fcam">
+          <div class="cbody">
+            <div class="cbk" id="cback">
+              <div class="cb-screen" id="cbscreen">
+                <img class="cb-bg" id="cbbg" alt=""><img class="cb-img" id="cbimg" alt="">
+                <div class="hud" aria-hidden="true"><span class="h-mode" id="hmode">MODE · ACTION</span><span class="h-rec">● LIVE</span><span class="h-af"></span><span class="h-exp" id="hexp"></span><span class="h-cnt" id="hcnt"></span></div>
+                
+                
+                
+                <div class="cb-flash" id="cbflash"></div>
+              </div>
+              <div class="cb-side"><img src="img/logo-mark.svg" alt=""><button type="button" class="pad" id="cbshot" aria-label="Next photo"><i></i></button><span class="knob"></span></div>
+            </div>
+            <div class="fsd"><b>PRO</b><small>256GB</small></div>
+            <div class="fsn"><i></i></div>
+            <div class="ctop"><span class="cbtn"></span><span class="cflashbox"></span></div>
+            <img class="cmark" src="img/logo-mark.svg" alt="">
+            <span class="cled"></span>
+            <div class="lens"><div class="ring" style="--d:8px"></div><div class="ring" style="--d:16px"></div><div class="ring" style="--d:24px"></div><div class="ring" style="--d:32px"></div><div class="ring glass" style="--d:40px"><img class="aperture" src="img/shutter-white.svg" alt=""></div></div>
+          </div>
+        </div>
+</div>
+<span>Swipe or tap the screen for more photos</span></div>
       <div class="cinfo">
         <div class="modes" id="modes" role="tablist" aria-label="Choose a service"></div>
         <span class="scene-tag" id="stag">Scene · Competition floor</span>
@@ -725,7 +725,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
       <div><span class="label">How to buy · <b>03 The shutter</b></span>
       <h2>From the mat to your <em>phone.</em></h2></div>
     </div>
-    <p class="lead">Four steps and you are done. Watch them on the camera, or tap a step.</p>
+    <p class="lead">Four steps and you are done. Tap a step to see it.</p>
     <div class="buy">
       <ol class="bsteps" id="bsteps">
         <li><button type="button" data-k="0" aria-pressed="true"><small>01 · Galleries</small><b>Find your team</b><span>Search your team or event, or browse by producer.</span></button></li>
@@ -733,7 +733,12 @@ details.ev[open] summary i{transform:rotate(90deg)}
         <li><button type="button" data-k="2" aria-pressed="false"><small>03 · Format</small><b>Choose your format</b><span>Digital download, prints or the full athlete package.</span></button></li>
         <li><button type="button" data-k="3" aria-pressed="false"><small>04 · Delivery</small><b>Pay and download</b><span>Secure checkout. Photos land on your phone.</span></button></li>
       </ol>
-      <div class="dock" data-mode="buy" aria-hidden="true"><span>Tap the steps to see them on the camera</span></div>
+      <div class="dock pane" data-mode="buy" aria-hidden="true"><div class="pin"><div class="lyr L-buy" id="lbuy" data-step="0">
+                  <div class="ui u0"><b>Find your team</b><span class="sbar">Rangers<i></i></span><span class="res">Rangers · Cali Showcase 2026</span><span class="res">Rangers Black · NRG Nationals</span></div>
+                  <div class="ui u1"><b>Face Finder</b><span class="fsf"><i></i></span><span class="thumbs"><i></i><i class="hit"></i><i></i><i class="hit"></i><i></i><i></i><i class="hit"></i><i></i></span><small>3 photos of you found</small></div>
+                  <div class="ui u2"><b>Choose your format</b><span class="fmt"><i>Digital</i><i class="sel">Prints</i><i>Package</i></span></div>
+                  <div class="ui u3"><b>Pay and download</b><span class="ok">✓</span><span class="bar"><i></i></span><small>Saved to your phone</small></div>
+                </div><div class="cb-flash" id="bflash"></div></div><span>Tap a step to see it</span></div>
     </div>
     <p class="note"><b style="color:#fff">Can’t find your photo?</b> Send us the event, the team and the approximate time.</p>
   </div>
@@ -750,7 +755,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
         <p class="lead">ProAction Shot brings an athlete’s eye to cheer photography. Built on 20 years of competitive sports experience and photographing athletes since 2023, our mission is to give cheer the professional coverage it deserves and help families relive the moments that made the routine.</p>
         <p class="lead">We shoot with professional gear built for speed, and every family gets an online gallery where they find their photos fast.</p>
       </div>
-      <div class="dock" data-mode="about" aria-hidden="true"><span>Our story, through the lens</span></div>
+      <div class="dock pane" data-mode="about" aria-hidden="true"><div class="pin"><div class="lyr L-about" id="labout"><img alt="" id="laimg"><span class="cap" id="lacap"></span></div></div></div>
     </div>
     <p class="quote">Part of the <em>RCVX</em> family.</p>
   </div>
@@ -764,7 +769,6 @@ details.ev[open] summary i{transform:rotate(90deg)}
         <h2>Book a <em>call.</em></h2></div>
       </div>
       <p class="lead">Tell us about your event, gym or team and the best time to reach you. We will call you to talk about what you need.</p>
-      <div class="dock" data-mode="contact" aria-hidden="true"><span>Your request appears on the camera as you type</span></div>
       <dl>
         <div><dt>Text us</dt><dd><a href="sms:+19514849933" style="text-decoration:none">(951) 484-9933</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:proactionshot@gmail.com" style="text-decoration:none">proactionshot@gmail.com</a></dd></div>
@@ -1000,48 +1004,6 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
 </script>
 <script>
 (()=>{
-  // Poses per section: x,y as fraction of viewport (camera center), scale, turnY, tiltX, rotZ
-  const desk={home:[.75,.55,1,-28,-12,0,0,0,0,0],services:[.72,.2,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.14,.38,.55,-150,-14,6,0,0,1,0],about:[.86,.36,.55,30,-8,-6,0,0,0,1],contact:[.5,.14,.45,-20,-16,0,0,0,0,0]};
-  const mob={home:[.5,.45,.8,-28,-12,0,0,0,0,0],services:[.74,.14,.42,-40,-10,-8,0,1,0,0],'how-to-buy':[.26,.14,.42,-150,-14,6,0,0,1,0],about:[.74,.14,.42,30,-8,-6,0,0,0,1],contact:[.5,.12,.4,-20,-16,0,0,0,0,0]};
-  const mini=document.getElementById('mini'),docks=[...document.querySelectorAll('.dock')],fly=document.getElementById('fly'),fc=document.getElementById('fcam'),ff=document.getElementById('fflash');
-  const ids=['home','services','how-to-buy','about','contact'],secs=ids.map(i=>document.getElementById(i));
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-  let lastSec=-1;
-  const fire=()=>{ff.classList.remove('go');void ff.offsetWidth;ff.classList.add('go')};
-  const frame=()=>{
-    const P=innerWidth<820?mob:desk, vh=innerHeight, mid=scrollY+vh*.45;
-    let i=0;for(let k=0;k<secs.length;k++)if(secs[k].offsetTop<=mid)i=k;
-    const a=secs[i],b=secs[i+1];let t=0;
-    if(b){const start=a.offsetTop+a.offsetHeight*.55,end=b.offsetTop;t=Math.max(0,Math.min(1,(mid-start)/Math.max(1,end-start)))}
-    const p1=P[ids[i]],p2=b?P[ids[i+1]]:p1,e=ease(t);
-    const v=p1.map((x,j)=>lerp(x,p2[j],e)); const spin=e*360;
-    const arc=Math.sin(e*Math.PI);const W=290,H=172,x=v[0]*innerWidth-W*v[2]/2,y=v[1]*vh-H*v[2]/2+arc*vh*(innerWidth<820?.3:.12);
-    const ex=k=>Math.max(v[k],arc*(k==6?1:.85)).toFixed(3);
-    fc.style.setProperty('--tp',ex(6));fc.style.setProperty('--lo',ex(7));fc.style.setProperty('--sd',ex(8));fc.style.setProperty('--sn',ex(9));
-    // dock: the travelling camera lands in Services, turns around and its screen shows the photos
-    let r,f=0,dm='';for(const d of docks){const q=d.getBoundingClientRect(),dist=Math.abs(q.top+q.height/2-vh*.5)/vh;let g=Math.max(0,Math.min(1,(.62-dist)/.3));g=g*g*(3-2*g);if(g>=f){f=g;r=q;dm=d.dataset.mode}}if(!r)r=docks[0].getBoundingClientRect();if(f>.5&&fly.dataset.mode!==dm){fly.dataset.mode=dm;document.dispatchEvent(new CustomEvent('camdock',{detail:dm}))}
-    const ds=r.width/W,dx=r.left+r.width/2-W*ds/2,dy=r.top+r.height/2-H*ds/2;
-    const tN=v[3]+spin,tD=180+360*Math.round((tN-180)/360),rz=v[5]+arc*(i%2?-14:14);
-    if(f>0){['--tp','--lo','--sd','--sn'].forEach(p=>fc.style.setProperty(p,(parseFloat(fc.style.getPropertyValue(p))*(1-f)).toFixed(3)))}
-    fly.style.transform=`translate3d(${lerp(x,dx,f)}px,${lerp(y,dy,f)}px,0) scale(${lerp(v[2],ds,f)}) rotate(${lerp(rz,0,f)}deg)`;
-    fc.style.transform=`rotateX(${lerp(v[4],0,f)}deg) rotateY(${lerp(tN,tD,f)}deg)`;
-    fly.classList.toggle('docked',f>.92);
-    // hand-off from the hero camera: visible once the hero has mostly scrolled away
-    const hero=secs[0],o=Math.max(f,Math.min(1,Math.max(0,(scrollY-hero.offsetHeight*.45)/(hero.offsetHeight*.3))));
-    // never cover the service diorama while travelling
-    let ov=1;if(f<.6&&mini){const q=mini.getBoundingClientRect(),cx=lerp(x,dx,f),cy=lerp(y,dy,f),sc=lerp(v[2],ds,f);if(cx<q.right&&cx+W*sc>q.left&&cy<q.bottom&&cy+H*sc>q.top)ov=.12}
-    fly.style.opacity=o*ov;fly.classList.toggle('off',o<.5);
-    const cur=t>.5&&b?i+1:i;if(cur!=lastSec){if(lastSec>-1&&cur>0&&o>.5)fire();lastSec=cur}
-  };
-  let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})};
-  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
-  fc.addEventListener('click',()=>{if(fly.classList.contains('docked'))return;fire();setTimeout(()=>{document.getElementById('home').scrollIntoView({behavior:reduce.matches?'auto':'smooth'})},250)});
-  fc.setAttribute('title','Find your team');
-})();
-</script>
-<script>
-(()=>{
   const $=id=>document.getElementById(id);
   // services diorama: our camera is always in front and takes the photo
   const W='linear-gradient(#6a6e7a,#3a3c44)';
@@ -1082,22 +1044,18 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
   document.addEventListener('minishoot',()=>{shoot();setTimeout(()=>document.dispatchEvent(new Event('minishot')),180)});
   document.addEventListener('minifire',shoot);
   // how to buy on the camera
-  const fly=$('fly'),lb=$('lbuy'),bs=$('bsteps');let step=0,bt,lastTap=0;
-  const flash=()=>{const f=$('cbflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
+  const lb=$('lbuy'),bs=$('bsteps');let step=0,bt,lastTap=0;
+  const flash=()=>{const f=$('bflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
+  const vis=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target.dataset.mode):vis.delete(e.target.dataset.mode)),{threshold:.5});document.querySelectorAll('.pane').forEach(d=>io.observe(d));
+  const fit=()=>{document.querySelectorAll('.pane .pin').forEach(n=>n.style.setProperty('--k',n.parentNode.clientWidth/290));const f=$('fly');f.style.setProperty('--k',f.parentNode.clientWidth/290)};addEventListener('resize',fit);fit();
   const setStep=k=>{step=k;lb.dataset.step=k;[...lb.children].forEach(u=>{u.querySelectorAll('*').forEach(n=>{n.style.animation='none';void n.offsetWidth;n.style.animation=''})});
     [...bs.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));flash()};
   bs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lastTap=Date.now();setStep(+b.dataset.k)});
-  setInterval(()=>{if(fly.dataset.mode!=='buy'||!fly.classList.contains('docked')||Date.now()-lastTap<9000)return;setStep((step+1)%4)},3600);
+  setInterval(()=>{if(!vis.has('buy')||Date.now()-lastTap<9000)return;setStep((step+1)%4)},3600);
   // about slideshow on the camera
   const A=[['img/svc-action-b.jpg','<em>20 years</em> of competitive sports'],['img/galleries.jpg','Shooting athletes <em>since 2023</em>'],['img/svc-portrait-a.jpg','Staff <em>nationwide</em>'],['img/stunt.jpg','An online gallery for <em>every family</em>']];
   let ai=0;const showA=()=>{const im=$('laimg');im.classList.add('swap');setTimeout(()=>{im.src=A[ai][0];$('lacap').innerHTML=A[ai][1];im.classList.remove('swap')},250)};showA();
-  setInterval(()=>{if(fly.dataset.mode!=='about')return;ai=(ai+1)%A.length;showA()},3200);
-  // contact: the camera previews the request as it is typed
-  const bind=(i,o,d,fmt)=>{const n=$(i);if(!n)return;const up=()=>{$(o).textContent=(fmt?fmt(n.value):n.value)||d};n.addEventListener('input',up);n.addEventListener('change',up);up()};
-  bind('nm','vn','Your name');bind('tp','vs','Event coverage');bind('ct','vc','Any time');
-  bind('dt','vd','Any date',v=>v?new Date(v+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'');
-  $('f').addEventListener('submit',()=>{flash()});
-  document.addEventListener('camdock',()=>flash());
+  setInterval(()=>{if(!vis.has('about'))return;ai=(ai+1)%A.length;showA()},3200);
 })();
 </script>
 </body>
