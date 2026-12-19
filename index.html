@@ -649,6 +649,25 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .xhero::after{background:radial-gradient(ellipse at 50% 50%,#0b0b0d99,transparent 70%)!important}
 @media (max-width:820px){.hero{grid-template-columns:1fr}.mosaic{grid-template-columns:repeat(3,1fr)}.mosaic .mcol:nth-child(4){display:none}.hero::before{background:linear-gradient(180deg,#0b0b0dcc,#0b0b0dee 50%,#0b0b0d)}}
 @media (prefers-reduced-motion:reduce){.mcol{animation:none}}
+
+/* services: 3D cover flow */
+.cfw{position:relative;min-width:0}
+.cf{position:relative;height:clamp(340px,40vw,500px);perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;outline:none}
+.cf.drag{cursor:grabbing}
+.cft{position:absolute;inset:0;transform-style:preserve-3d}
+.cfi{position:absolute;left:50%;top:46%;width:clamp(200px,24vw,320px);aspect-ratio:4/5;margin:0;border-radius:18px;overflow:hidden;background:#0b0b0d;box-shadow:0 24px 50px #000b;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,box-shadow .4s;-webkit-box-reflect:below 10px linear-gradient(transparent 72%,#ffffff2e)}
+.cf.drag .cfi{transition:none}
+.cfi img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cfi .b{object-fit:cover;filter:blur(14px) brightness(.5);transform:scale(1.2)}
+.cfi .f{object-fit:contain}
+.cfi::after{content:"";position:absolute;inset:0;background:#0b0b0d;opacity:.45;transition:opacity .4s}
+.cfi.on{box-shadow:0 0 0 2px var(--pink),0 0 40px #fb029e88,0 30px 60px #000c}
+.cfi.on::after{opacity:0}
+.cfbar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.gcnt{font:800 13px var(--m);letter-spacing:.2em;color:#ffb3e6;min-width:60px;text-align:center}
+.cfhint{text-align:center;font-size:13px;color:var(--steel);margin:6px 0 0}
+@media (max-width:860px){.cf{height:400px}.cfi{width:min(62vw,280px)}}
+@media (prefers-reduced-motion:reduce){.cfi{transition:none}}
 </style>
 </head>
 <body>
@@ -667,7 +686,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
 
 <main>
 <section class="hero" id="home">
-  <div class="mosaic" aria-hidden="true"><div class="mcol"><img src="img/svc-action-b.jpg" alt="" loading="eager"><img src="img/svc-booth-b.jpg" alt="" loading="eager"><img src="img/cover-westcliff.jpg" alt="" loading="eager"><img src="img/svc-portrait-a.jpg" alt="" loading="eager"><img src="img/stunt.jpg" alt="" loading="eager"><img src="img/svc-action-b.jpg" alt="" loading="eager"><img src="img/svc-booth-b.jpg" alt="" loading="eager"><img src="img/cover-westcliff.jpg" alt="" loading="eager"><img src="img/svc-portrait-a.jpg" alt="" loading="eager"><img src="img/stunt.jpg" alt="" loading="eager"></div><div class="mcol"><img src="img/cover-cali.jpg" alt="" loading="lazy"><img src="img/svc-team.jpg" alt="" loading="lazy"><img src="img/svc-cer-b.jpg" alt="" loading="lazy"><img src="img/svc-action-a.jpg" alt="" loading="lazy"><img src="img/svc-booth-a.jpg" alt="" loading="lazy"><img src="img/cover-cali.jpg" alt="" loading="lazy"><img src="img/svc-team.jpg" alt="" loading="lazy"><img src="img/svc-cer-b.jpg" alt="" loading="lazy"><img src="img/svc-action-a.jpg" alt="" loading="lazy"><img src="img/svc-booth-a.jpg" alt="" loading="lazy"></div><div class="mcol"><img src="img/svc-action-c.jpg" alt="" loading="lazy"><img src="img/svc-portrait-c.jpg" alt="" loading="lazy"><img src="img/cover-socal.jpg" alt="" loading="lazy"><img src="img/svc-booth-c.jpg" alt="" loading="lazy"><img src="img/svc-cer-c.jpg" alt="" loading="lazy"><img src="img/svc-action-c.jpg" alt="" loading="lazy"><img src="img/svc-portrait-c.jpg" alt="" loading="lazy"><img src="img/cover-socal.jpg" alt="" loading="lazy"><img src="img/svc-booth-c.jpg" alt="" loading="lazy"><img src="img/svc-cer-c.jpg" alt="" loading="lazy"></div><div class="mcol"><img src="img/cover-oc.jpg" alt="" loading="lazy"><img src="img/svc-action-e.jpg" alt="" loading="lazy"><img src="img/svc-portrait-b.jpg" alt="" loading="lazy"><img src="img/svc-team-2.jpg" alt="" loading="lazy"><img src="img/cover-nrg.jpg" alt="" loading="lazy"><img src="img/cover-oc.jpg" alt="" loading="lazy"><img src="img/svc-action-e.jpg" alt="" loading="lazy"><img src="img/svc-portrait-b.jpg" alt="" loading="lazy"><img src="img/svc-team-2.jpg" alt="" loading="lazy"><img src="img/cover-nrg.jpg" alt="" loading="lazy"></div></div>
+  <div class="mosaic" aria-hidden="true"><div class="mcol"><img src="img/svc-action-b.jpg" alt="" loading="eager"><img src="img/svc-booth-b.jpg" alt="" loading="eager"><img src="img/svc-cer-g.jpg" alt="" loading="eager"><img src="img/svc-portrait-a.jpg" alt="" loading="eager"><img src="img/stunt.jpg" alt="" loading="eager"><img src="img/svc-action-b.jpg" alt="" loading="eager"><img src="img/svc-booth-b.jpg" alt="" loading="eager"><img src="img/svc-cer-g.jpg" alt="" loading="eager"><img src="img/svc-portrait-a.jpg" alt="" loading="eager"><img src="img/stunt.jpg" alt="" loading="eager"></div><div class="mcol"><img src="img/svc-cer-d.jpg" alt="" loading="lazy"><img src="img/svc-team.jpg" alt="" loading="lazy"><img src="img/svc-cer-b.jpg" alt="" loading="lazy"><img src="img/svc-action-a.jpg" alt="" loading="lazy"><img src="img/svc-booth-a.jpg" alt="" loading="lazy"><img src="img/svc-cer-d.jpg" alt="" loading="lazy"><img src="img/svc-team.jpg" alt="" loading="lazy"><img src="img/svc-cer-b.jpg" alt="" loading="lazy"><img src="img/svc-action-a.jpg" alt="" loading="lazy"><img src="img/svc-booth-a.jpg" alt="" loading="lazy"></div><div class="mcol"><img src="img/svc-action-c.jpg" alt="" loading="lazy"><img src="img/svc-portrait-c.jpg" alt="" loading="lazy"><img src="img/svc-booth-d.jpg" alt="" loading="lazy"><img src="img/svc-booth-c.jpg" alt="" loading="lazy"><img src="img/svc-cer-c.jpg" alt="" loading="lazy"><img src="img/svc-action-c.jpg" alt="" loading="lazy"><img src="img/svc-portrait-c.jpg" alt="" loading="lazy"><img src="img/svc-booth-d.jpg" alt="" loading="lazy"><img src="img/svc-booth-c.jpg" alt="" loading="lazy"><img src="img/svc-cer-c.jpg" alt="" loading="lazy"></div><div class="mcol"><img src="img/svc-cer-f.jpg" alt="" loading="lazy"><img src="img/svc-action-e.jpg" alt="" loading="lazy"><img src="img/svc-portrait-b.jpg" alt="" loading="lazy"><img src="img/svc-team-2.jpg" alt="" loading="lazy"><img src="img/svc-cer-e.jpg" alt="" loading="lazy"><img src="img/svc-cer-f.jpg" alt="" loading="lazy"><img src="img/svc-action-e.jpg" alt="" loading="lazy"><img src="img/svc-portrait-b.jpg" alt="" loading="lazy"><img src="img/svc-team-2.jpg" alt="" loading="lazy"><img src="img/svc-cer-e.jpg" alt="" loading="lazy"></div></div>
   <div class="txt">
     <span class="kicker">Staff nationwide</span>
     <h1>Look like<br>a <em>pro.</em></h1>
@@ -738,36 +757,17 @@ details.ev[open] summary i{transform:rotate(90deg)}
       <h2>Every moment, <em>covered.</em></h2></div>
     </div>
     <div class="cs">
-      <div class="dock" data-mode="svc"><div class="fly docked" id="fly" data-mode="svc">
-<div class="cam fcam" id="fcam">
-          <div class="cbody">
-            <div class="cbk" id="cback">
-              <div class="cb-screen" id="cbscreen">
-                <img class="cb-bg" id="cbbg" alt=""><img class="cb-img" id="cbimg" alt="">
-                <div class="hud" aria-hidden="true"><span class="h-mode" id="hmode">MODE · ACTION</span><span class="h-rec">● LIVE</span><span class="h-af"></span><span class="h-exp" id="hexp"></span><span class="h-cnt" id="hcnt"></span></div>
-                
-                
-                
-                <div class="cb-flash" id="cbflash"></div>
-              </div>
-              <div class="cb-side"><img src="img/logo-mark.svg" alt=""><button type="button" class="pad" id="cbshot" aria-label="Next photo"><i></i></button><span class="knob"></span></div>
-            </div>
-            <div class="fsd"><b>PRO</b><small>256GB</small></div>
-            <div class="fsn"><i></i></div>
-            <div class="ctop"><span class="cbtn"></span><span class="cflashbox"></span></div>
-            <img class="cmark" src="img/logo-mark.svg" alt="">
-            <span class="cled"></span>
-            <div class="lens"><div class="ring" style="--d:8px"></div><div class="ring" style="--d:16px"></div><div class="ring" style="--d:24px"></div><div class="ring" style="--d:32px"></div><div class="ring glass" style="--d:40px"><img class="aperture" src="img/shutter-white.svg" alt=""></div></div>
-          </div>
-        </div>
-</div>
-<span>Swipe or tap the screen for more photos</span></div>
+      <div class="cfw">
+        <div class="cf" id="cf" aria-roledescription="carousel"><div class="cft" id="cft"></div></div>
+        <div class="cfbar"><button type="button" class="xbtn" id="gprev" aria-label="Previous photo">‹</button><span class="gcnt" id="hcnt"></span><button type="button" class="xbtn" id="cbshot" aria-label="Next photo">›</button></div>
+        <p class="cfhint">Drag the photos or tap one to bring it to the front</p>
+      </div>
       <div class="cinfo">
         <div class="modes" id="modes" role="tablist" aria-label="Choose a service"></div>
         <span class="scene-tag" id="stag">Scene · Competition floor</span>
         <h3 id="sname">Action shots</h3>
         <p id="sdesc">Every athlete, every routine, ready to download after the event.</p>
-        <div class="gthumbs" id="gthumbs"></div><p class="setup" id="ssetup"></p>
+        <p class="setup" id="ssetup"></p>
         <ol class="how" id="show"></ol>
         <a class="book" id="sbook" href="#contact"><span>Book a call</span><small id="sbookfor">Talk to us about action shots</small></a>
       </div>
@@ -1037,27 +1037,38 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
      h:['We set up 2 flashes, the backdrop and the purple carpet with lights.','We shoot with a pro camera and an iPad sends each photo to the guest’s phone.','Every shot is also saved in an online gallery.'],
      p:[['img/svc-booth-a.jpg','Cheerleader pointing up at the photo booth'],['img/svc-booth-b.jpg','Youth cheer team posing together at the photo booth'],['img/svc-booth-c.jpg','Young cheerleader posing at the photo booth'],['img/svc-booth-d.jpg','Young cheerleader smiling at the photo booth']]}
   ];
-  const $=id=>document.getElementById(id), sec=$('services'), scr=$('cbscreen'), img=$('cbimg'), bg=$('sbg');
+  const $=id=>document.getElementById(id), sec=$('services'), bg=$('sbg'), cf=$('cf'), cft=$('cft');
   let cur=0,k=0,timer;
   $('modes').innerHTML=S.map((s,i)=>`<button type="button" role="tab" data-s="${i}" aria-selected="${i==0}">${s.n}</button>`).join('');
-  const flash=()=>{const f=$('cbflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
-  const swap=(el,src,alt)=>{el.classList.add('swap');const t=new Image();t.src=src;t.decode().catch(()=>{}).finally(()=>{el.src=src;if(alt!=null)el.alt=alt;requestAnimationFrame(()=>el.classList.remove('swap'))})};
-  const showPhoto=()=>{const s=S[cur],j=k%s.p.length,p=s.p[j];swap(img,p[0],s.n+': '+p[1]);swap($('cbbg'),p[0]);$('hcnt').textContent=(j+1)+'/'+s.p.length;[...$('gthumbs').children].forEach((t,q)=>t.setAttribute('aria-current',q==j))};
+  const swap=(el,src)=>{el.classList.add('swap');const t=new Image();t.src=src;t.decode().catch(()=>{}).finally(()=>{el.src=src;requestAnimationFrame(()=>el.classList.remove('swap'))})};
+  const n=()=>S[cur].p.length;
+  // 3D cover flow: cards arranged in an arc, the centre one big
+  const lay=c=>{const W=cf.clientWidth,sp=Math.min(W*.22,190);[...cft.children].forEach((f,q)=>{const d=q-c,a=Math.abs(d);
+    f.style.transform=`translate(-50%,-50%) translateX(${d*sp}px) translateZ(${-Math.min(a,4)*160}px) rotateY(${-Math.max(-1,Math.min(1,d))*50}deg)`;
+    f.style.zIndex=100-Math.round(a*10);f.style.opacity=a>3.5?0:1;f.classList.toggle('on',Math.round(c)==q)});
+    $('hcnt').textContent=(Math.round(((c%n())+n())%n())+1)+' / '+n()};
+  const showPhoto=()=>{k=Math.max(0,Math.min(n()-1,k));lay(k)};
+  const build=()=>{const s=S[cur];cft.innerHTML=s.p.map((p,q)=>`<figure class="cfi" data-q="${q}"><img class="b" src="${p[0]}" alt="" loading="lazy"><img class="f" src="${p[0]}" alt="${s.n}: ${p[1]}" loading="lazy" draggable="false"></figure>`).join('');lay(k)};
   const SU=['1 to 3 photographers in front of the stage','4 flashes, reflector and backdrop. We come to your gym','Outdoors, natural light and a reflector','Weddings, quinceañeras and ring parties','2 flashes, backdrop, purple carpet with lights. Camera + iPad send photos to your phone'];
   const setSvc=i=>{cur=i;k=0;const s=S[i];sec.dataset.s=i;
-    $('hmode').textContent='MODE · '+s.m;$('hexp').textContent=s.x;$('stag').textContent='Scene · '+s.sc;$('sname').textContent=s.n;$('sdesc').textContent=s.d;
-    $('gthumbs').innerHTML=s.p.map((p,q)=>`<button type="button" data-q="${q}" aria-label="Photo ${q+1}"><img src="${p[0]}" alt="" loading="lazy"></button>`).join('');$('ssetup').innerHTML='<b>Setup</b> '+SU[i];
+    $('stag').textContent='Scene · '+s.sc;$('sname').textContent=s.n;$('sdesc').textContent=s.d;$('ssetup').innerHTML='<b>Setup</b> '+SU[i];
     $('show').innerHTML=s.h.map((t,j)=>`<li style="--i:${j}">${t}</li>`).join('');$('sbookfor').textContent='Talk to us about '+s.n.toLowerCase();
     [...$('modes').children].forEach((b,j)=>b.setAttribute('aria-selected',j==i));
-    flash();showPhoto();swap(bg,s.p[0][0]);const st=$('set');st.classList.remove('move');void st.offsetWidth;st.classList.add('move');auto()};
-  const next=()=>{k++;flash();showPhoto();auto()};
-  $('gthumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.q;flash();showPhoto();auto()});
-  const auto=()=>{clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{if(inView){k++;showPhoto()}},3500)};
+    build();swap(bg,s.p[0][0]);const st=$('set');if(st){st.classList.remove('move');void st.offsetWidth;st.classList.add('move')}auto()};
+  const go=d=>{k=(k+d+n())%n();showPhoto();auto()};
+  const auto=()=>{clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{if(inView&&!drag)go(1)},3800)};
   let inView=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:.3}).observe(sec);
   $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSvc(+b.dataset.s)});
-  $('cbshot').addEventListener('click',next);
-  let sx=null;scr.addEventListener('pointerdown',e=>{sx=e.clientX});
-  scr.addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>30){k=Math.max(0,k+(d<0?1:-1));flash();showPhoto();auto()}else next()});
+  $('cbshot').addEventListener('click',()=>go(1));$('gprev').addEventListener('click',()=>go(-1));
+  let drag=null;
+  cf.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')e.preventDefault();drag={x:e.clientX,k,moved:false};cf.classList.add('drag');cf.setPointerCapture(e.pointerId)});
+  cf.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;const sp=Math.min(cf.clientWidth*.22,190);lay(Math.max(-.4,Math.min(n()-.6,drag.k-dx/sp)))});
+  const end=e=>{if(!drag)return;cf.classList.remove('drag');const sp=Math.min(cf.clientWidth*.22,190);
+    if(drag.moved){k=Math.round(drag.k-(e.clientX-drag.x)/sp)}else{const f=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cfi');if(f)k=+f.dataset.q}
+    drag=null;showPhoto();auto()};
+  cf.addEventListener('pointerup',end);cf.addEventListener('pointercancel',()=>{drag=null;cf.classList.remove('drag');showPhoto()});
+  cf.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});cf.tabIndex=0;
+  addEventListener('resize',()=>lay(k));
   $('sbook').addEventListener('click',()=>{const sel=$('tp');if(sel)sel.value=S[cur].f});
   setSvc(0);
   // hero camera comes apart as you scroll down
@@ -1073,7 +1084,7 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
   const lb=$('lbuy'),bs=$('bsteps');let step=0,bt,lastTap=0;
   const flash=()=>{const f=$('bflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
   const vis=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target.dataset.mode):vis.delete(e.target.dataset.mode)),{threshold:.5});document.querySelectorAll('.pane').forEach(d=>io.observe(d));
-  const fit=()=>{document.querySelectorAll('.pane .pin').forEach(n=>n.style.setProperty('--k',n.parentNode.clientWidth/290));const f=$('fly');f.style.setProperty('--k',f.parentNode.clientWidth/290)};addEventListener('resize',fit);fit();
+  const fit=()=>{document.querySelectorAll('.pane .pin').forEach(n=>n.style.setProperty('--k',n.parentNode.clientWidth/290));const f=$('fly');if(f)f.style.setProperty('--k',f.parentNode.clientWidth/290)};addEventListener('resize',fit);fit();
   const setStep=k=>{step=k;lb.dataset.step=k;[...lb.children].forEach(u=>{u.querySelectorAll('*').forEach(n=>{n.style.animation='none';void n.offsetWidth;n.style.animation=''})});
     [...bs.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));flash()};
   bs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lastTap=Date.now();setStep(+b.dataset.k)});
