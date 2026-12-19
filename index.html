@@ -719,6 +719,18 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .xev button{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;border:1px solid #ff9be655;background:#140b1fcc;color:#fff;font:600 13px "Inter",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s}
 .xev button:hover{border-color:#ff9be6;box-shadow:0 0 18px #fb029e66}
 .xev img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+
+/* producer logo roulette + arrows lifted beside the camera */
+.xnav{position:relative;display:block;max-width:520px}
+.xnav>div{text-align:center}
+.xnav>.xbtn{position:absolute;top:-118px;z-index:3}
+#xprev{left:0}#xnext{right:0}
+.xring{position:relative;width:100%;height:110px;margin:6px auto 4px;perspective:700px;transform-style:preserve-3d}
+.xring button{position:absolute;left:50%;top:50%;width:150px;height:96px;padding:0;border:0;background:none;cursor:pointer;transition:transform .7s cubic-bezier(.22,.8,.32,1),opacity .5s}
+.xring img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 14px #a73be5aa)}
+.xring button[aria-selected=false] img{filter:drop-shadow(0 0 8px #0009) saturate(.8)}
+@media (max-width:820px){.xring button{width:120px;height:80px}.xnav>.xbtn{top:-108px}}
+@media (prefers-reduced-motion:reduce){.xring button{transition:none}}
 </style>
 </head>
 <body>
@@ -777,7 +789,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
       </div>
       <div class="xnav">
         <button type="button" class="xbtn" id="xprev" aria-label="Previous event producer">‹</button>
-        <div aria-live="polite"><span class="xcount" id="xcount"></span><img id="xlogo" class="xlogo" src="" alt=""><span class="xname" id="xname"></span></div>
+        <div aria-live="polite"><span class="xcount" id="xcount"></span><div class="xring" id="xring" role="tablist" aria-label="Event producers"></div><span class="xname" id="xname"></span></div>
         <button type="button" class="xbtn" id="xnext" aria-label="Next event producer">›</button>
       </div>
       <div class="xev" id="xev" aria-label="Events"></div>
@@ -1031,9 +1043,16 @@ details.ev[open] summary i{transform:rotate(90deg)}
   const imgs=[...document.querySelectorAll('.scene img')];
   const showScene=()=>{const src='img/scenes/'+producers[xi].scenes[frame]+'.webp';const cur=imgs[act],nx=imgs[1-act];if(cur.getAttribute('src')==src)return;nx.src=src;nx.decode().then(()=>{nx.classList.add('on');cur.classList.remove('on');act=1-act}).catch(()=>{})};
   const cycle=()=>{clearInterval(timer);if(reduce.matches||document.hidden)return;timer=setInterval(()=>{frame=(frame+1)%producers[xi].scenes.length;showScene()},4200)};
-  const xr=()=>{const P=producers[xi];el('cam').style.setProperty('--turn',turn+'deg');el('xcount').textContent=(xi+1)+' / '+producers.length;el('xlogo').src=P.logo;el('xlogo').alt=P.t+' logo';el('xname').textContent=P.n;el('xgo').textContent='All teams and events';el('xev').innerHTML=(seasons[P.n]||[]).flatMap(se=>se.albums).map(([n,p,img],q)=>`<button type="button" data-q="${q}"><img src="${esc(img)}" alt="" loading="lazy"><span>${esc(n)}</span></button>`).join('')};
+  const xr=()=>{const P=producers[xi];el('cam').style.setProperty('--turn',turn+'deg');el('xcount').textContent=(xi+1)+' / '+producers.length;ringLay();el('xname').textContent=P.n;el('xgo').textContent='All teams and events';el('xev').innerHTML=(seasons[P.n]||[]).flatMap(se=>se.albums).map(([n,p,img],q)=>`<button type="button" data-q="${q}"><img src="${esc(img)}" alt="" loading="lazy"><span>${esc(n)}</span></button>`).join('')};
+  // 3D roulette of producer logos: current one in front, the others turning beside it
+  let rc=0;const N=producers.length,ringEl=el('xring');
+  ringEl.innerHTML=producers.map((P,i)=>`<button type="button" role="tab" data-i="${i}" aria-label="${esc(P.t)}"><img src="${esc(P.logo)}" alt="${esc(P.t)} logo"></button>`).join('');
+  const ringLay=()=>{const r=Math.min(ringEl.closest('.xnav').clientWidth*.42,190)/Math.sin(2*Math.PI/N);[...ringEl.children].forEach((b,i)=>{let d=((i-xi)%N+N)%N;if(d>N/2)d-=N;const a=d*2*Math.PI/N;
+    b.style.transform=`translate(-50%,-50%) translate3d(${Math.sin(a)*r}px,0,${(Math.cos(a)-1)*r*.35}px) rotateY(${-d*30}deg) scale(${d?.72:1})`;b.style.opacity=d?'.55':'1';b.style.zIndex=d?1:2;b.setAttribute('aria-selected',!d)})};
+  ringEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let d=((+b.dataset.i-xi)%N+N)%N;if(d>N/2)d-=N;if(d)xs(d);else openAlbums()});
+  addEventListener('resize',ringLay);
   const fl=()=>{const f=el('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
-  const change=d=>{xi=(xi+d+producers.length)%producers.length;turn+=d*360;frame=0;xr();showScene();cycle()};
+  const change=d=>{xi=(xi+d+producers.length)%producers.length;rc+=d;turn+=d*360;frame=0;xr();showScene();cycle()};
   const xs=d=>{if(busy)return;if(reduce.matches){change(d);return}busy=true;const st=el('stage');st.classList.add('travel');fl();setTimeout(()=>change(d),370);setTimeout(()=>{st.classList.remove('travel');busy=false},780)};
   el('xprev').onclick=()=>xs(-1);el('xnext').onclick=()=>xs(1);
   const st=el('stage');st.addEventListener('pointerdown',e=>{sx=e.clientX;st.setPointerCapture(e.pointerId)});
