@@ -713,6 +713,12 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .kglass{display:grid!important;place-items:center;inset:8px!important;background:radial-gradient(circle at var(--gx,34%) var(--gy,26%),#ffffffd9 0 3%,#9a7cff66 11%,#21164a 36%,#050509 70%);box-shadow:inset 0 0 0 4px #1a1b1f,inset 0 0 22px #000}
 .kglass img{width:66%;opacity:.45;animation:spin 16s linear infinite}
 @media (prefers-reduced-motion:reduce){.kglass img,.kled{animation:none}}
+
+/* hero: producer events always visible */
+.xev{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 16px;max-width:520px}
+.xev button{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;border:1px solid #ff9be655;background:#140b1fcc;color:#fff;font:600 13px "Inter",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s}
+.xev button:hover{border-color:#ff9be6;box-shadow:0 0 18px #fb029e66}
+.xev img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -731,7 +737,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
 
 <main>
 <section class="hero" id="home">
-  <div class="mosaic" aria-hidden="true"><div class="mcol"><img src="img/svc-action-b.jpg" alt="" loading="eager"><img src="img/svc-booth-b.jpg" alt="" loading="eager"><img src="img/svc-cer-g.jpg" alt="" loading="eager"><img src="img/svc-portrait-a.jpg" alt="" loading="eager"><img src="img/stunt.jpg" alt="" loading="eager"><img src="img/svc-action-b.jpg" alt="" loading="eager"><img src="img/svc-booth-b.jpg" alt="" loading="eager"><img src="img/svc-cer-g.jpg" alt="" loading="eager"><img src="img/svc-portrait-a.jpg" alt="" loading="eager"><img src="img/stunt.jpg" alt="" loading="eager"></div><div class="mcol"><img src="img/svc-cer-d.jpg" alt="" loading="lazy"><img src="img/svc-team.jpg" alt="" loading="lazy"><img src="img/svc-cer-b.jpg" alt="" loading="lazy"><img src="img/svc-action-a.jpg" alt="" loading="lazy"><img src="img/svc-booth-a.jpg" alt="" loading="lazy"><img src="img/svc-cer-d.jpg" alt="" loading="lazy"><img src="img/svc-team.jpg" alt="" loading="lazy"><img src="img/svc-cer-b.jpg" alt="" loading="lazy"><img src="img/svc-action-a.jpg" alt="" loading="lazy"><img src="img/svc-booth-a.jpg" alt="" loading="lazy"></div><div class="mcol"><img src="img/svc-action-c.jpg" alt="" loading="lazy"><img src="img/svc-portrait-c.jpg" alt="" loading="lazy"><img src="img/svc-booth-d.jpg" alt="" loading="lazy"><img src="img/svc-booth-c.jpg" alt="" loading="lazy"><img src="img/svc-cer-c.jpg" alt="" loading="lazy"><img src="img/svc-action-c.jpg" alt="" loading="lazy"><img src="img/svc-portrait-c.jpg" alt="" loading="lazy"><img src="img/svc-booth-d.jpg" alt="" loading="lazy"><img src="img/svc-booth-c.jpg" alt="" loading="lazy"><img src="img/svc-cer-c.jpg" alt="" loading="lazy"></div><div class="mcol"><img src="img/svc-cer-f.jpg" alt="" loading="lazy"><img src="img/svc-action-e.jpg" alt="" loading="lazy"><img src="img/svc-portrait-b.jpg" alt="" loading="lazy"><img src="img/svc-team-2.jpg" alt="" loading="lazy"><img src="img/svc-cer-e.jpg" alt="" loading="lazy"><img src="img/svc-cer-f.jpg" alt="" loading="lazy"><img src="img/svc-action-e.jpg" alt="" loading="lazy"><img src="img/svc-portrait-b.jpg" alt="" loading="lazy"><img src="img/svc-team-2.jpg" alt="" loading="lazy"><img src="img/svc-cer-e.jpg" alt="" loading="lazy"></div></div>
+  <div class="mosaic" aria-hidden="true"><div class="mcol"><img src="img/svc-action-b.jpg" alt="" loading="eager"><img src="img/svc-booth-b.jpg" alt="" loading="eager"><img src="img/svc-cer-g.jpg" alt="" loading="eager"><img src="img/svc-portrait-a.jpg" alt="" loading="eager"><img src="img/stunt.jpg" alt="" loading="eager"><img src="img/svc-action-b.jpg" alt="" loading="eager"><img src="img/svc-booth-b.jpg" alt="" loading="eager"><img src="img/svc-cer-g.jpg" alt="" loading="eager"><img src="img/svc-portrait-a.jpg" alt="" loading="eager"><img src="img/stunt.jpg" alt="" loading="eager"></div><div class="mcol"><img src="img/svc-cer-d.jpg" alt="" loading="lazy"><img src="img/svc-team.jpg" alt="" loading="lazy"><img src="img/svc-cer-b.jpg" alt="" loading="lazy"><img src="img/svc-action-d.jpg" alt="" loading="lazy"><img src="img/svc-booth-a.jpg" alt="" loading="lazy"><img src="img/svc-cer-d.jpg" alt="" loading="lazy"><img src="img/svc-team.jpg" alt="" loading="lazy"><img src="img/svc-cer-b.jpg" alt="" loading="lazy"><img src="img/svc-action-d.jpg" alt="" loading="lazy"><img src="img/svc-booth-a.jpg" alt="" loading="lazy"></div><div class="mcol"><img src="img/svc-action-c.jpg" alt="" loading="lazy"><img src="img/svc-portrait-c.jpg" alt="" loading="lazy"><img src="img/svc-booth-d.jpg" alt="" loading="lazy"><img src="img/svc-booth-c.jpg" alt="" loading="lazy"><img src="img/svc-cer-c.jpg" alt="" loading="lazy"><img src="img/svc-action-c.jpg" alt="" loading="lazy"><img src="img/svc-portrait-c.jpg" alt="" loading="lazy"><img src="img/svc-booth-d.jpg" alt="" loading="lazy"><img src="img/svc-booth-c.jpg" alt="" loading="lazy"><img src="img/svc-cer-c.jpg" alt="" loading="lazy"></div><div class="mcol"><img src="img/svc-cer-f.jpg" alt="" loading="lazy"><img src="img/team.jpg" alt="" loading="lazy"><img src="img/svc-portrait-b.jpg" alt="" loading="lazy"><img src="img/svc-team-2.jpg" alt="" loading="lazy"><img src="img/svc-cer-e.jpg" alt="" loading="lazy"><img src="img/svc-cer-f.jpg" alt="" loading="lazy"><img src="img/team.jpg" alt="" loading="lazy"><img src="img/svc-portrait-b.jpg" alt="" loading="lazy"><img src="img/svc-team-2.jpg" alt="" loading="lazy"><img src="img/svc-cer-e.jpg" alt="" loading="lazy"></div></div>
   <div class="txt">
     <span class="kicker">Staff nationwide</span>
     <h1>Look like<br>a <em>pro.</em></h1>
@@ -774,6 +780,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
         <div aria-live="polite"><span class="xcount" id="xcount"></span><img id="xlogo" class="xlogo" src="" alt=""><span class="xname" id="xname"></span></div>
         <button type="button" class="xbtn" id="xnext" aria-label="Next event producer">›</button>
       </div>
+      <div class="xev" id="xev" aria-label="Events"></div>
       <button type="button" class="btn" id="xgo">View events</button>
       <p class="hint">Swipe the camera or use the arrows to browse.</p>
     </div>
@@ -928,7 +935,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
       ['NRG Nationals','nrg/nrg-2026/nrg-nationals?ct=3&gt=1&st=1&id=f5ff6c0f-3343-432d-bdcc-dff88ba76d07&ff=1','img/cover-nrg.jpg'],
       ['Golden Championship','nrg/nrg-2026/golden-championship?ct=3&gt=1&st=1&id=4a503fe5-1f50-4514-b39d-f1868501e9a4&ff=1','img/svc-action-b.jpg'],
       ['Knott’s State Championship','nrg/nrg-2026/knotts-state-championship?ct=3&gt=1&st=1&id=60d2ef80-b037-419a-8de0-99f952f931b2&ff=1','img/svc-action-c.jpg'],
-      ['NRG','nrg/nrg-2026/nrg-1?ct=2&gt=1&st=1&id=ec55e20a-7d8d-4f2c-84a0-865e8f137507&ff=1','img/svc-action-e.jpg']]}]
+      ['NRG','nrg/nrg-2026/nrg-1?ct=2&gt=1&st=1&id=ec55e20a-7d8d-4f2c-84a0-865e8f137507&ff=1','img/svc-action-d.jpg']]}]
   };
   const teamsByEvent = [
     ['California All Stars', 'Cali Showcase 2026', [
@@ -1024,7 +1031,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
   const imgs=[...document.querySelectorAll('.scene img')];
   const showScene=()=>{const src='img/scenes/'+producers[xi].scenes[frame]+'.webp';const cur=imgs[act],nx=imgs[1-act];if(cur.getAttribute('src')==src)return;nx.src=src;nx.decode().then(()=>{nx.classList.add('on');cur.classList.remove('on');act=1-act}).catch(()=>{})};
   const cycle=()=>{clearInterval(timer);if(reduce.matches||document.hidden)return;timer=setInterval(()=>{frame=(frame+1)%producers[xi].scenes.length;showScene()},4200)};
-  const xr=()=>{const P=producers[xi];el('cam').style.setProperty('--turn',turn+'deg');el('xcount').textContent=(xi+1)+' / '+producers.length;el('xlogo').src=P.logo;el('xlogo').alt=P.t+' logo';el('xname').textContent=P.n;el('xgo').textContent='View events'};
+  const xr=()=>{const P=producers[xi];el('cam').style.setProperty('--turn',turn+'deg');el('xcount').textContent=(xi+1)+' / '+producers.length;el('xlogo').src=P.logo;el('xlogo').alt=P.t+' logo';el('xname').textContent=P.n;el('xgo').textContent='All teams and events';el('xev').innerHTML=(seasons[P.n]||[]).flatMap(se=>se.albums).map(([n,p,img],q)=>`<button type="button" data-q="${q}"><img src="${esc(img)}" alt="" loading="lazy"><span>${esc(n)}</span></button>`).join('')};
   const fl=()=>{const f=el('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
   const change=d=>{xi=(xi+d+producers.length)%producers.length;turn+=d*360;frame=0;xr();showScene();cycle()};
   const xs=d=>{if(busy)return;if(reduce.matches){change(d);return}busy=true;const st=el('stage');st.classList.add('travel');fl();setTimeout(()=>change(d),370);setTimeout(()=>{st.classList.remove('travel');busy=false},780)};
@@ -1032,7 +1039,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
   const st=el('stage');st.addEventListener('pointerdown',e=>{sx=e.clientX;st.setPointerCapture(e.pointerId)});
   st.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>32)xs(d<0?1:-1);else{fl();openAlbums()}});
   st.addEventListener('pointercancel',()=>sx=null);
-  el('xgo').addEventListener('click',openAlbums);
+  el('xgo').addEventListener('click',openAlbums);el('xev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openAlbums();const d=el('dlist').querySelectorAll('details');d.forEach((x,i)=>x.open=i==+b.dataset.q);d[+b.dataset.q]?.scrollIntoView({block:'nearest'})});
   document.addEventListener('keydown',e=>{if(el('albums').open)return;if(e.target.closest('input,textarea,select'))return;if(e.key=='ArrowLeft')xs(-1);if(e.key=='ArrowRight')xs(1)});
   document.addEventListener('visibilitychange',cycle);
   el('albums').addEventListener('click',e=>{if(e.target===el('albums'))el('albums').close()});
@@ -1068,19 +1075,19 @@ document.querySelectorAll('.card,.pk>div,.steps li,form#f').forEach(el=>el.addEv
   const S=[
     {n:'Action shots',m:'ACTION',x:'1/1000 · f2.8 · ISO 3200',sc:'Competition stage',d:'One to three photographers in front of the stage, so every athlete and every routine is covered.',f:'Event coverage',
      h:['One to three photographers in front of the stage.','Photos go live in your event gallery on Zenfolio.','Find yourself with a selfie in Face Finder and download.'],
-     p:[['img/svc-action-b.jpg','Cheerleader hitting a pose on the mat'],['img/svc-action-a.jpg','Dancer in a high kick at NRG'],['img/svc-action-c.jpg','Cheer team performing a sharp motion'],['img/svc-action-e.jpg','Dancer mid routine'],['img/stunt.jpg','Stunt group on stage']]},
+     p:[['img/svc-action-b.jpg','Cheerleader hitting a pose on the mat'],['img/svc-action-c.jpg','Cheer team performing a sharp motion'],['img/svc-action-d.jpg','Dancer with pom-poms at NRG'],['img/stunt.jpg','Stunt group on stage'],['img/team.jpg','Cheer team on stage']]},
     {n:'Team photos',m:'TEAM',x:'1/200 · f8 · ISO 200',sc:'Portable studio',d:'A portable studio with 4 flashes, a reflector and a backdrop. We bring it to your gym.',f:'Team or gym package',
      h:['We set up 4 flashes, a reflector and a backdrop at your gym.','Team picture first, then every athlete one by one.','Coaches get one gallery to share with every family.'],
-     p:[['img/svc-team.jpg','Three cheerleaders posing together on a studio backdrop'],['img/svc-team-2.jpg','Two cheerleaders with pom-poms']]},
+     p:[['img/svc-team.jpg','Three cheerleaders posing together on a studio backdrop'],['img/svc-team-2.jpg','Two cheerleaders with pom-poms'],['img/svc-portrait.jpg','Cheerleader with red pom-poms in the studio'],['img/svc-portrait-2.jpg','Cheerleader in team uniform on a red backdrop'],['img/svc-portrait-3.jpg','Smiling cheerleader in team uniform']]},
     {n:'Portraits',m:'PORTRAIT',x:'1/500 · f1.8 · ISO 100',sc:'Outdoors',d:'Outdoor sessions for seniors, athletes and models.',f:'Portraits',
      h:['Pick an outdoor location, like the beach or a park.','Guided posing with natural light and a reflector, solo or with friends.','A private gallery to choose your favorites.'],
-     p:[['img/svc-portrait-a.jpg','Three senior cheerleaders on the beach'],['img/svc-portrait-c.jpg','Two cheerleaders back to back on the beach'],['img/svc-portrait-b.jpg','Two cheerleaders posing on the sand'],['img/svc-portrait.jpg','Cheerleader with red pom-poms in the studio']]},
+     p:[['img/svc-portrait-a.jpg','Three senior cheerleaders on the beach'],['img/svc-portrait-c.jpg','Two cheerleaders back to back on the beach'],['img/svc-portrait-b.jpg','Two cheerleaders posing on the sand']]},
     {n:'Ceremonies',m:'EVENT',x:'1/250 · f4 · ISO 400',sc:'Celebration',d:'Weddings, quinceañeras and ring parties.',f:'Ceremony',
      h:['We plan the key moments with you before the day.','Family and group portraits plus candids all night.','The full gallery delivered online to share.'],
-     p:[['img/svc-cer-b.jpg','Quinceañera with her parents on a golf course'],['img/svc-cer-c.jpg','Quinceañera with family and court'],['img/svc-cer-a.jpg','Quinceañera with her parents under the trees'],['img/svc-cer-d.jpg','Ring party: two champions showing their rings'],['img/svc-cer-e.jpg','Ring party: three teammates with their rings'],['img/svc-cer-f.jpg','Ring party: teammates with medals and rings'],['img/svc-cer-g.jpg','Ring party: team and coach'],['img/svc-cer-h.jpg','Ring party: athlete with her mom'],['img/svc-cer-i.jpg','Ring party: two friends making a heart']]},
+     p:[['img/svc-cer-b.jpg','Quinceañera with her parents on a golf course'],['img/svc-cer-c.jpg','Quinceañera with family and court'],['img/svc-cer-a.jpg','Quinceañera with her parents under the trees']]},
     {n:'Photo booth',m:'BOOTH',x:'1/160 · f5.6 · ISO 400',sc:'Purple carpet booth',d:'Two flashes, a backdrop and a purple carpet with lights. Guests get their photos on their phone.',f:'Photo booth',
      h:['We set up 2 flashes, the backdrop and the purple carpet with lights.','We shoot with a pro camera and an iPad sends each photo to the guest’s phone.','Every shot is also saved in an online gallery.'],
-     p:[['img/svc-booth-a.jpg','Cheerleader pointing up at the photo booth'],['img/svc-booth-b.jpg','Youth cheer team posing together at the photo booth'],['img/svc-booth-c.jpg','Young cheerleader posing at the photo booth'],['img/svc-booth-d.jpg','Young cheerleader smiling at the photo booth']]}
+     p:[['img/svc-booth-a.jpg','Cheerleader pointing up at the photo booth'],['img/svc-booth-b.jpg','Youth cheer team posing together at the photo booth'],['img/svc-booth-c.jpg','Young cheerleader posing at the photo booth'],['img/svc-booth-d.jpg','Young cheerleader smiling at the photo booth'],['img/svc-cer-d.jpg','Two champions showing their rings'],['img/svc-cer-e.jpg','Three teammates with their rings'],['img/svc-cer-f.jpg','Teammates with medals and rings'],['img/svc-cer-g.jpg','Team and coach'],['img/svc-cer-h.jpg','Athlete with her mom'],['img/svc-cer-i.jpg','Two friends making a heart']]}
   ];
   const $=id=>document.getElementById(id), sec=$('services'), bg=$('sbg'), cf=$('cf'), cft=$('cft');
   let cur=0,k=0,timer;
