@@ -668,6 +668,51 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .cfhint{text-align:center;font-size:13px;color:var(--steel);margin:6px 0 0}
 @media (max-width:860px){.cf{height:400px}.cfi{width:min(62vw,280px)}}
 @media (prefers-reduced-motion:reduce){.cfi{transition:none}}
+
+/* hero camera rebuilt as a solid 3D body: 6 faces, raised grip, prism hump, cylindrical lens */
+.cam{--W:290px;--H:172px;--D:84px}
+.cam>*{position:absolute;transform-style:preserve-3d}
+.kb{left:0;top:0;width:var(--W);height:var(--H);backface-visibility:hidden}
+.kf,.kbk{border-radius:16px}
+.kf{transform:translateZ(calc(var(--D)/2));background:linear-gradient(160deg,#ff7ad6,#ec1fae 36%,#b8078d 72%,#7e046b);box-shadow:inset 0 2px 0 #ffffff70,inset 0 -10px 24px #4a003a80;overflow:hidden}
+.kbk{transform:rotateY(180deg) translateZ(calc(var(--D)/2));background:linear-gradient(160deg,#c40d93,#5e0350)}
+.kl,.kr{width:var(--D);left:calc((var(--W) - var(--D))/2);top:8px;height:calc(var(--H) - 16px)}
+.kl{transform:rotateY(-90deg) translateZ(calc(var(--W)/2 - 2px));background:linear-gradient(90deg,#8a0670,#d0129f)}
+.kr{transform:rotateY(90deg) translateZ(calc(var(--W)/2 - 2px));background:linear-gradient(90deg,#c9109a,#6d045c)}
+.kt,.kbo{height:var(--D);top:calc((var(--H) - var(--D))/2);left:8px;width:calc(var(--W) - 16px)}
+.kt{transform:rotateX(90deg) translateZ(calc(var(--H)/2 - 2px));background:linear-gradient(180deg,#a80883,#ff8ad8)}
+.kbo{transform:rotateX(-90deg) translateZ(calc(var(--H)/2 - 2px));background:#3b0230}
+.kgrip{position:absolute;left:0;top:0;bottom:0;width:66px;background:repeating-linear-gradient(0deg,#1b1b20 0 2px,#2a2a31 2px 4px);box-shadow:inset -3px 0 6px #000a}
+.kshine{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),#ffffffa0,#fff0 45%);mix-blend-mode:soft-light}
+.kmark{position:absolute;right:14px;top:12px;width:62px;filter:brightness(0) invert(1) drop-shadow(0 1px 2px #6a035a)}
+.kled{position:absolute;left:78px;top:14px;width:8px;height:8px;border-radius:50%;background:#7dff9b;box-shadow:0 0 10px #7dff9b;animation:blink 1.6s infinite}
+.klbl{position:absolute;right:14px;bottom:10px;font:800 7px var(--m);letter-spacing:.2em;color:#ffe3f6;opacity:.85}
+/* raised grip block on the front left */
+.kgb{left:0;top:0;width:66px;height:var(--H);transform:translateZ(calc(var(--D)/2))}
+.kgb i{position:absolute;display:block}
+.kgb .g1{inset:0;border-radius:16px 8px 8px 16px;transform:translateZ(18px);background:repeating-linear-gradient(0deg,#1c1c22 0 2px,#2c2c33 2px 4px);box-shadow:inset 0 2px 0 #ffffff22}
+.kgb .g2{top:0;bottom:0;right:0;width:18px;transform-origin:right;transform:rotateY(-90deg);background:linear-gradient(90deg,#0d0d10,#1f1f25)}
+.kgb .g3{left:8px;right:0;top:0;height:18px;transform-origin:top;transform:rotateX(90deg);background:#26262c}
+/* prism hump on top */
+.khump{left:120px;top:-30px;width:112px;height:30px}
+.khump i{position:absolute;display:block}
+.khump .h1{inset:0;transform:translateZ(28px);background:linear-gradient(180deg,#ff8ad8,#e01aa6);border-radius:12px 12px 0 0;box-shadow:inset 0 2px 0 #ffffff66}
+.khump .h2{inset:0;transform:translateZ(-28px) rotateY(180deg);background:#a10780;border-radius:12px 12px 0 0}
+.khump .h3{left:0;right:0;top:0;height:56px;transform-origin:top;transform:translateZ(28px) rotateX(-90deg);background:linear-gradient(#b00b8b,#ff7ad6);border-radius:8px}
+.khump .h4{top:0;bottom:0;left:0;width:56px;transform-origin:left;transform:translateZ(28px) rotateY(90deg);background:#8a0670}
+.khump .h5{top:0;bottom:0;right:0;width:56px;transform-origin:right;transform:translateZ(28px) rotateY(-90deg);background:#c9109a}
+.kshut{left:28px;top:-9px;width:30px;height:30px;border-radius:50%;transform:translateZ(14px) rotateX(90deg);background:radial-gradient(circle at 35% 30%,#fff,#c9cbd1 45%,#6c6f77 78%);box-shadow:0 0 0 4px #2a2c31}
+.kdial{left:246px;top:-7px;width:30px;height:30px;border-radius:50%;transform:translateZ(0) rotateX(90deg);background:repeating-conic-gradient(#1b1c20 0 6deg,#3a3c43 6deg 12deg);box-shadow:0 0 0 2px #111}
+/* lens: stacked discs form a solid barrel */
+.klens{left:112px;top:22px;width:130px;height:130px}
+.klens i{position:absolute;inset:0;display:block;border-radius:50%;transform:translateZ(var(--z))}
+.kd{background:#141519;box-shadow:inset 0 0 0 3px #2a2b31}
+.kd:nth-child(odd){background:repeating-conic-gradient(#121317 0 4deg,#24252b 4deg 8deg)}
+.kp{background:#fb029e!important;box-shadow:0 0 10px #fb029e88}
+.km{background:linear-gradient(135deg,#e9eaee,#7c7f87)!important}
+.kglass{display:grid!important;place-items:center;inset:8px!important;background:radial-gradient(circle at var(--gx,34%) var(--gy,26%),#ffffffd9 0 3%,#9a7cff66 11%,#21164a 36%,#050509 70%);box-shadow:inset 0 0 0 4px #1a1b1f,inset 0 0 22px #000}
+.kglass img{width:66%;opacity:.45;animation:spin 16s linear infinite}
+@media (prefers-reduced-motion:reduce){.kglass img,.kled{animation:none}}
 </style>
 </head>
 <body>
@@ -715,12 +760,12 @@ details.ev[open] summary i{transform:rotate(90deg)}
       <div class="stage" id="stage" aria-hidden="true">
         <div class="scene"><img alt=""><img alt=""></div>
         <div class="cam" id="cam">
-          <div class="cbody"><span class="grip"></span><span class="lug l"></span><span class="lug r"></span><span class="shine"></span><span class="lbl">24–70 · F2.8</span>
-            <div class="ctop"><span class="cbtn"></span><span class="cflashbox"></span></div>
-            <img class="cmark" src="img/logo-mark.svg" alt="">
-            <span class="cled"></span>
-            <div class="lens"><div class="ring" style="--d:8px"></div><div class="ring" style="--d:16px"></div><div class="ring" style="--d:24px"></div><div class="ring" style="--d:32px"></div><div class="ring glass" style="--d:40px"><img class="aperture" src="img/shutter-white.svg" alt=""></div></div>
-          </div>
+          <div class="kb kf"><span class="kgrip"></span><span class="kshine"></span><img class="kmark" src="img/logo-mark.svg" alt=""><span class="kled"></span><span class="klbl">24–70 · F2.8</span></div>
+          <div class="kb kbk"></div><div class="kb kl"></div><div class="kb kr"></div><div class="kb kt"></div><div class="kb kbo"></div>
+          <div class="kgb"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+          <div class="khump"><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i></div>
+          <span class="kshut"></span><span class="kdial"></span>
+          <div class="klens"><i class="kd" style="--z:44px"></i><i class="kd" style="--z:48px"></i><i class="kd" style="--z:52px"></i><i class="kd" style="--z:56px"></i><i class="kd" style="--z:60px"></i><i class="kd" style="--z:64px"></i><i class="kd" style="--z:68px"></i><i class="kd" style="--z:72px"></i><i class="kd" style="--z:76px"></i><i class="kd" style="--z:80px"></i><i class="kd" style="--z:84px"></i><i class="kd kp" style="--z:88px"></i><i class="kd kp" style="--z:92px"></i><i class="kd" style="--z:96px"></i><i class="kd" style="--z:100px"></i><i class="kd" style="--z:104px"></i><i class="kd km" style="--z:108px"></i><i class="kd km" style="--z:112px"></i><i class="kd km" style="--z:116px"></i><i class="kd km" style="--z:120px"></i><i class="kglass" style="--z:122px"><img src="img/shutter-white.svg" alt=""></i></div>
         </div>
         <div class="flash" id="flash"></div>
       </div>
