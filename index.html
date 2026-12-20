@@ -769,6 +769,16 @@ details.ev[open] summary i{transform:rotate(90deg)}
 .kdoor{position:absolute;left:16px;top:60px;width:50px;height:58px;border-radius:8px;box-shadow:inset 0 0 0 1px #ff9be666;background:linear-gradient(90deg,#b80d8e,#7a0466)}
 .kshoe{position:absolute;left:34px;top:14px;width:44px;height:28px;border-radius:3px;background:linear-gradient(135deg,#e9eaee,#80838b);box-shadow:inset 0 0 0 4px #9a9da5,inset 0 0 0 7px #2a2c31}
 .kmic{position:absolute;left:50%;top:10px;width:30px;height:4px;margin-left:-15px;background:radial-gradient(circle,#4a0339 1.4px,transparent 1.8px) 0 0/6px 4px}
+
+/* style ref from user: strap arching over the body, pop-up flash window, iridescent lens */
+.kstrap{display:none}
+.karch{left:-6px;top:-84px;width:302px;height:150px;border:13px solid #17171c;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;box-sizing:border-box;transform:translateZ(0);box-shadow:inset 0 3px 0 #fb029e,0 -3px 0 #fb029e,0 10px 24px #0007;pointer-events:none}
+.karch::before,.karch::after{content:"";position:absolute;bottom:-10px;width:20px;height:22px;border-radius:5px;background:linear-gradient(#2a2c31,#111);box-shadow:inset 0 0 0 2px #45474e}
+.karch::before{left:-17px}.karch::after{right:-17px}
+.kflash{position:absolute;left:14px;right:14px;top:6px;height:15px;border-radius:4px;background:linear-gradient(180deg,#ffffff,#dfe6f5 45%,#aab6cf);box-shadow:inset 0 0 0 2px #2a2c31,0 0 10px #ffffff66}
+.kf,.kbk{border-radius:22px}
+.kglass{background:radial-gradient(circle at var(--gx,34%) var(--gy,26%),#fff 0 3%,#ffffff00 9%),conic-gradient(from 200deg,#3bd6ff55,#8a5cff88,#fb029e66,#4dffb455,#3bd6ff55),radial-gradient(circle,#2a1d5c 0 35%,#07060d 72%)}
+.kglass img{opacity:.55}
 </style>
 </head>
 <body>
@@ -818,8 +828,8 @@ details.ev[open] summary i{transform:rotate(90deg)}
           <div class="kb kf"><span class="kgrip"></span><span class="kshine"></span><img class="kmark" src="img/logo-mark.svg" alt=""><span class="kled"></span><span class="klbl">24–70 · F2.8</span><span class="kidx"></span><span class="kaf"><b></b><small>AF</small><small>MF</small></span><span class="kself"></span></div>
           <div class="kb kbk"></div><div class="kb kl"><span class="klug"></span><span class="kstrap"></span><span class="kport"></span></div><div class="kb kr"><span class="klug"></span><span class="kstrap"></span><span class="kdoor"></span></div><div class="kb kt"></div><div class="kb kbo"></div>
           <div class="kgb"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
-          <div class="khump"><i class="h1"><span class="kmic"></span></i><i class="h2"></i><i class="h3"><span class="kshoe"></span></i><i class="h4"></i><i class="h5"></i></div>
-          <span class="kshut"></span><span class="kdial"></span>
+          <div class="khump"><i class="h1"><span class="kflash"></span></i><i class="h2"></i><i class="h3"><span class="kshoe"></span></i><i class="h4"></i><i class="h5"></i></div>
+          <span class="karch"></span><span class="kshut"></span><span class="kdial"></span>
           <div class="klens"><i class="kd" style="--z:44px"></i><i class="kd" style="--z:48px"></i><i class="kd" style="--z:52px"></i><i class="kd" style="--z:56px"></i><i class="kd" style="--z:60px"></i><i class="kd" style="--z:64px"></i><i class="kd" style="--z:68px"></i><i class="kd" style="--z:72px"></i><i class="kd" style="--z:76px"></i><i class="kd" style="--z:80px"></i><i class="kd" style="--z:84px"></i><i class="kd kp" style="--z:88px"></i><i class="kd kp" style="--z:92px"></i><i class="kd" style="--z:96px"></i><i class="kd" style="--z:100px"></i><i class="kd" style="--z:104px"></i><i class="kd km" style="--z:108px"></i><i class="kd km" style="--z:112px"></i><i class="kd km" style="--z:116px"></i><i class="kd km" style="--z:120px"></i><i class="ktxt" style="--z:121px"></i><i class="kglass" style="--z:122px"><img src="img/shutter-white.svg" alt=""><b class="kblade"></b><b class="kring"></b></i></div>
         </div>
         <div class="flash" id="flash"></div>
