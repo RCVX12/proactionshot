@@ -8,12 +8,15 @@
 <link rel="icon" href="img/favicon.png">
 <style>
 @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:500 900;font-stretch:100% 125%;font-display:swap}
-@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:dark;--black:#0b0b0d;--graphite:#1a1c22;--line:#2a2d35;--steel:#9aa3b5;--white:#fff;--purple:#7a01fb;--magenta:#d804e9;--pink:#fb029e;--grad:linear-gradient(45deg,#7a01fb,#d804e9 55%,#fb029e);--pend:#ffd84d;--m:"Archivo",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--black);color:var(--white);font:16.5px/1.65 "Inter",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--black);color:var(--white);font:17.5px/1.6 "Barlow",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--m);font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0 0 .55em;text-wrap:balance}
@@ -716,7 +719,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
 
 /* hero: producer events always visible */
 .xev{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 16px;max-width:520px}
-.xev button{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;border:1px solid #ff9be655;background:#140b1fcc;color:#fff;font:600 13px "Inter",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s}
+.xev button{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;border:1px solid #ff9be655;background:#140b1fcc;color:#fff;font:600 13px "Barlow",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s}
 .xev button:hover{border-color:#ff9be6;box-shadow:0 0 18px #fb029e66}
 .xev img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 
@@ -750,6 +753,22 @@ details.ev[open] summary i{transform:rotate(90deg)}
 @keyframes kzoom{40%{scale:1.08}}
 .xev button[aria-pressed=true]{border-color:#ff9be6;box-shadow:0 0 18px #fb029e88}
 @media (prefers-reduced-motion:reduce){.stage::before{transition:none}.cam.shot .kblade,.cam.shot .kring,.stage .cam.zoom{animation:none}}
+
+/* camera details: lens text ring, mount index, AF/MF switch, self-timer lamp, lugs + strap, ports, hot shoe, mic */
+.ktxt{background:#0c0d10 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20130%20130%22%3E%3Cdefs%3E%3Cpath%20id%3D%22c%22%20d%3D%22M65%2C65%20m-56%2C0%20a56%2C56%200%201%2C1%20112%2C0%20a56%2C56%200%201%2C1%20-112%2C0%22/%3E%3C/defs%3E%3Ctext%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%227.2%22%20letter-spacing%3D%221.6%22%20fill%3D%22%23d9dbe0%22%3E%3CtextPath%20href%3D%22%23c%22%3EPRO%20ACTION%20%C2%B7%20ZOOM%2024%E2%80%9370mm%201%3A2.8%20%C2%B7%20ULTRA%20SPORT%20%C2%B7%20%E2%8C%8082%20%C2%B7%20%3C/textPath%3E%3C/text%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%2265%22%20r%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23fb029e%22%20stroke-width%3D%221.5%22/%3E%3C/svg%3E") center/100% no-repeat}
+.kglass{inset:14px!important}
+.kidx{position:absolute;left:236px;top:26px;width:7px;height:7px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 4px #ff2a2a}
+.kaf{position:absolute;right:12px;top:62px;width:24px;height:44px;border-radius:5px;background:#18191d;box-shadow:inset 0 0 0 1px #3a3c43;display:grid;justify-items:center;align-content:space-between;padding:3px 0}
+.kaf b{position:absolute;left:7px;top:6px;width:10px;height:14px;border-radius:3px;background:linear-gradient(#d9dbe0,#7c7f87)}
+.kaf small{font:800 6px var(--m);color:#9aa3b5;letter-spacing:.05em;margin-top:22px}
+.kaf small+small{margin-top:0}
+.kself{position:absolute;left:84px;top:118px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb3a8,#b3261e 70%);box-shadow:0 0 0 2px #5e0350}
+.klug{position:absolute;left:50%;top:10px;width:16px;height:10px;margin-left:-8px;border-radius:4px;border:3px solid #c9cbd1;box-sizing:border-box}
+.kstrap{position:absolute;left:50%;top:16px;width:14px;height:150px;margin-left:-7px;border-radius:4px;background:repeating-linear-gradient(0deg,#121216 0 3px,#1d1d23 3px 6px);border-left:2px solid #fb029e;border-right:2px solid #fb029e;transform-origin:top;transform:translateZ(6px) rotateZ(-8deg)}
+.kport{position:absolute;left:18px;top:56px;width:46px;height:70px;border-radius:6px;background:#2a0322;box-shadow:inset 0 0 0 1px #ff9be655}
+.kdoor{position:absolute;left:16px;top:60px;width:50px;height:58px;border-radius:8px;box-shadow:inset 0 0 0 1px #ff9be666;background:linear-gradient(90deg,#b80d8e,#7a0466)}
+.kshoe{position:absolute;left:34px;top:14px;width:44px;height:28px;border-radius:3px;background:linear-gradient(135deg,#e9eaee,#80838b);box-shadow:inset 0 0 0 4px #9a9da5,inset 0 0 0 7px #2a2c31}
+.kmic{position:absolute;left:50%;top:10px;width:30px;height:4px;margin-left:-15px;background:radial-gradient(circle,#4a0339 1.4px,transparent 1.8px) 0 0/6px 4px}
 </style>
 </head>
 <body>
@@ -786,7 +805,6 @@ details.ev[open] summary i{transform:rotate(90deg)}
       <img src="img/galleries.jpg" alt="" width="1080" height="670" loading="lazy">
     </div>
     <div class="explorer">
-      <span class="xkick">ProAction Shot · 01 The camera</span>
       <h2 class="xtitle">Find your team.</h2>
       <form class="xsearch" id="xsearch" role="search" autocomplete="off">
         <label for="xq">Search by team or event</label>
@@ -797,12 +815,12 @@ details.ev[open] summary i{transform:rotate(90deg)}
       <div class="stage" id="stage" aria-hidden="true">
         <div class="scene"><img alt=""><img alt=""></div>
         <div class="cam" id="cam">
-          <div class="kb kf"><span class="kgrip"></span><span class="kshine"></span><img class="kmark" src="img/logo-mark.svg" alt=""><span class="kled"></span><span class="klbl">24–70 · F2.8</span></div>
-          <div class="kb kbk"></div><div class="kb kl"></div><div class="kb kr"></div><div class="kb kt"></div><div class="kb kbo"></div>
+          <div class="kb kf"><span class="kgrip"></span><span class="kshine"></span><img class="kmark" src="img/logo-mark.svg" alt=""><span class="kled"></span><span class="klbl">24–70 · F2.8</span><span class="kidx"></span><span class="kaf"><b></b><small>AF</small><small>MF</small></span><span class="kself"></span></div>
+          <div class="kb kbk"></div><div class="kb kl"><span class="klug"></span><span class="kstrap"></span><span class="kport"></span></div><div class="kb kr"><span class="klug"></span><span class="kstrap"></span><span class="kdoor"></span></div><div class="kb kt"></div><div class="kb kbo"></div>
           <div class="kgb"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
-          <div class="khump"><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i></div>
+          <div class="khump"><i class="h1"><span class="kmic"></span></i><i class="h2"></i><i class="h3"><span class="kshoe"></span></i><i class="h4"></i><i class="h5"></i></div>
           <span class="kshut"></span><span class="kdial"></span>
-          <div class="klens"><i class="kd" style="--z:44px"></i><i class="kd" style="--z:48px"></i><i class="kd" style="--z:52px"></i><i class="kd" style="--z:56px"></i><i class="kd" style="--z:60px"></i><i class="kd" style="--z:64px"></i><i class="kd" style="--z:68px"></i><i class="kd" style="--z:72px"></i><i class="kd" style="--z:76px"></i><i class="kd" style="--z:80px"></i><i class="kd" style="--z:84px"></i><i class="kd kp" style="--z:88px"></i><i class="kd kp" style="--z:92px"></i><i class="kd" style="--z:96px"></i><i class="kd" style="--z:100px"></i><i class="kd" style="--z:104px"></i><i class="kd km" style="--z:108px"></i><i class="kd km" style="--z:112px"></i><i class="kd km" style="--z:116px"></i><i class="kd km" style="--z:120px"></i><i class="kglass" style="--z:122px"><img src="img/shutter-white.svg" alt=""><b class="kblade"></b><b class="kring"></b></i></div>
+          <div class="klens"><i class="kd" style="--z:44px"></i><i class="kd" style="--z:48px"></i><i class="kd" style="--z:52px"></i><i class="kd" style="--z:56px"></i><i class="kd" style="--z:60px"></i><i class="kd" style="--z:64px"></i><i class="kd" style="--z:68px"></i><i class="kd" style="--z:72px"></i><i class="kd" style="--z:76px"></i><i class="kd" style="--z:80px"></i><i class="kd" style="--z:84px"></i><i class="kd kp" style="--z:88px"></i><i class="kd kp" style="--z:92px"></i><i class="kd" style="--z:96px"></i><i class="kd" style="--z:100px"></i><i class="kd" style="--z:104px"></i><i class="kd km" style="--z:108px"></i><i class="kd km" style="--z:112px"></i><i class="kd km" style="--z:116px"></i><i class="kd km" style="--z:120px"></i><i class="ktxt" style="--z:121px"></i><i class="kglass" style="--z:122px"><img src="img/shutter-white.svg" alt=""><b class="kblade"></b><b class="kring"></b></i></div>
         </div>
         <div class="flash" id="flash"></div>
       </div>
@@ -836,7 +854,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
     </div></div>
   <div class="wrap">
     <div class="phead">
-      <div><span class="label">Services · <b>02 Through the lens</b></span>
+      <div>
       <h2>Every moment, <em>covered.</em></h2></div>
     </div>
     <div class="cs">
@@ -861,7 +879,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
 <section class="band" id="how-to-buy" style="background:var(--graphite)">
   <div class="wrap">
     <div class="phead">
-      <div><span class="label">How to buy · <b>03 The shutter</b></span>
+      <div>
       <h2>From the mat to your <em>phone.</em></h2></div>
     </div>
     <p class="lead">Four steps and you are done. Tap a step to see it.</p>
@@ -888,7 +906,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
     <div class="why">
       <div>
         <div class="phead">
-          <div><span class="label">Why us? · <b>04 The body</b></span>
+          <div>
           <h2>Photos that tell your <em>story.</em></h2></div>
         </div>
         <p class="lead">ProAction Shot brings an athlete’s eye to cheer photography. Built on 20 years of competitive sports experience and photographing athletes since 2023, our mission is to give cheer the professional coverage it deserves and help families relive the moments that made the routine.</p>
@@ -904,7 +922,7 @@ details.ev[open] summary i{transform:rotate(90deg)}
   <div class="wrap contact">
     <div>
       <div class="phead">
-        <div><span class="label">Contact · <b>05 The flash</b></span>
+        <div>
         <h2>Book a <em>call.</em></h2></div>
       </div>
       <p class="lead">Tell us about your event, gym or team and the best time to reach you. We will call you to talk about what you need.</p>
